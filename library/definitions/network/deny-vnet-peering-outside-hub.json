@@ -1,0 +1,73 @@
+{
+  "name": "deny-vnet-peering-outside-hub",
+  "properties": {
+    "displayName": "Virtual networks should only peer with the allowed networks",
+    "description": "Flags a peering to any virtual network not in the allowed list, such as the hub, so spokes cannot peer with each other or with a network outside the estate. It reads peerings created on their own and peerings written inside a virtual network. Assign it to the spokes, not to the hub, which peers with every spoke.",
+    "mode": "All",
+    "metadata": {
+      "category": "Network",
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Audit to report, Deny to block, Disabled to switch off. Start with Audit."
+        }
+      },
+      "allowedRemoteNetworks": {
+        "type": "Array",
+        "metadata": {
+          "displayName": "Allowed networks",
+          "description": "The resource ids of the virtual networks a peering may reach, such as the hub's. Azure Policy compares them without regard to case."
+        }
+      }
+    },
+    "policyRule": {
+      "if": {
+        "anyOf": [
+          {
+            "allOf": [
+              {
+                "field": "type",
+                "equals": "Microsoft.Network/virtualNetworks/virtualNetworkPeerings"
+              },
+              {
+                "field": "Microsoft.Network/virtualNetworks/virtualNetworkPeerings/remoteVirtualNetwork.id",
+                "notIn": "[parameters('allowedRemoteNetworks')]"
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "field": "type",
+                "equals": "Microsoft.Network/virtualNetworks"
+              },
+              {
+                "count": {
+                  "field": "Microsoft.Network/virtualNetworks/virtualNetworkPeerings[*]",
+                  "where": {
+                    "field": "Microsoft.Network/virtualNetworks/virtualNetworkPeerings[*].remoteVirtualNetwork.id",
+                    "notIn": "[parameters('allowedRemoteNetworks')]"
+                  }
+                },
+                "greater": 0
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

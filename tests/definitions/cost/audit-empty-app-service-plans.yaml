@@ -1,0 +1,29 @@
+# What audit-empty-app-service-plans decides. The number of apps is filled in by Azure, so a plan
+# being created carries none and is judged at the next compliance scan.
+parameters:
+  effect: Audit
+cases:
+  - name: A plan with no apps
+    resource:
+      type: Microsoft.Web/serverfarms
+      name: asp-old
+      location: uksouth
+      sku: {name: P1v3}
+      properties: {numberOfSites: 0}
+    expect: Audit
+  - name: A plan hosting apps
+    resource:
+      type: Microsoft.Web/serverfarms
+      name: asp-app
+      location: uksouth
+      sku: {name: P1v3}
+      properties: {numberOfSites: 2}
+    expect: compliant
+  - name: A plan as it is created
+    resource:
+      type: Microsoft.Web/serverfarms
+      name: asp-new
+      location: uksouth
+      sku: {name: P1v3}
+      properties: {reserved: true}
+    expect: compliant

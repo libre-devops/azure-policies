@@ -1,0 +1,16 @@
+# An initiative: copy this to initiatives/<name>.yaml, then just build writes
+# library/initiatives/<name>.json and the catalogue. Name a built-in by its display name as the
+# portal shows it (or its GUID when two share a name), or one of this library's own definitions by
+# name. A built-in that is deprecated or in preview is refused. Then assign it in terraform/main.tf.
+name: guardrails-example
+displayName: "Guardrails: Example"
+description: >-
+  Say what the initiative asks of the resources it covers, in a sentence or two.
+category: General
+version: 1.0.0
+members:
+  - builtin: Storage account public access should be disallowed
+  - library: tag-value-allowed
+    parameters:
+      tagName: Environment
+      allowedValues: [prd, dev]

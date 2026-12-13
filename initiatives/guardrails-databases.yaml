@@ -1,0 +1,29 @@
+# Databases sign in with Microsoft Entra ID only, keep off the public internet, encrypt, and are
+# audited.
+name: guardrails-databases
+displayName: "Guardrails: Databases"
+description: >-
+  Azure SQL Database and Managed Instance, Azure Database for PostgreSQL and MySQL flexible servers,
+  Cosmos DB and Azure Cache for Redis: public network access off, Microsoft Entra-only
+  authentication (no local or access key sign-in on Cosmos DB and Redis), TLS 1.2 on SQL Database,
+  transparent data encryption, a Microsoft Entra administrator and auditing on SQL servers, and
+  firewall rules on Cosmos DB.
+category: SQL
+version: 1.0.0
+members:
+  - builtin: Azure SQL Database should be running TLS version 1.2 or newer
+  - builtin: Azure SQL Database should have Microsoft Entra-only authentication enabled
+  - builtin: Public network access on Azure SQL Database should be disabled
+  - builtin: An Azure Active Directory administrator should be provisioned for SQL servers
+  - builtin: Auditing on SQL server should be enabled
+  - builtin: Transparent Data Encryption on SQL databases should be enabled
+  - builtin: Azure SQL Managed Instances should disable public network access
+  - builtin: Azure SQL Managed Instance should have Microsoft Entra-only authentication enabled
+  - builtin: Public network access should be disabled for PostgreSQL flexible servers
+  - builtin: Public network access should be disabled for MySQL flexible servers
+  - builtin: Azure MySQL flexible server should have Microsoft Entra Only Authentication enabled
+  - builtin: Azure Cosmos DB should disable public network access
+  - builtin: Cosmos DB database accounts should have local authentication methods disabled
+  - builtin: Azure Cosmos DB accounts should have firewall rules
+  - builtin: Azure Cache for Redis should disable public network access
+  - builtin: Azure Cache for Redis should not use access keys for authentication

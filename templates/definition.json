@@ -1,0 +1,40 @@
+{
+  "name": "audit-example-resource",
+  "properties": {
+    "displayName": "Example resources should do the right thing",
+    "description": "Say what it flags and why, in a sentence or two: this is what the portal and docs/guardrails.md show. Copy this file to library/definitions/<area>/<name>.json, name it after the file, and write its tests at tests/definitions/<area>/<name>.yaml.",
+    "mode": "Indexed",
+    "metadata": {
+      "category": "General",
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "allowedValues": ["Audit", "Deny", "Disabled"],
+        "defaultValue": "Audit",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Audit to report, Deny to block, Disabled to switch off. Start with Audit."
+        }
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Storage/storageAccounts"
+          },
+          {
+            "field": "Microsoft.Storage/storageAccounts/allowBlobPublicAccess",
+            "equals": true
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

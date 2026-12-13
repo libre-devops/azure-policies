@@ -1,0 +1,34 @@
+# What require-tag decides.
+parameters:
+  tagName: CostCentre
+  effect: Deny
+cases:
+  - name: A resource without the tag
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stapp
+      location: uksouth
+      tags: {Environment: prd}
+      properties: {}
+    expect: Deny
+  - name: A resource with it
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stapp
+      location: uksouth
+      tags: {CostCentre: "1234"}
+      properties: {}
+    expect: compliant
+  - name: A resource without tags at all
+    resource:
+      type: Microsoft.KeyVault/vaults
+      name: kv-app
+      location: uksouth
+      properties: {}
+    expect: Deny
+  - name: A subnet, which cannot carry tags
+    resource:
+      type: Microsoft.Network/virtualNetworks/subnets
+      name: snet-app
+      properties: {addressPrefix: 10.0.1.0/24}
+    expect: not_applicable

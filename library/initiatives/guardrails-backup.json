@@ -1,0 +1,155 @@
+{
+  "name": "guardrails-backup",
+  "properties": {
+    "displayName": "Guardrails: Backup",
+    "description": "Recovery Services vaults and Backup vaults keep deleted backups (soft delete), lock them against change (immutability), and Recovery Services vaults need a second person's approval for critical operations (multi-user authorisation) and refuse public network access.",
+    "policyType": "Custom",
+    "metadata": {
+      "category": "Backup",
+      "version": "1.0.0",
+      "source": "https://github.com/libre-devops/azure-policies",
+      "builtInsCheckedOn": "2026-12-13"
+    },
+    "parameters": {
+      "lockedOnly": {
+        "type": "Boolean",
+        "defaultValue": false,
+        "metadata": {
+          "displayName": "Irreversible states only",
+          "description": "True to count only always-on soft delete and locked immutability, which cannot be undone, not merely switched on. Lock a vault only once its retention is settled."
+        }
+      },
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "effect",
+          "description": "Audit, Deny or Disabled, for every member that can deny. Start with Audit, read the compliance results, then move to Deny."
+        },
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "auditEffect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "auditEffect",
+          "description": "Audit or Disabled, for the members that can only report."
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "policyDefinitions": [
+      {
+        "policyDefinitionReferenceId": "soft-delete-must-enabled-recovery-services-vaults",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/31b8092a-36b8-434b-9af7-5ec844364148",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          },
+          "checkAlwaysOnSoftDeleteOnly": {
+            "value": "[parameters('lockedOnly')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_BR-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "immutability-must-enabled-recovery-services-vaults",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/d6f6f560-14b7-49a4-9fc8-d2c3a9807868",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          },
+          "checkLockedImmutabilityOnly": {
+            "value": "[parameters('lockedOnly')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_BR-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "multi-user-authorization-mua-must-enabled-recovery-services",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/c7031eab-0fc0-4cd9-acd0-4497bd66d91a",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_PA-1"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "azure-recovery-services-vaults-disable-public-network-access",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/9ebbbba3-4d65-4da9-bb67-b22cfaaff090",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_NS-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "soft-delete-enabled-backup-vaults",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/9798d31d-6028-4dee-8643-46102185c016",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          },
+          "checkAlwaysOnSoftDeleteOnly": {
+            "value": "[parameters('lockedOnly')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_BR-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "immutability-must-enabled-backup-vaults",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/2514263b-bc0d-4b06-ac3e-f262c0979018",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          },
+          "checkLockedImmutabiltyOnly": {
+            "value": "[parameters('lockedOnly')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_BR-2"
+        ]
+      }
+    ],
+    "policyDefinitionGroups": [
+      {
+        "name": "Azure_Security_Benchmark_v3.0_BR-2",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_BR-2"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_NS-2",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_NS-2"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_PA-1",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_PA-1"
+      }
+    ]
+  }
+}

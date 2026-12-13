@@ -1,0 +1,32 @@
+# What audit-unattached-disks decides.
+parameters:
+  effect: Audit
+cases:
+  - name: A disk no virtual machine uses
+    resource:
+      type: Microsoft.Compute/disks
+      name: disk-old
+      location: uksouth
+      properties: {diskState: Unattached, diskSizeGB: 128}
+    expect: Audit
+  - name: A disk in use
+    resource:
+      type: Microsoft.Compute/disks
+      name: disk-os
+      location: uksouth
+      properties: {diskState: Attached, diskSizeGB: 128}
+    expect: compliant
+  - name: A disk reserved for a stopped virtual machine
+    resource:
+      type: Microsoft.Compute/disks
+      name: disk-data
+      location: uksouth
+      properties: {diskState: Reserved, diskSizeGB: 128}
+    expect: compliant
+  - name: A virtual machine
+    resource:
+      type: Microsoft.Compute/virtualMachines
+      name: vm-app
+      location: uksouth
+      properties: {}
+    expect: not_applicable

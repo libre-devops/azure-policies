@@ -1,0 +1,21 @@
+# Who holds access to the subscriptions: a few owners but never one, no guests or blocked accounts
+# with access, custom roles watched, and multi-factor authentication on every change to resources.
+name: guardrails-identity
+displayName: "Guardrails: Identity and access"
+description: >-
+  Each subscription has more than one owner and no more than three, guest and blocked accounts hold
+  no access, custom RBAC roles are reported, and creating, updating or deleting resources needs a
+  multi-factor sign-in.
+category: Security Center
+version: 1.0.0
+members:
+  - builtin: There should be more than one owner assigned to your subscription
+  - builtin: A maximum of 3 owners should be designated for your subscription
+  - builtin: Guest accounts with owner permissions on Azure resources should be removed
+  - builtin: Guest accounts with write permissions on Azure resources should be removed
+  - builtin: Guest accounts with read permissions on Azure resources should be removed
+  - builtin: Blocked accounts with owner permissions on Azure resources should be removed
+  - builtin: Blocked accounts with read and write permissions on Azure resources should be removed
+  - builtin: Audit usage of custom RBAC roles
+  - builtin: Users must authenticate with multi-factor authentication to create or update resources
+  - builtin: Users must authenticate with multi-factor authentication to delete resources

@@ -1,0 +1,39 @@
+{
+  "name": "audit-subscriptions-without-budget",
+  "properties": {
+    "displayName": "Subscriptions should have a budget",
+    "description": "Reports subscriptions with no Cost Management budget, so nobody is told when spending runs ahead. Assign it at a management group: it reads each subscription in scope.",
+    "mode": "All",
+    "metadata": {
+      "category": "Cost Optimization",
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "AuditIfNotExists to report, Disabled to switch off."
+        }
+      }
+    },
+    "policyRule": {
+      "if": {
+        "field": "type",
+        "equals": "Microsoft.Resources/subscriptions"
+      },
+      "then": {
+        "effect": "[parameters('effect')]",
+        "details": {
+          "type": "Microsoft.Consumption/budgets",
+          "existenceScope": "Subscription"
+        }
+      }
+    }
+  }
+}

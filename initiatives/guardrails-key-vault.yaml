@@ -1,0 +1,17 @@
+# Key vaults keep what is deleted, use Azure RBAC rather than access policies, sit behind a firewall,
+# and log every access.
+name: guardrails-key-vault
+displayName: "Guardrails: Key Vault"
+description: >-
+  Key vaults and managed HSMs keep deleted keys, secrets and certificates (soft delete and purge
+  protection), authorise with the Azure RBAC permission model, accept traffic only through their
+  firewall or a private endpoint, and send their resource logs somewhere.
+category: Key Vault
+version: 1.0.0
+members:
+  - builtin: Key vaults should have soft delete enabled
+  - builtin: Key vaults should have deletion protection enabled
+  - builtin: Azure Key Vault Managed HSM should have purge protection enabled
+  - builtin: Azure Key Vault should use RBAC permission model
+  - builtin: Azure Key Vault should have firewall enabled or public network access disabled
+  - builtin: Resource logs in Key Vault should be enabled

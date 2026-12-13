@@ -1,0 +1,10 @@
+# Who reviews what. A policy, its tests and the initiatives that use it change together, so the same
+# people own them. In your own organisation, name a team here (for example
+# @your-org/platform-governance) and protect main so a pull request needs their review.
+*                @craigthackerx
+/library/        @craigthackerx
+/initiatives/    @craigthackerx
+/tests/          @craigthackerx
+/exemptions/     @craigthackerx
+/terraform/      @craigthackerx
+/.github/        @craigthackerx

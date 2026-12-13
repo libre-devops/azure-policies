@@ -1,0 +1,215 @@
+{
+  "name": "guardrails-identity",
+  "properties": {
+    "displayName": "Guardrails: Identity and access",
+    "description": "Each subscription has more than one owner and no more than three, guest and blocked accounts hold no access, custom RBAC roles are reported, and creating, updating or deleting resources needs a multi-factor sign-in.",
+    "policyType": "Custom",
+    "metadata": {
+      "category": "Security Center",
+      "version": "1.0.0",
+      "source": "https://github.com/libre-devops/azure-policies",
+      "builtInsCheckedOn": "2026-12-13"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "effect",
+          "description": "Audit, Deny or Disabled, for every member that can deny. Start with Audit, read the compliance results, then move to Deny."
+        },
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "denyActionEffect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "denyActionEffect",
+          "description": "AuditAction, DenyAction or Disabled, for the members that can block an action (such as a delete) rather than a resource. Start with AuditAction."
+        },
+        "allowedValues": [
+          "AuditAction",
+          "DenyAction",
+          "Disabled"
+        ],
+        "defaultValue": "AuditAction"
+      },
+      "auditIfNotExistsEffect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "auditIfNotExistsEffect",
+          "description": "AuditIfNotExists or Disabled, for the members that report a missing related resource."
+        },
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "auditEffect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "auditEffect",
+          "description": "Audit or Disabled, for the members that can only report."
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "policyDefinitions": [
+      {
+        "policyDefinitionReferenceId": "there-more-than-one-owner-assigned-subscription",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/09024ccc-0c5f-475e-9457-b7c0d9ed487b",
+        "definitionVersion": "3.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_PA-1"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "maximum-3-owners-designated-subscription",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/4f11b553-d42e-4e3a-89be-32ca364cad4c",
+        "definitionVersion": "3.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_PA-1"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "guest-accounts-with-owner-permissions-azure-resources-removed",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/339353f6-2387-4a45-abe4-7f529d121046",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_PA-1",
+          "Azure_Security_Benchmark_v3.0_PA-4"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "guest-accounts-with-write-permissions-azure-resources-removed",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/94e1c2ac-cbbe-4cac-a2b5-389c812dee87",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_PA-4"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "guest-accounts-with-read-permissions-azure-resources-removed",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/e9ac8f8e-ce22-4355-8f04-99b911d6be52",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_PA-4"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "blocked-accounts-with-owner-permissions-azure-resources-removed",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/0cfea604-3201-4e14-88fc-fae4c427a6c5",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_PA-1",
+          "Azure_Security_Benchmark_v3.0_PA-4"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "blocked-accounts-with-read-write-permissions-azure-resources",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/8d7e1fde-fe26-4b5f-8108-f8e432cbc2be",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_PA-4"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "audit-usage-custom-rbac-roles",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/a451c1ef-c6ca-483d-87ed-f49761e3ffb5",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_PA-7"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "users-must-authenticate-with-multi-factor-authentication-create",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/4e6c27d5-a6ee-49cf-b2b4-d8fe90fa2b8b",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IM-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "users-must-authenticate-with-multi-factor-authentication-delete",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/db4a9d17-db75-4f46-9fcb-9f9526604417",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('denyActionEffect')]"
+          }
+        }
+      }
+    ],
+    "policyDefinitionGroups": [
+      {
+        "name": "Azure_Security_Benchmark_v3.0_IM-2",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_IM-2"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_PA-1",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_PA-1"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_PA-4",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_PA-4"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_PA-7",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_PA-7"
+      }
+    ]
+  }
+}

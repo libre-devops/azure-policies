@@ -1,0 +1,78 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Renovate opens a pull request for each new version of the module, the provider, the actions, Terraform, just, ldo, ruff and LibreDevOpsHelpers. Each one is reviewed and has to pass every check before it merges.",
+  "extends": [
+    "config:best-practices"
+  ],
+  "timezone": "Europe/London",
+  "schedule": [
+    "* 0-6 * * 6"
+  ],
+  "minimumReleaseAge": "3 days",
+  "labels": [
+    "dependencies"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "ldo, run from PyPI in the justfile",
+      "managerFilePatterns": [
+        "/^justfile$/"
+      ],
+      "matchStrings": [
+        "uvx --from (?<depName>libre-devops-helpers)==(?<currentValue>[0-9][^ \"]*) ldo"
+      ],
+      "datasourceTemplate": "pypi"
+    },
+    {
+      "customType": "regex",
+      "description": "ruff, run from PyPI in the justfile",
+      "managerFilePatterns": [
+        "/^justfile$/"
+      ],
+      "matchStrings": [
+        "uvx ruff==(?<currentValue>[0-9][^ \"]*)"
+      ],
+      "depNameTemplate": "ruff",
+      "datasourceTemplate": "pypi"
+    },
+    {
+      "customType": "regex",
+      "description": "LibreDevOpsHelpers from the PowerShell Gallery: the version the scripts import",
+      "managerFilePatterns": [
+        "/^scripts/Import-LibreDevOpsHelpers\\.ps1$/"
+      ],
+      "matchStrings": [
+        "\\[string\\]\\$Version = '(?<currentValue>[0-9][^']*)'"
+      ],
+      "depNameTemplate": "LibreDevOpsHelpers",
+      "datasourceTemplate": "nuget",
+      "registryUrlTemplate": "https://www.powershellgallery.com/api/v2/"
+    },
+    {
+      "customType": "regex",
+      "description": "just, installed with uv in CI",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "rust-just==(?<currentValue>[0-9.]+)"
+      ],
+      "depNameTemplate": "rust-just",
+      "datasourceTemplate": "pypi"
+    },
+    {
+      "customType": "regex",
+      "description": "The Terraform the workflows run",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "terraform[_-]version: (?<currentValue>[0-9.]+)"
+      ],
+      "depNameTemplate": "hashicorp/terraform",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    }
+  ]
+}

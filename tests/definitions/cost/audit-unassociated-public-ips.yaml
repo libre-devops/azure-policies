@@ -1,0 +1,32 @@
+# What audit-unassociated-public-ips decides.
+parameters:
+  effect: Audit
+cases:
+  - name: A public IP associated with nothing
+    resource:
+      type: Microsoft.Network/publicIPAddresses
+      name: pip-old
+      location: uksouth
+      sku: {name: Standard}
+      properties: {publicIPAllocationMethod: Static}
+    expect: Audit
+  - name: A public IP on a network interface or load balancer
+    resource:
+      type: Microsoft.Network/publicIPAddresses
+      name: pip-lb
+      location: uksouth
+      sku: {name: Standard}
+      properties:
+        publicIPAllocationMethod: Static
+        ipConfiguration: {id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app/providers/Microsoft.Network/loadBalancers/lb-app/frontendIPConfigurations/frontend}
+    expect: compliant
+  - name: A public IP on a NAT gateway
+    resource:
+      type: Microsoft.Network/publicIPAddresses
+      name: pip-nat
+      location: uksouth
+      sku: {name: Standard}
+      properties:
+        publicIPAllocationMethod: Static
+        natGateway: {id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-net/providers/Microsoft.Network/natGateways/ng-egress}
+    expect: compliant

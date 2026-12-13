@@ -1,0 +1,128 @@
+# What deny-management-ports-from-internet decides, case by case. Each resource is written as
+# Azure Resource Manager holds it, so the same case reads a rule created on its own and one written
+# inside a network security group.
+parameters:
+  effect: Deny
+cases:
+  - name: SSH from anywhere, in a rule of its own
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRange: "22"}
+    expect: Deny
+  - name: RDP from the Internet service tag, in lower case
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-rdp
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: internet, destinationPortRange: "3389"}
+    expect: Deny
+  - name: A port range that holds SSH
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-range
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: 0.0.0.0/0, destinationPortRange: "20-30"}
+    expect: Deny
+  - name: Every port
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-all
+      properties: {access: Allow, direction: Inbound, protocol: "*", sourceAddressPrefix: "*", destinationPortRange: "*"}
+    expect: Deny
+  - name: RDP among several ports
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-web-and-rdp
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRanges: ["443", "3389"]}
+    expect: Deny
+  - name: The internet among several sources
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-mixed
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefixes: [10.0.0.0/8, 0.0.0.0/0], destinationPortRange: "22"}
+    expect: Deny
+  - name: SSH from the private network only
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-internal
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: 10.0.0.0/8, destinationPortRange: "22"}
+    expect: compliant
+  - name: A rule that blocks SSH from anywhere
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: deny-ssh
+      properties: {access: Deny, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRange: "22"}
+    expect: compliant
+  - name: HTTPS from anywhere
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-https
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRange: "443"}
+    expect: compliant
+  - name: Outbound SSH
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-out
+      properties: {access: Allow, direction: Outbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRange: "22"}
+    expect: compliant
+  - name: A range clear of the management ports
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-app-range
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRange: "8000-8100"}
+    expect: compliant
+  - name: WinRM, once the ports are widened to take it
+    parameters:
+      ports: ["22", "3389", "5985", "5986"]
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-winrm
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRange: "5985"}
+    expect: Deny
+  - name: A network security group with RDP open inside it
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-app
+      location: uksouth
+      properties:
+        securityRules:
+          - name: allow-https
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefix: "*", destinationPortRange: "443"}
+          - name: allow-rdp
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 110, sourceAddressPrefix: "*", destinationPortRange: "3389"}
+    expect: Deny
+  - name: A network security group with a range holding SSH inside it
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-range
+      location: uksouth
+      properties:
+        securityRules:
+          - name: allow-low-ports
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefix: Internet, destinationPortRanges: ["80", "1-1024"]}
+    expect: Deny
+  - name: A network security group whose rules are all safe
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-safe
+      location: uksouth
+      properties:
+        securityRules:
+          - name: allow-https
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefix: "*", destinationPortRange: "443"}
+          - name: allow-ssh-internal
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 110, sourceAddressPrefix: VirtualNetwork, destinationPortRange: "22"}
+    expect: compliant
+  - name: A network security group with no rules
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-empty
+      location: uksouth
+      properties: {securityRules: []}
+    expect: compliant
+  - name: Something that is not a network security group
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stapp
+      location: uksouth
+      properties: {}
+    expect: not_applicable

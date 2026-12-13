@@ -1,0 +1,47 @@
+{
+  "name": "audit-unassociated-public-ips",
+  "properties": {
+    "displayName": "Public IP addresses should be associated with a resource",
+    "description": "Reports public IP addresses associated with neither a network interface, load balancer, gateway or firewall (an IP configuration) nor a NAT gateway. A Standard public IP is billed whether it is used or not.",
+    "mode": "Indexed",
+    "metadata": {
+      "category": "Cost Optimization",
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Audit to report, Disabled to switch off."
+        }
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Network/publicIPAddresses"
+          },
+          {
+            "field": "Microsoft.Network/publicIPAddresses/ipConfiguration.id",
+            "exists": "false"
+          },
+          {
+            "field": "Microsoft.Network/publicIPAddresses/natGateway.id",
+            "exists": "false"
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

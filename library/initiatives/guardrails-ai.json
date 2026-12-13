@@ -1,0 +1,152 @@
+{
+  "name": "guardrails-ai",
+  "properties": {
+    "displayName": "Guardrails: AI",
+    "description": "Azure AI services (Azure OpenAI included) and Azure AI Search: key-based (local) authentication off, network access restricted, a managed identity on Cognitive Services accounts, and resource logs on.",
+    "policyType": "Custom",
+    "metadata": {
+      "category": "Azure Ai Services",
+      "version": "1.0.0",
+      "source": "https://github.com/libre-devops/azure-policies",
+      "builtInsCheckedOn": "2026-12-13"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "effect",
+          "description": "Audit, Deny or Disabled, for every member that can deny. Start with Audit, read the compliance results, then move to Deny."
+        },
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "auditIfNotExistsEffect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "auditIfNotExistsEffect",
+          "description": "AuditIfNotExists or Disabled, for the members that report a missing related resource."
+        },
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      }
+    },
+    "policyDefinitions": [
+      {
+        "policyDefinitionReferenceId": "azure-ai-services-resources-key-access-disabled-disable-local",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/71ef260a-8f18-47b7-abcb-62d0673d94dc",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IM-1"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "azure-ai-services-resources-restrict-network-access",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/037eea7a-bd0a-46c5-9a66-03aea78705d3",
+        "definitionVersion": "3.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_NS-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "cognitive-services-accounts-use-managed-identity",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/fe3fd216-4f83-4fc1-8984-2bbec80a3418",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IM-3"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "diagnostic-logs-azure-ai-services-resources-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/1b4d1c4e-934c-4703-944c-27c82c06bebb",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_LT-3"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "azure-ai-search-services-local-authentication-methods-disabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/6300012e-e9a4-4649-b41f-a85f5c43be91",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IM-1"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "azure-ai-search-services-disable-public-network-access",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/ee980b6d-0eca-4501-8d54-f6290fd512c3",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_NS-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "resource-logs-search-services-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/b4330a05-a843-4bc8-bf9a-cacce50c67f4",
+        "definitionVersion": "5.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_LT-3"
+        ]
+      }
+    ],
+    "policyDefinitionGroups": [
+      {
+        "name": "Azure_Security_Benchmark_v3.0_IM-1",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_IM-1"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_IM-3",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_IM-3"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_LT-3",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_LT-3"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_NS-2",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_NS-2"
+      }
+    ]
+  }
+}

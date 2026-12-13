@@ -1,0 +1,94 @@
+# Plans the library and the guardrails on a pull request, and plans and applies them when they
+# reach main, through libre-devops/terraform-azure with OIDC: no secret is stored. It does nothing
+# until the repository variable DEPLOY_ENABLED is true; docs/deploying.md sets up the identity,
+# the state, the management group and the production environment's reviewers first.
+name: Deploy
+
+on:
+  pull_request:
+    paths: ["library/**", "exemptions/**", "terraform/**", ".github/workflows/deploy.yml"]
+  push:
+    branches: [main]
+    paths: ["library/**", "exemptions/**", "terraform/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  # One run at a time against the management group, and never cancelled halfway through an apply.
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Plan
+    # A fork's pull request gets no OIDC token, so only a branch of this repository is planned.
+    if: >-
+      vars.DEPLOY_ENABLED == 'true' && github.event_name == 'pull_request'
+      && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TF_VAR_management_group_id: ${{ vars.MANAGEMENT_GROUP_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Plan the guardrails
+        uses: libre-devops/terraform-azure@6abf8687f8c35f5cdf58b6bece85f89bae6119cb # v1.0.1
+        with:
+          terraform-code-location: .
+          terraform-stack-to-run-json: '["terraform"]'
+          terraform-workspace: ${{ vars.TERRAFORM_WORKSPACE || 'prod' }}
+          terraform-version: 1.17.3
+          run-terraform-plan: true
+          run-terraform-apply: false
+          arm-client-id: ${{ vars.AZURE_CLIENT_ID }}
+          arm-tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          arm-subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          firewall-storage-account-name: ${{ vars.TFSTATE_STORAGE_ACCOUNT }}
+          firewall-storage-resource-group: ${{ vars.TFSTATE_RESOURCE_GROUP }}
+          terraform-init-extra-args-json: >-
+            ["-backend-config=resource_group_name=${{ vars.TFSTATE_RESOURCE_GROUP }}",
+            "-backend-config=storage_account_name=${{ vars.TFSTATE_STORAGE_ACCOUNT }}",
+            "-backend-config=container_name=${{ vars.TFSTATE_BLOB_CONTAINER }}",
+            "-backend-config=key=azure-policies.terraform.tfstate"]
+
+  apply:
+    name: Plan and apply
+    if: >-
+      vars.DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main'
+      && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    # The production environment's required reviewers approve each apply.
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TF_VAR_management_group_id: ${{ vars.MANAGEMENT_GROUP_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Plan and apply the guardrails
+        uses: libre-devops/terraform-azure@6abf8687f8c35f5cdf58b6bece85f89bae6119cb # v1.0.1
+        with:
+          terraform-code-location: .
+          terraform-stack-to-run-json: '["terraform"]'
+          terraform-workspace: ${{ vars.TERRAFORM_WORKSPACE || 'prod' }}
+          terraform-version: 1.17.3
+          run-terraform-plan: true
+          run-terraform-apply: true
+          arm-client-id: ${{ vars.AZURE_CLIENT_ID }}
+          arm-tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          arm-subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          firewall-storage-account-name: ${{ vars.TFSTATE_STORAGE_ACCOUNT }}
+          firewall-storage-resource-group: ${{ vars.TFSTATE_RESOURCE_GROUP }}
+          terraform-init-extra-args-json: >-
+            ["-backend-config=resource_group_name=${{ vars.TFSTATE_RESOURCE_GROUP }}",
+            "-backend-config=storage_account_name=${{ vars.TFSTATE_STORAGE_ACCOUNT }}",
+            "-backend-config=container_name=${{ vars.TFSTATE_BLOB_CONTAINER }}",
+            "-backend-config=key=azure-policies.terraform.tfstate"]

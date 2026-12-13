@@ -1,0 +1,18 @@
+# Azure AI services and AI Search authenticate with Microsoft Entra ID rather than keys, sit behind a
+# network boundary, and log.
+name: guardrails-ai
+displayName: "Guardrails: AI"
+description: >-
+  Azure AI services (Azure OpenAI included) and Azure AI Search: key-based (local) authentication
+  off, network access restricted, a managed identity on Cognitive Services accounts, and resource
+  logs on.
+category: Azure Ai Services
+version: 1.0.0
+members:
+  - builtin: Azure AI Services resources should have key access disabled (disable local authentication)
+  - builtin: Azure AI Services resources should restrict network access
+  - builtin: Cognitive Services accounts should use a managed identity
+  - builtin: Diagnostic logs in Azure AI services resources should be enabled
+  - builtin: Azure AI Search services should have local authentication methods disabled
+  - builtin: Azure AI Search services should disable public network access
+  - builtin: Resource logs in Search services should be enabled

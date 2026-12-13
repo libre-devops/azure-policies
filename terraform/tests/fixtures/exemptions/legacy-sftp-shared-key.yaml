@@ -1,0 +1,9 @@
+assignment: guardrails-storage
+scope: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy-sftp
+category: Waiver
+reason: The SFTP partner integration signs in with a shared key until it moves to Entra ID.
+owner: integration-team@example.com
+expires: "2027-03-31"
+ticket: CHG-1234
+references:
+  - storage-accounts-prevent-shared-key-access

@@ -1,0 +1,37 @@
+# What tag-value-allowed decides.
+parameters:
+  tagName: Environment
+  allowedValues: [prd, dev]
+  effect: Deny
+cases:
+  - name: An allowed value
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stapp
+      location: uksouth
+      tags: {Environment: prd}
+      properties: {}
+    expect: compliant
+  - name: An allowed value in another case
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stapp
+      location: uksouth
+      tags: {Environment: PRD}
+      properties: {}
+    expect: compliant
+  - name: A value outside the list
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stapp
+      location: uksouth
+      tags: {Environment: uat}
+      properties: {}
+    expect: Deny
+  - name: No tag, which require-tag looks after
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stapp
+      location: uksouth
+      properties: {}
+    expect: compliant

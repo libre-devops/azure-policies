@@ -1,0 +1,303 @@
+{
+  "name": "guardrails-containers",
+  "properties": {
+    "displayName": "Guardrails: Containers",
+    "description": "AKS clusters use Microsoft Entra ID with local accounts off, managed and workload identities, automatic cluster and node OS upgrades, Image Cleaner, the Azure Policy add-on and the Defender profile, no command invoke, and resource logs. Container registries refuse unrestricted network access, the admin account, anonymous pulls and ARM audience tokens. Container apps answer over HTTPS only and use a managed identity.",
+    "policyType": "Custom",
+    "metadata": {
+      "category": "Kubernetes",
+      "version": "1.0.0",
+      "source": "https://github.com/libre-devops/azure-policies",
+      "builtInsCheckedOn": "2026-12-13"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "effect",
+          "description": "Audit, Deny or Disabled, for every member that can deny. Start with Audit, read the compliance results, then move to Deny."
+        },
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "auditIfNotExistsEffect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "auditIfNotExistsEffect",
+          "description": "AuditIfNotExists or Disabled, for the members that report a missing related resource."
+        },
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "auditEffect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "auditEffect",
+          "description": "Audit or Disabled, for the members that can only report."
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "policyDefinitions": [
+      {
+        "policyDefinitionReferenceId": "azure-kubernetes-service-clusters-enable-microsoft-entra-id",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/450d2877-ebea-41e8-b00c-e286317d21bf",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IM-1"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "azure-kubernetes-service-clusters-local-authentication-methods",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/993c2fcd-2b29-49d2-9eb0-df2c3a730c32",
+        "definitionVersion": "2.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IM-1"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "azure-kubernetes-service-clusters-use-managed-identities",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/da6e2401-19da-4532-9141-fb8fbde08431",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IM-3"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "azure-kubernetes-service-clusters-enable-workload-identity",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/2cc2e023-0dac-4046-875b-178f683929d5",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          }
+        }
+      },
+      {
+        "policyDefinitionReferenceId": "azure-kubernetes-service-clusters-enable-cluster-auto-upgrade",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/5c345cdf-2049-47e0-b8fe-b0e96bc2df35",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          }
+        }
+      },
+      {
+        "policyDefinitionReferenceId": "azure-kubernetes-service-clusters-enable-node-os-auto-upgrade",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/04408ca5-aa10-42ce-8536-98955cdddd4c",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          }
+        }
+      },
+      {
+        "policyDefinitionReferenceId": "azure-kubernetes-service-clusters-enable-image-cleaner",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/af3c26b2-6fad-493e-9236-9c68928516ab",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          }
+        }
+      },
+      {
+        "policyDefinitionReferenceId": "azure-kubernetes-service-clusters-disable-command-invoke",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/89f2d532-c53c-4f8f-9afa-4927b1114a0d",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_PA-7"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "azure-policy-add-kubernetes-service-aks-installed-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/0a15ec92-a229-4763-bb14-0ea34a568f8d",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_PV-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "azure-kubernetes-service-clusters-defender-profile-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/a1840de2-8088-4ea8-b153-b4c723e9cb01",
+        "definitionVersion": "2.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_LT-1",
+          "Azure_Security_Benchmark_v3.0_LT-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "resource-logs-azure-kubernetes-service-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/245fc9df-fa96-4414-9a0b-3738c2f7341c",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_LT-3"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "container-registries-not-allow-unrestricted-network-access",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/d0793b48-0edc-4296-a390-4c75d1bdfd71",
+        "definitionVersion": "2.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_NS-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "container-registries-local-admin-account-disabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/dc921057-6b28-4fbe-9b83-f7bec05db6c2",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IM-1"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "container-registries-anonymous-authentication-disabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/9f2dea28-e834-476c-99c5-3507b4728395",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IM-1"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "container-registries-arm-audience-token-authentication-disabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/42781ec6-6127-4c30-bdfa-fb423a0047d3",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IM-1"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "container-apps-only-accessible-over-https",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/0e80e269-43a4-4ae9-b5bc-178126b8a5cb",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_DP-3"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "managed-identity-enabled-container-apps",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/b874ab2d-72dd-47f1-8cb5-4a306478a4e7",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IM-3"
+        ]
+      }
+    ],
+    "policyDefinitionGroups": [
+      {
+        "name": "Azure_Security_Benchmark_v3.0_DP-3",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_DP-3"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_IM-1",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_IM-1"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_IM-3",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_IM-3"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_LT-1",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_LT-1"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_LT-2",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_LT-2"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_LT-3",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_LT-3"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_NS-2",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_NS-2"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_PA-7",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_PA-7"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_PV-2",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_PV-2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "name": "guardrails-messaging",
+  "properties": {
+    "displayName": "Guardrails: Messaging",
+    "description": "Event Hub and Service Bus namespaces: local (SAS key) authentication off, no authorisation rules beyond RootManageSharedAccessKey, public network access off, and resource logs on. The built-ins for their minimum TLS version are still in preview, so they wait.",
+    "policyType": "Custom",
+    "metadata": {
+      "category": "Event Hub",
+      "version": "1.0.0",
+      "source": "https://github.com/libre-devops/azure-policies",
+      "builtInsCheckedOn": "2026-12-13"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "effect",
+          "description": "Audit, Deny or Disabled, for every member that can deny. Start with Audit, read the compliance results, then move to Deny."
+        },
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "auditIfNotExistsEffect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "auditIfNotExistsEffect",
+          "description": "AuditIfNotExists or Disabled, for the members that report a missing related resource."
+        },
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      }
+    },
+    "policyDefinitions": [
+      {
+        "policyDefinitionReferenceId": "azure-event-hub-namespaces-local-authentication-methods-disabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/5d4e3c65-4873-47be-94f3-6f8b953a3598",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IM-1"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "event-hub-authorization-rules-root-key-only",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/b278e460-7cfc-4451-8294-cccc40a940d7",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_PA-7"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "event-hub-namespaces-disable-public-network-access",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/0602787f-9896-402a-a6e1-39ee63ee435e",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_NS-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "resource-logs-event-hub-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/83a214f7-d01a-484b-91a9-ed54470c9a6a",
+        "definitionVersion": "5.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_LT-3"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "azure-service-bus-namespaces-local-authentication-methods",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/cfb11c26-f069-4c14-8e36-56c394dae5af",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IM-1"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "service-bus-authorization-rules-root-key-only",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/a1817ec0-a368-432a-8057-8371e17ac6ee",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_PA-7"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "service-bus-namespaces-disable-public-network-access",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/cbd11fd3-3002-4907-b6c8-579f0e700e13",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_NS-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "resource-logs-service-bus-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/f8d36e2f-389b-4ee4-898d-21aeb69a0f45",
+        "definitionVersion": "5.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_LT-3"
+        ]
+      }
+    ],
+    "policyDefinitionGroups": [
+      {
+        "name": "Azure_Security_Benchmark_v3.0_IM-1",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_IM-1"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_LT-3",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_LT-3"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_NS-2",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_NS-2"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_PA-7",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_PA-7"
+      }
+    ]
+  }
+}

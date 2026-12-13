@@ -1,0 +1,15 @@
+# Virtual machines encrypt at the host, use managed disks that are not exported publicly, and are
+# backed up.
+name: guardrails-compute
+displayName: "Guardrails: Compute"
+description: >-
+  Virtual machines and scale sets encrypt at the host, use managed disks, are backed up, and are not
+  classic; managed disks refuse public network access for export and upload.
+category: Compute
+version: 1.0.0
+members:
+  - builtin: Virtual machines and virtual machine scale sets should have encryption at host enabled
+  - builtin: Audit VMs that do not use managed disks
+  - builtin: Managed disks should disable public network access
+  - builtin: Azure Backup should be enabled for Virtual Machines
+  - builtin: Virtual machines should be migrated to new Azure Resource Manager resources

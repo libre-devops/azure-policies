@@ -1,0 +1,29 @@
+# What audit-subscriptions-without-budget decides. The budgets are the related resources it looks
+# for in the subscription.
+parameters:
+  effect: AuditIfNotExists
+cases:
+  - name: A subscription with no budget
+    resource:
+      type: Microsoft.Resources/subscriptions
+      name: 00000000-0000-0000-0000-000000000000
+      properties: {displayName: sub-app-prd}
+    related: []
+    expect: AuditIfNotExists
+  - name: A subscription with a budget
+    resource:
+      type: Microsoft.Resources/subscriptions
+      name: 00000000-0000-0000-0000-000000000000
+      properties: {displayName: sub-app-prd}
+    related:
+      - type: Microsoft.Consumption/budgets
+        name: budget-monthly
+        properties: {amount: 1000, category: Cost, timeGrain: Monthly}
+    expect: compliant
+  - name: A resource group
+    resource:
+      type: Microsoft.Resources/subscriptions/resourceGroups
+      name: rg-app
+      location: uksouth
+      properties: {}
+    expect: not_applicable

@@ -1,0 +1,28 @@
+# What require-tag-on-resource-groups decides.
+parameters:
+  tagName: CostCentre
+  effect: Deny
+cases:
+  - name: A resource group without the tag
+    resource:
+      type: Microsoft.Resources/subscriptions/resourceGroups
+      name: rg-app
+      location: uksouth
+      tags: {Environment: prd}
+      properties: {}
+    expect: Deny
+  - name: A resource group with it
+    resource:
+      type: Microsoft.Resources/subscriptions/resourceGroups
+      name: rg-app
+      location: uksouth
+      tags: {CostCentre: "1234"}
+      properties: {}
+    expect: compliant
+  - name: A resource, which require-tag looks after
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stapp
+      location: uksouth
+      properties: {}
+    expect: not_applicable

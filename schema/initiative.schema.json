@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/libre-devops/azure-policies/schema/initiative.schema.json",
+  "title": "Initiative manifest",
+  "description": "One initiative in initiatives/, which scripts/build_initiatives.py turns into library/initiatives/<name>.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "displayName", "description", "category", "version", "members"],
+  "properties": {
+    "name": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 24, "description": "The file's name, and the assignment's: 24 characters at most, Azure's limit at a management group."},
+    "displayName": {"type": "string", "minLength": 1, "maxLength": 128},
+    "description": {"type": "string", "minLength": 1, "maxLength": 1024},
+    "category": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$", "description": "The initiative's own version: a member added or removed is a minor change, an effect tightened a major one."},
+    "parameters": {
+      "type": "object",
+      "description": "Parameters of the whole initiative, which members read as [parameters('name')], in Azure's own form.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type", "metadata"],
+        "properties": {
+          "type": {"enum": ["String", "Array", "Object", "Boolean", "Integer", "Float", "DateTime"]},
+          "metadata": {"type": "object", "required": ["displayName", "description"]}
+        }
+      }
+    },
+    "members": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "builtin": {"type": "string", "minLength": 1, "description": "A built-in's display name, or its GUID when the name is shared."},
+          "library": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "One of this library's own definitions, by name."},
+          "parameters": {"type": "object", "description": "Values for the member's other parameters."},
+          "referenceId": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64, "description": "The member's id in the initiative, which exemptions name. Made from the display name when not given."}
+        },
+        "oneOf": [{"required": ["builtin"]}, {"required": ["library"]}]
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "name": "deny-subnet-without-nsg",
+  "properties": {
+    "displayName": "Subnets should have a network security group",
+    "description": "Flags a subnet created or updated without a network security group, unless its name is one Azure keeps for a service that refuses one (GatewaySubnet and the firewall and route server subnets). It reads subnets created on their own and subnets written inside a virtual network. With Deny, Terraform must give the subnet its network security group as it creates it: azurerm_subnet with a separate azurerm_subnet_network_security_group_association creates the subnet bare first, which is denied, so write the subnets inside azurerm_virtual_network (its subnet blocks take security_group) or create them with azapi.",
+    "mode": "All",
+    "metadata": {
+      "category": "Network",
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Audit to report, Deny to block, Disabled to switch off. Start with Audit."
+        }
+      },
+      "excludedSubnets": {
+        "type": "Array",
+        "defaultValue": [
+          "GatewaySubnet",
+          "AzureFirewallSubnet",
+          "AzureFirewallManagementSubnet",
+          "RouteServerSubnet"
+        ],
+        "metadata": {
+          "displayName": "Subnets left out",
+          "description": "Subnet names that need no network security group. AzureBastionSubnet takes one with Bastion's own rules, so it is not left out by default."
+        }
+      }
+    },
+    "policyRule": {
+      "if": {
+        "anyOf": [
+          {
+            "allOf": [
+              {
+                "field": "type",
+                "equals": "Microsoft.Network/virtualNetworks/subnets"
+              },
+              {
+                "field": "name",
+                "notIn": "[parameters('excludedSubnets')]"
+              },
+              {
+                "field": "Microsoft.Network/virtualNetworks/subnets/networkSecurityGroup.id",
+                "exists": "false"
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "field": "type",
+                "equals": "Microsoft.Network/virtualNetworks"
+              },
+              {
+                "count": {
+                  "field": "Microsoft.Network/virtualNetworks/subnets[*]",
+                  "where": {
+                    "allOf": [
+                      {
+                        "field": "Microsoft.Network/virtualNetworks/subnets[*].name",
+                        "notIn": "[parameters('excludedSubnets')]"
+                      },
+                      {
+                        "field": "Microsoft.Network/virtualNetworks/subnets[*].networkSecurityGroup.id",
+                        "exists": "false"
+                      }
+                    ]
+                  }
+                },
+                "greater": 0
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

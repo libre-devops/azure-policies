@@ -1,0 +1,91 @@
+{
+  "name": "guardrails-tagging",
+  "properties": {
+    "displayName": "Guardrails: Tagging",
+    "description": "Resource groups and resources carry the tag (Environment by default), and where a resource has it, its value comes from the allowed list.",
+    "policyType": "Custom",
+    "metadata": {
+      "category": "Tags",
+      "version": "1.0.0",
+      "source": "https://github.com/libre-devops/azure-policies",
+      "builtInsCheckedOn": "2026-12-13"
+    },
+    "parameters": {
+      "tagName": {
+        "type": "String",
+        "defaultValue": "Environment",
+        "metadata": {
+          "displayName": "Tag name",
+          "description": "The tag every resource group and resource must carry."
+        }
+      },
+      "allowedValues": {
+        "type": "Array",
+        "defaultValue": [
+          "prd",
+          "ppd",
+          "tst",
+          "dev"
+        ],
+        "metadata": {
+          "displayName": "Allowed values",
+          "description": "The values the tag may hold. Azure Policy compares them without regard to case."
+        }
+      },
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "effect",
+          "description": "Audit, Deny or Disabled, for every member that can deny. Start with Audit, read the compliance results, then move to Deny."
+        },
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "policyDefinitions": [
+      {
+        "policyDefinitionReferenceId": "require-tag-on-resource-groups",
+        "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/placeholder/providers/Microsoft.Authorization/policyDefinitions/require-tag-on-resource-groups",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          },
+          "tagName": {
+            "value": "[parameters('tagName')]"
+          }
+        }
+      },
+      {
+        "policyDefinitionReferenceId": "require-tag",
+        "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/placeholder/providers/Microsoft.Authorization/policyDefinitions/require-tag",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          },
+          "tagName": {
+            "value": "[parameters('tagName')]"
+          }
+        }
+      },
+      {
+        "policyDefinitionReferenceId": "tag-value-allowed",
+        "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/placeholder/providers/Microsoft.Authorization/policyDefinitions/tag-value-allowed",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          },
+          "allowedValues": {
+            "value": "[parameters('allowedValues')]"
+          },
+          "tagName": {
+            "value": "[parameters('tagName')]"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+# Event Hubs and Service Bus authenticate with Microsoft Entra ID, keep off the public internet, and
+# log.
+name: guardrails-messaging
+displayName: "Guardrails: Messaging"
+description: >-
+  Event Hub and Service Bus namespaces: local (SAS key) authentication off, no authorisation rules
+  beyond RootManageSharedAccessKey, public network access off, and resource logs on. The built-ins
+  for their minimum TLS version are still in preview, so they wait.
+category: Event Hub
+version: 1.0.0
+members:
+  - builtin: Azure Event Hub namespaces should have local authentication methods disabled
+  - builtin: All authorization rules except RootManageSharedAccessKey should be removed from Event Hub namespace
+    referenceId: event-hub-authorization-rules-root-key-only
+  - builtin: Event Hub Namespaces should disable public network access
+  - builtin: Resource logs in Event Hub should be enabled
+  - builtin: Azure Service Bus namespaces should have local authentication methods disabled
+  - builtin: All authorization rules except RootManageSharedAccessKey should be removed from Service Bus namespace
+    referenceId: service-bus-authorization-rules-root-key-only
+  - builtin: Service Bus Namespaces should disable public network access
+  - builtin: Resource logs in Service Bus should be enabled

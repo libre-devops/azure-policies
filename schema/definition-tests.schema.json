@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/libre-devops/azure-policies/schema/definition-tests.schema.json",
+  "title": "Definition tests",
+  "description": "The cases for one definition in library/definitions, at the same path under tests/definitions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["cases"],
+  "properties": {
+    "parameters": {"type": "object", "description": "The definition's parameter values for every case."},
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "resource", "expect"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "parameters": {"type": "object", "description": "Values that replace the file's for this case."},
+          "resource": {
+            "type": "object",
+            "required": ["type", "name"],
+            "description": "The resource as Azure Resource Manager holds it: type, name, location, tags, kind, sku and properties.",
+            "properties": {"type": {"type": "string", "pattern": "^[A-Za-z0-9.]+/[A-Za-z0-9/]+$"}, "name": {"type": "string"}}
+          },
+          "related": {
+            "type": "array",
+            "description": "The resources an AuditIfNotExists or DeployIfNotExists rule looks for.",
+            "items": {"type": "object", "required": ["type", "name"]}
+          },
+          "expect": {
+            "type": "string",
+            "description": "The effect the rule gives (Deny, Audit, AuditIfNotExists ...), compliant when its condition is false, or not_applicable when the resource is not of a type it reads.",
+            "pattern": "^(compliant|not_applicable|Append|Audit|AuditIfNotExists|Deny|DenyAction|AuditAction|DeployIfNotExists|Modify|Disabled|Manual)$"
+          }
+        }
+      }
+    }
+  }
+}

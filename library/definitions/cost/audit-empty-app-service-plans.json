@@ -1,0 +1,43 @@
+{
+  "name": "audit-empty-app-service-plans",
+  "properties": {
+    "displayName": "App Service plans should host at least one app",
+    "description": "Reports App Service plans with no web or function apps, which are billed for their instances all the same. The number of apps is filled in by Azure, so a plan is judged at the compliance scan after it is created, not as it is created.",
+    "mode": "Indexed",
+    "metadata": {
+      "category": "Cost Optimization",
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Audit to report, Disabled to switch off."
+        }
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Web/serverfarms"
+          },
+          {
+            "field": "Microsoft.Web/serverFarms/numberOfSites",
+            "equals": 0
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

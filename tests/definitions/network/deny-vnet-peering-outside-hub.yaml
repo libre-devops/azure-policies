@@ -1,0 +1,54 @@
+# What deny-vnet-peering-outside-hub decides, with the hub as the one network spokes may peer with.
+parameters:
+  effect: Deny
+  allowedRemoteNetworks:
+    - /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-hub/providers/Microsoft.Network/virtualNetworks/vnet-hub
+cases:
+  - name: A peering to the hub
+    resource:
+      type: Microsoft.Network/virtualNetworks/virtualNetworkPeerings
+      name: to-hub
+      properties:
+        remoteVirtualNetwork: {id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-hub/providers/Microsoft.Network/virtualNetworks/vnet-hub}
+    expect: compliant
+  - name: A peering to the hub, its id in another case
+    resource:
+      type: Microsoft.Network/virtualNetworks/virtualNetworkPeerings
+      name: to-hub
+      properties:
+        remoteVirtualNetwork: {id: /subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/RG-HUB/providers/microsoft.network/virtualnetworks/vnet-hub}
+    expect: compliant
+  - name: A peering straight to another spoke
+    resource:
+      type: Microsoft.Network/virtualNetworks/virtualNetworkPeerings
+      name: to-spoke-b
+      properties:
+        remoteVirtualNetwork: {id: /subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-spoke-b/providers/Microsoft.Network/virtualNetworks/vnet-spoke-b}
+    expect: Deny
+  - name: A virtual network written with a peering to another spoke inside it
+    resource:
+      type: Microsoft.Network/virtualNetworks
+      name: vnet-spoke-a
+      location: uksouth
+      properties:
+        addressSpace: {addressPrefixes: [10.2.0.0/16]}
+        virtualNetworkPeerings:
+          - name: to-hub
+            properties:
+              remoteVirtualNetwork: {id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-hub/providers/Microsoft.Network/virtualNetworks/vnet-hub}
+          - name: to-spoke-b
+            properties:
+              remoteVirtualNetwork: {id: /subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-spoke-b/providers/Microsoft.Network/virtualNetworks/vnet-spoke-b}
+    expect: Deny
+  - name: A virtual network peered with the hub alone
+    resource:
+      type: Microsoft.Network/virtualNetworks
+      name: vnet-spoke-a
+      location: uksouth
+      properties:
+        addressSpace: {addressPrefixes: [10.2.0.0/16]}
+        virtualNetworkPeerings:
+          - name: to-hub
+            properties:
+              remoteVirtualNetwork: {id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-hub/providers/Microsoft.Network/virtualNetworks/vnet-hub}
+    expect: compliant

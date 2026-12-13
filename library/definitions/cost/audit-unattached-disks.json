@@ -1,0 +1,43 @@
+{
+  "name": "audit-unattached-disks",
+  "properties": {
+    "displayName": "Managed disks should be attached to a virtual machine",
+    "description": "Reports managed disks that no virtual machine uses, which are billed all the same. A disk kept on purpose (detached for a restore, say) is exempted with a reason and an expiry.",
+    "mode": "Indexed",
+    "metadata": {
+      "category": "Cost Optimization",
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "effect": {
+        "type": "String",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Audit to report, Disabled to switch off."
+        }
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Compute/disks"
+          },
+          {
+            "field": "Microsoft.Compute/disks/diskState",
+            "equals": "Unattached"
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

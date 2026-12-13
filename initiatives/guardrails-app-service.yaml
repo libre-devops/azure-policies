@@ -1,0 +1,27 @@
+# Web apps and function apps answer over HTTPS and current TLS only, deploy without basic
+# authentication, use managed identities, and keep remote debugging off.
+name: guardrails-app-service
+displayName: "Guardrails: App Service"
+description: >-
+  App Service apps and function apps: HTTPS only, the latest TLS version, FTPS only, no basic
+  (local) authentication for FTP or SCM deployments, remote debugging off, a managed identity, and
+  public network access off.
+category: App Service
+version: 1.0.0
+members:
+  - builtin: App Service apps should only be accessible over HTTPS
+  - builtin: Function apps should only be accessible over HTTPS
+  - builtin: App Service apps should use the latest TLS version
+  - builtin: Function apps should use the latest TLS version
+  - builtin: App Service apps should require FTPS only
+  - builtin: Function apps should require FTPS only
+  - builtin: App Service apps should have local authentication methods disabled for FTP deployments
+  - builtin: App Service apps should have local authentication methods disabled for SCM site deployments
+  - builtin: Function apps should have local authentication methods disabled for FTP deployments
+  - builtin: Function apps should have local authentication methods disabled for SCM site deployments
+  - builtin: App Service apps should have remote debugging turned off
+  - builtin: Function apps should have remote debugging turned off
+  - builtin: App Service apps should use managed identity
+  - builtin: Function apps should use managed identity
+  - builtin: App Service apps should disable public network access
+  - builtin: Function apps should disable public network access

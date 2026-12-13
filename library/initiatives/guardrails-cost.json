@@ -1,0 +1,78 @@
+{
+  "name": "guardrails-cost",
+  "properties": {
+    "displayName": "Guardrails: Cost",
+    "description": "Reports unattached managed disks, public IP addresses associated with nothing, App Service plans hosting no apps, and subscriptions without a budget.",
+    "policyType": "Custom",
+    "metadata": {
+      "category": "Cost Optimization",
+      "version": "1.0.0",
+      "source": "https://github.com/libre-devops/azure-policies",
+      "builtInsCheckedOn": "2026-12-13"
+    },
+    "parameters": {
+      "auditIfNotExistsEffect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "auditIfNotExistsEffect",
+          "description": "AuditIfNotExists or Disabled, for the members that report a missing related resource."
+        },
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "auditEffect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "auditEffect",
+          "description": "Audit or Disabled, for the members that can only report."
+        },
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      }
+    },
+    "policyDefinitions": [
+      {
+        "policyDefinitionReferenceId": "audit-unattached-disks",
+        "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/placeholder/providers/Microsoft.Authorization/policyDefinitions/audit-unattached-disks",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          }
+        }
+      },
+      {
+        "policyDefinitionReferenceId": "audit-unassociated-public-ips",
+        "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/placeholder/providers/Microsoft.Authorization/policyDefinitions/audit-unassociated-public-ips",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          }
+        }
+      },
+      {
+        "policyDefinitionReferenceId": "audit-empty-app-service-plans",
+        "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/placeholder/providers/Microsoft.Authorization/policyDefinitions/audit-empty-app-service-plans",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditEffect')]"
+          }
+        }
+      },
+      {
+        "policyDefinitionReferenceId": "audit-subscriptions-without-budget",
+        "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/placeholder/providers/Microsoft.Authorization/policyDefinitions/audit-subscriptions-without-budget",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        }
+      }
+    ]
+  }
+}

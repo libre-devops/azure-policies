@@ -1,0 +1,14 @@
+# An exemption: copy this to exemptions/<name>.yaml, named for what it exempts. It is reviewed like
+# any change, and the first plan after its expiry fails until it is renewed with a new reason or
+# deleted. docs/exemptions.md says when to ask for one.
+assignment: guardrails-storage
+scope: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-example
+category: Waiver
+reason: Say why in a sentence the next reader understands, and what puts it right.
+owner: team@example.com
+# The last day it applies, quoted, and at most a year ahead.
+expires: "2027-06-30"
+ticket: CHG-0000
+# Leave out to exempt from the whole initiative. Reference ids are in docs/guardrails.md.
+references:
+  - storage-account-public-access-disallowed

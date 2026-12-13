@@ -1,0 +1,15 @@
+# Money left running: disks nothing uses, public IPs attached to nothing, App Service plans with no
+# apps, and subscriptions nobody set a budget for. No built-in covers these, so all four are this
+# library's own.
+name: guardrails-cost
+displayName: "Guardrails: Cost"
+description: >-
+  Reports unattached managed disks, public IP addresses associated with nothing, App Service plans
+  hosting no apps, and subscriptions without a budget.
+category: Cost Optimization
+version: 1.0.0
+members:
+  - library: audit-unattached-disks
+  - library: audit-unassociated-public-ips
+  - library: audit-empty-app-service-plans
+  - library: audit-subscriptions-without-budget

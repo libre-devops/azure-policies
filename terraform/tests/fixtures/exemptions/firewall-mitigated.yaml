@@ -1,0 +1,6 @@
+assignment: guardrails-network
+scope: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-hub
+category: Mitigated
+reason: The hub's subnets are filtered by Azure Firewall, which every route goes through.
+owner: network-team@example.com
+expires: "2027-06-30"

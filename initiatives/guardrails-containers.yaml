@@ -1,0 +1,31 @@
+# Kubernetes clusters sign in through Microsoft Entra ID with no local accounts, keep themselves
+# patched, and run the Azure Policy and Defender add-ons; registries and container apps close the
+# obvious doors.
+name: guardrails-containers
+displayName: "Guardrails: Containers"
+description: >-
+  AKS clusters use Microsoft Entra ID with local accounts off, managed and workload identities,
+  automatic cluster and node OS upgrades, Image Cleaner, the Azure Policy add-on and the Defender
+  profile, no command invoke, and resource logs. Container registries refuse unrestricted network
+  access, the admin account, anonymous pulls and ARM audience tokens. Container apps answer over
+  HTTPS only and use a managed identity.
+category: Kubernetes
+version: 1.0.0
+members:
+  - builtin: Azure Kubernetes Service Clusters should enable Microsoft Entra ID integration
+  - builtin: Azure Kubernetes Service Clusters should have local authentication methods disabled
+  - builtin: Azure Kubernetes Service Clusters should use managed identities
+  - builtin: Azure Kubernetes Service Clusters should enable workload identity
+  - builtin: Azure Kubernetes Service Clusters should enable cluster auto-upgrade
+  - builtin: Azure Kubernetes Service Clusters should enable node os auto-upgrade
+  - builtin: Azure Kubernetes Service Clusters should enable Image Cleaner
+  - builtin: Azure Kubernetes Service Clusters should disable Command Invoke
+  - builtin: Azure Policy Add-on for Kubernetes service (AKS) should be installed and enabled on your clusters
+  - builtin: Azure Kubernetes Service clusters should have Defender profile enabled
+  - builtin: Resource logs in Azure Kubernetes Service should be enabled
+  - builtin: Container registries should not allow unrestricted network access
+  - builtin: Container registries should have local admin account disabled.
+  - builtin: Container registries should have anonymous authentication disabled.
+  - builtin: Container registries should have ARM audience token authentication disabled.
+  - builtin: Container Apps should only be accessible over HTTPS
+  - builtin: Managed Identity should be enabled for Container Apps

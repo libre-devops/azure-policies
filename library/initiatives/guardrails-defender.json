@@ -1,0 +1,313 @@
+{
+  "name": "guardrails-defender",
+  "properties": {
+    "displayName": "Guardrails: Defender for Cloud",
+    "description": "Reports subscriptions without the Defender CSPM plan or the workload plans (servers, App Service, Key Vault, Storage, SQL, open-source databases, Cosmos DB, containers, Resource Manager, APIs and AI services), and without a security contact and alert emails to it and the owners.",
+    "policyType": "Custom",
+    "metadata": {
+      "category": "Security Center",
+      "version": "1.0.0",
+      "source": "https://github.com/libre-devops/azure-policies",
+      "builtInsCheckedOn": "2026-12-13"
+    },
+    "parameters": {
+      "auditIfNotExistsEffect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "auditIfNotExistsEffect",
+          "description": "AuditIfNotExists or Disabled, for the members that report a missing related resource."
+        },
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      }
+    },
+    "policyDefinitions": [
+      {
+        "policyDefinitionReferenceId": "microsoft-defender-cspm-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/1f90fc71-a595-4066-8974-d4d0802e8ef0",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IR-3",
+          "Azure_Security_Benchmark_v3.0_IR-5",
+          "Azure_Security_Benchmark_v3.0_LT-1",
+          "Azure_Security_Benchmark_v3.0_LT-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "azure-defender-servers-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/4da35fc9-c9e7-4960-aec9-797fe7d9051d",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_ES-1",
+          "Azure_Security_Benchmark_v3.0_IR-3",
+          "Azure_Security_Benchmark_v3.0_IR-5",
+          "Azure_Security_Benchmark_v3.0_LT-1",
+          "Azure_Security_Benchmark_v3.0_LT-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "azure-defender-app-service-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/2913021d-f2fd-4f3d-b958-22354e2bdbcb",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IR-3",
+          "Azure_Security_Benchmark_v3.0_IR-5",
+          "Azure_Security_Benchmark_v3.0_LT-1",
+          "Azure_Security_Benchmark_v3.0_LT-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "azure-defender-key-vault-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/0e6763cc-5078-4e64-889d-ff4d9a839047",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_DP-8",
+          "Azure_Security_Benchmark_v3.0_IR-3",
+          "Azure_Security_Benchmark_v3.0_IR-5",
+          "Azure_Security_Benchmark_v3.0_LT-1",
+          "Azure_Security_Benchmark_v3.0_LT-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "microsoft-defender-storage-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/640d2586-54d2-465f-877f-9ffc1d2109f4",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_DP-2",
+          "Azure_Security_Benchmark_v3.0_IR-3",
+          "Azure_Security_Benchmark_v3.0_IR-5",
+          "Azure_Security_Benchmark_v3.0_LT-1",
+          "Azure_Security_Benchmark_v3.0_LT-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "azure-defender-azure-sql-database-servers-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/7fe3b40f-802b-4cdd-8bd4-fd799c948cc2",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_DP-2",
+          "Azure_Security_Benchmark_v3.0_IR-3",
+          "Azure_Security_Benchmark_v3.0_IR-5",
+          "Azure_Security_Benchmark_v3.0_LT-1",
+          "Azure_Security_Benchmark_v3.0_LT-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "azure-defender-sql-servers-machines-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/6581d072-105e-4418-827f-bd446d56421b",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_DP-2",
+          "Azure_Security_Benchmark_v3.0_IR-3",
+          "Azure_Security_Benchmark_v3.0_IR-5",
+          "Azure_Security_Benchmark_v3.0_LT-1",
+          "Azure_Security_Benchmark_v3.0_LT-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "azure-defender-open-source-relational-databases-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/0a9fbe0d-c5c4-4da8-87d8-f4fd77338835",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_DP-2",
+          "Azure_Security_Benchmark_v3.0_IR-3",
+          "Azure_Security_Benchmark_v3.0_IR-5",
+          "Azure_Security_Benchmark_v3.0_LT-1",
+          "Azure_Security_Benchmark_v3.0_LT-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "microsoft-defender-azure-cosmos-db-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/adbe85b5-83e6-4350-ab58-bf3a4f736e5e",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_LT-1"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "microsoft-defender-containers-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/1c988dd6-ade4-430f-a608-2a3e5b0a6d38",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IR-3",
+          "Azure_Security_Benchmark_v3.0_IR-5",
+          "Azure_Security_Benchmark_v3.0_LT-1",
+          "Azure_Security_Benchmark_v3.0_LT-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "azure-defender-resource-manager-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/c3d20c29-b36d-48fe-808b-99a87530ad99",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IR-3",
+          "Azure_Security_Benchmark_v3.0_IR-5",
+          "Azure_Security_Benchmark_v3.0_LT-1",
+          "Azure_Security_Benchmark_v3.0_LT-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "microsoft-defender-apis-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/7926a6d1-b268-4586-8197-e8ae90c877d7",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_DP-1",
+          "Azure_Security_Benchmark_v3.0_DP-2",
+          "Azure_Security_Benchmark_v3.0_IR-3",
+          "Azure_Security_Benchmark_v3.0_IR-5",
+          "Azure_Security_Benchmark_v3.0_LT-1"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "microsoft-defender-ai-services-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/c2c0c6d8-007b-4a48-8d9b-3539bddd8e87",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        }
+      },
+      {
+        "policyDefinitionReferenceId": "subscriptions-contact-email-address-security-issues",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/4f4f78b8-e367-4b10-a341-d9a4ad5cf1c7",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IR-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "email-notification-high-severity-alerts-enabled",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/6e2593d9-add6-4083-9c9b-4b7d2188c899",
+        "definitionVersion": "1.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IR-2"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "email-notification-subscription-owner-high-severity-alerts",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/0b15565f-aa9e-48ba-8619-45960f2c314d",
+        "definitionVersion": "2.*.*",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('auditIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_IR-2"
+        ]
+      }
+    ],
+    "policyDefinitionGroups": [
+      {
+        "name": "Azure_Security_Benchmark_v3.0_DP-1",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_DP-1"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_DP-2",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_DP-2"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_DP-8",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_DP-8"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_ES-1",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_ES-1"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_IR-2",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_IR-2"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_IR-3",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_IR-3"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_IR-5",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_IR-5"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_LT-1",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_LT-1"
+      },
+      {
+        "name": "Azure_Security_Benchmark_v3.0_LT-2",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_LT-2"
+      }
+    ]
+  }
+}

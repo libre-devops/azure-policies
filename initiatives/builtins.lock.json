@@ -1,0 +1,2421 @@
+{
+  "checkedOn": "2026-12-13",
+  "builtins": {
+    "013e242c-8828-4970-87b3-ab247555486d": {
+      "displayName": "Azure Backup should be enabled for Virtual Machines",
+      "version": "3.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_BR-1",
+        "Azure_Security_Benchmark_v3.0_BR-2"
+      ]
+    },
+    "037eea7a-bd0a-46c5-9a66-03aea78705d3": {
+      "displayName": "Azure AI Services resources should restrict network access",
+      "version": "3.3.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "04408ca5-aa10-42ce-8536-98955cdddd4c": {
+      "displayName": "Azure Kubernetes Service Clusters should enable node os auto-upgrade",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "allowedNodeOsUpgradeChannels"
+      ],
+      "groups": []
+    },
+    "055aa869-bc98-4af8-bafc-23f1ab6ffe2c": {
+      "displayName": "Azure Web Application Firewall should be enabled for Azure Front Door entry-points",
+      "version": "1.0.2",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-6"
+      ]
+    },
+    "0602787f-9896-402a-a6e1-39ee63ee435e": {
+      "displayName": "Event Hub Namespaces should disable public network access",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "06a78e20-9358-41c9-923c-fb736d382a4d": {
+      "displayName": "Audit VMs that do not use managed disks",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "fixed": "audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": []
+    },
+    "09024ccc-0c5f-475e-9457-b7c0d9ed487b": {
+      "displayName": "There should be more than one owner assigned to your subscription",
+      "version": "3.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_PA-1"
+      ]
+    },
+    "0a15ec92-a229-4763-bb14-0ea34a568f8d": {
+      "displayName": "Azure Policy Add-on for Kubernetes service (AKS) should be installed and enabled on your clusters",
+      "version": "1.0.2",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_PV-2"
+      ]
+    },
+    "0a9fbe0d-c5c4-4da8-87d8-f4fd77338835": {
+      "displayName": "Azure Defender for open-source relational databases should be enabled",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-2",
+        "Azure_Security_Benchmark_v3.0_IR-3",
+        "Azure_Security_Benchmark_v3.0_IR-5",
+        "Azure_Security_Benchmark_v3.0_LT-1",
+        "Azure_Security_Benchmark_v3.0_LT-2"
+      ]
+    },
+    "0b15565f-aa9e-48ba-8619-45960f2c314d": {
+      "displayName": "Email notification to subscription owner for high severity alerts should be enabled",
+      "version": "2.1.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IR-2"
+      ]
+    },
+    "0b60c0b2-2dc2-4e1c-b5c9-abbed971de53": {
+      "displayName": "Key vaults should have deletion protection enabled",
+      "version": "2.1.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-8"
+      ]
+    },
+    "0c28c3fb-c244-42d5-a9bf-f35f2999577b": {
+      "displayName": "Azure SQL Managed Instance should have Microsoft Entra-only authentication enabled",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-1"
+      ]
+    },
+    "0cfea604-3201-4e14-88fc-fae4c427a6c5": {
+      "displayName": "Blocked accounts with owner permissions on Azure resources should be removed",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_PA-1",
+        "Azure_Security_Benchmark_v3.0_PA-4"
+      ]
+    },
+    "0da106f2-4ca3-48e8-bc85-c638fe6aea8f": {
+      "displayName": "Function apps should use managed identity",
+      "version": "3.1.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-3"
+      ]
+    },
+    "0e60b895-3786-45da-8377-9c6b4b6ac5f9": {
+      "displayName": "Function apps should have remote debugging turned off",
+      "version": "2.1.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_PV-2"
+      ]
+    },
+    "0e6763cc-5078-4e64-889d-ff4d9a839047": {
+      "displayName": "Azure Defender for Key Vault should be enabled",
+      "version": "1.0.3",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-8",
+        "Azure_Security_Benchmark_v3.0_IR-3",
+        "Azure_Security_Benchmark_v3.0_IR-5",
+        "Azure_Security_Benchmark_v3.0_LT-1",
+        "Azure_Security_Benchmark_v3.0_LT-2"
+      ]
+    },
+    "0e80e269-43a4-4ae9-b5bc-178126b8a5cb": {
+      "displayName": "Container Apps should only be accessible over HTTPS",
+      "version": "1.0.1",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-3"
+      ]
+    },
+    "12d4fa5e-1f9f-4c21-97a9-b99b3c6611b5": {
+      "displayName": "Azure Key Vault should use RBAC permission model",
+      "version": "1.0.1",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_PA-7"
+      ]
+    },
+    "17k78e20-9358-41c9-923c-fb736d382a12": {
+      "displayName": "Transparent Data Encryption on SQL databases should be enabled",
+      "version": "2.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-4"
+      ]
+    },
+    "1b4d1c4e-934c-4703-944c-27c82c06bebb": {
+      "displayName": "Diagnostic logs in Azure AI services resources should be enabled",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_LT-3"
+      ]
+    },
+    "1b5ef780-c53c-4a64-87f3-bb9c8c8094ba": {
+      "displayName": "App Service apps should disable public network access",
+      "version": "1.2.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "1b8ca024-1d5c-4dec-8995-b1a932b41780": {
+      "displayName": "Public network access on Azure SQL Database should be disabled",
+      "version": "1.1.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "1c988dd6-ade4-430f-a608-2a3e5b0a6d38": {
+      "displayName": "Microsoft Defender for Containers should be enabled",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IR-3",
+        "Azure_Security_Benchmark_v3.0_IR-5",
+        "Azure_Security_Benchmark_v3.0_LT-1",
+        "Azure_Security_Benchmark_v3.0_LT-2"
+      ]
+    },
+    "1d84d5fb-01f6-4d12-ba4f-4a26081d403d": {
+      "displayName": "Virtual machines should be migrated to new Azure Resource Manager resources",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_AM-2"
+      ]
+    },
+    "1e66c121-a66a-4b1f-9b83-0fd99bf0fc2d": {
+      "displayName": "Key vaults should have soft delete enabled",
+      "version": "3.1.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-8"
+      ]
+    },
+    "1f314764-cb73-4fc9-b863-8eca98ac36e9": {
+      "displayName": "An Azure Active Directory administrator should be provisioned for SQL servers",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-1"
+      ]
+    },
+    "1f90fc71-a595-4066-8974-d4d0802e8ef0": {
+      "displayName": "Microsoft Defender CSPM should be enabled",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IR-3",
+        "Azure_Security_Benchmark_v3.0_IR-5",
+        "Azure_Security_Benchmark_v3.0_LT-1",
+        "Azure_Security_Benchmark_v3.0_LT-2"
+      ]
+    },
+    "21a6bc25-125e-4d13-b82d-2e19b7208ab7": {
+      "displayName": "VPN gateways should use only Azure Active Directory (Azure AD) authentication for point-to-site users",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-1"
+      ]
+    },
+    "245fc9df-fa96-4414-9a0b-3738c2f7341c": {
+      "displayName": "Resource logs in Azure Kubernetes Service should be enabled",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "requiredRetentionDays"
+      ],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_LT-3"
+      ]
+    },
+    "2514263b-bc0d-4b06-ac3e-f262c0979018": {
+      "displayName": "Immutability must be enabled for backup vaults",
+      "version": "1.0.2",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "checkLockedImmutabiltyOnly"
+      ],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_BR-2"
+      ]
+    },
+    "2913021d-f2fd-4f3d-b958-22354e2bdbcb": {
+      "displayName": "Azure Defender for App Service should be enabled",
+      "version": "1.0.3",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IR-3",
+        "Azure_Security_Benchmark_v3.0_IR-5",
+        "Azure_Security_Benchmark_v3.0_LT-1",
+        "Azure_Security_Benchmark_v3.0_LT-2"
+      ]
+    },
+    "2b9ad585-36bc-4615-b300-fd4435808332": {
+      "displayName": "App Service apps should use managed identity",
+      "version": "3.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-3"
+      ]
+    },
+    "2cc2e023-0dac-4046-875b-178f683929d5": {
+      "displayName": "Azure Kubernetes Service Clusters should enable workload identity",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": []
+    },
+    "31b8092a-36b8-434b-9af7-5ec844364148": {
+      "displayName": "Soft delete must be enabled for Recovery Services Vaults.",
+      "version": "1.0.1",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "checkAlwaysOnSoftDeleteOnly"
+      ],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_BR-2"
+      ]
+    },
+    "32e6bbec-16b6-44c2-be37-c5b672d103cf": {
+      "displayName": "Azure SQL Database should be running TLS version 1.2 or newer",
+      "version": "2.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled",
+          "Deny"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-3",
+        "Azure_Security_Benchmark_v3.0_IM-4"
+      ]
+    },
+    "3357bf2d-1d96-4829-9724-998ef6e7b1d2": {
+      "displayName": "Function apps should have local authentication methods disabled for FTP deployments",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": []
+    },
+    "339353f6-2387-4a45-abe4-7f529d121046": {
+      "displayName": "Guest accounts with owner permissions on Azure resources should be removed",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_PA-1",
+        "Azure_Security_Benchmark_v3.0_PA-4"
+      ]
+    },
+    "34c877ad-507e-4c82-993e-3452a6e0ad3c": {
+      "displayName": "Storage accounts should restrict network access",
+      "version": "1.2.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "excludedManagedByResourceProviders"
+      ],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "37e0d2fe-28a5-43d6-a273-67d37d1f5606": {
+      "displayName": "Storage accounts should be migrated to new Azure Resource Manager resources",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_AM-2"
+      ]
+    },
+    "3827af20-8f80-4b15-8300-6db0873ec901": {
+      "displayName": "Azure Cache for Redis should not use access keys for authentication",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": []
+    },
+    "399b2637-a50f-4f95-96f8-3a145476eb15": {
+      "displayName": "Function apps should require FTPS only",
+      "version": "3.1.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-3"
+      ]
+    },
+    "404c3081-a854-4457-ae30-26a93ef643f9": {
+      "displayName": "Secure transfer to storage accounts should be enabled",
+      "version": "2.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-3"
+      ]
+    },
+    "40e85574-ef33-47e8-a854-7a65c7500560": {
+      "displayName": "Azure MySQL flexible server should have Microsoft Entra Only Authentication enabled",
+      "version": "1.0.1",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-4"
+      ]
+    },
+    "42781ec6-6127-4c30-bdfa-fb423a0047d3": {
+      "displayName": "Container registries should have ARM audience token authentication disabled.",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-1"
+      ]
+    },
+    "450d2877-ebea-41e8-b00c-e286317d21bf": {
+      "displayName": "Azure Kubernetes Service Clusters should enable Microsoft Entra ID integration",
+      "version": "1.0.2",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-1"
+      ]
+    },
+    "470baccb-7e51-4549-8b1a-3e5be069f663": {
+      "displayName": "Azure Cache for Redis should disable public network access",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "4d24b6d4-5e53-4a4f-a7f4-618fa573ee4b": {
+      "displayName": "App Service apps should require FTPS only",
+      "version": "3.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-3"
+      ]
+    },
+    "4da35fc9-c9e7-4960-aec9-797fe7d9051d": {
+      "displayName": "Azure Defender for servers should be enabled",
+      "version": "1.0.3",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_ES-1",
+        "Azure_Security_Benchmark_v3.0_IR-3",
+        "Azure_Security_Benchmark_v3.0_IR-5",
+        "Azure_Security_Benchmark_v3.0_LT-1",
+        "Azure_Security_Benchmark_v3.0_LT-2"
+      ]
+    },
+    "4e6c27d5-a6ee-49cf-b2b4-d8fe90fa2b8b": {
+      "displayName": "Users must authenticate with multi-factor authentication to create or update resources",
+      "version": "1.1.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-2"
+      ]
+    },
+    "4f11b553-d42e-4e3a-89be-32ca364cad4c": {
+      "displayName": "A maximum of 3 owners should be designated for your subscription",
+      "version": "3.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_PA-1"
+      ]
+    },
+    "4f4f78b8-e367-4b10-a341-d9a4ad5cf1c7": {
+      "displayName": "Subscriptions should have a contact email address for security issues",
+      "version": "1.0.1",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IR-2"
+      ]
+    },
+    "4fa4b6c0-31ca-4c0d-b10d-24b96f62a751": {
+      "displayName": "Storage account public access should be disallowed",
+      "version": "3.1.1",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "audit",
+          "Audit",
+          "deny",
+          "Deny",
+          "disabled",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "5450f5bd-9c72-4390-a9c4-a7aba4edfdd2": {
+      "displayName": "Cosmos DB database accounts should have local authentication methods disabled",
+      "version": "1.2.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-1"
+      ]
+    },
+    "55615ac9-af46-4a59-874e-391cc3dfb490": {
+      "displayName": "Azure Key Vault should have firewall enabled or public network access disabled",
+      "version": "3.3.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "allowedIPAddresses",
+        "forbiddenIPAddresses",
+        "restrictIPAddresses"
+      ],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-8",
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "564feb30-bf6a-4854-b4bb-0d2d2d1e6c66": {
+      "displayName": "Web Application Firewall (WAF) should be enabled for Application Gateway",
+      "version": "2.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-6"
+      ]
+    },
+    "5826c6cd-9302-4aee-bced-3b1698a08f29": {
+      "displayName": "Function apps should have local authentication methods disabled for SCM site deployments",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": []
+    },
+    "5c345cdf-2049-47e0-b8fe-b0e96bc2df35": {
+      "displayName": "Azure Kubernetes Service Clusters should enable cluster auto-upgrade",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "allowedClusterAutoUpgradeChannels"
+      ],
+      "groups": []
+    },
+    "5d4e3c65-4873-47be-94f3-6f8b953a3598": {
+      "displayName": "Azure Event Hub namespaces should have local authentication methods disabled",
+      "version": "1.0.1",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-1"
+      ]
+    },
+    "5e1de0e3-42cb-4ebc-a86d-61d0c619ca48": {
+      "displayName": "Public network access should be disabled for PostgreSQL flexible servers",
+      "version": "3.1.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "6300012e-e9a4-4649-b41f-a85f5c43be91": {
+      "displayName": "Azure AI Search services should have local authentication methods disabled",
+      "version": "1.0.1",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-1"
+      ]
+    },
+    "640d2586-54d2-465f-877f-9ffc1d2109f4": {
+      "displayName": "Microsoft Defender for Storage should be enabled",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-2",
+        "Azure_Security_Benchmark_v3.0_IR-3",
+        "Azure_Security_Benchmark_v3.0_IR-5",
+        "Azure_Security_Benchmark_v3.0_LT-1",
+        "Azure_Security_Benchmark_v3.0_LT-2"
+      ]
+    },
+    "6581d072-105e-4418-827f-bd446d56421b": {
+      "displayName": "Azure Defender for SQL servers on machines should be enabled",
+      "version": "1.0.2",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-2",
+        "Azure_Security_Benchmark_v3.0_IR-3",
+        "Azure_Security_Benchmark_v3.0_IR-5",
+        "Azure_Security_Benchmark_v3.0_LT-1",
+        "Azure_Security_Benchmark_v3.0_LT-2"
+      ]
+    },
+    "6d555dd1-86f2-4f1c-8ed7-5abae7c6cbab": {
+      "displayName": "Function apps should only be accessible over HTTPS",
+      "version": "5.1.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled",
+          "Deny"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-3"
+      ]
+    },
+    "6e2593d9-add6-4083-9c9b-4b7d2188c899": {
+      "displayName": "Email notification for high severity alerts should be enabled",
+      "version": "1.2.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IR-2"
+      ]
+    },
+    "71ef260a-8f18-47b7-abcb-62d0673d94dc": {
+      "displayName": "Azure AI Services resources should have key access disabled (disable local authentication)",
+      "version": "1.1.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-1"
+      ]
+    },
+    "7926a6d1-b268-4586-8197-e8ae90c877d7": {
+      "displayName": "Microsoft Defender for APIs should be enabled",
+      "version": "1.0.3",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-1",
+        "Azure_Security_Benchmark_v3.0_DP-2",
+        "Azure_Security_Benchmark_v3.0_IR-3",
+        "Azure_Security_Benchmark_v3.0_IR-5",
+        "Azure_Security_Benchmark_v3.0_LT-1"
+      ]
+    },
+    "797b37f7-06b8-444c-b1ad-fc62867f335a": {
+      "displayName": "Azure Cosmos DB should disable public network access",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "7bca8353-aa3b-429b-904a-9229c4385837": {
+      "displayName": "Subnets should be private",
+      "version": "1.1.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": []
+    },
+    "7fe3b40f-802b-4cdd-8bd4-fd799c948cc2": {
+      "displayName": "Azure Defender for Azure SQL Database servers should be enabled",
+      "version": "1.0.2",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-2",
+        "Azure_Security_Benchmark_v3.0_IR-3",
+        "Azure_Security_Benchmark_v3.0_IR-5",
+        "Azure_Security_Benchmark_v3.0_LT-1",
+        "Azure_Security_Benchmark_v3.0_LT-2"
+      ]
+    },
+    "83a214f7-d01a-484b-91a9-ed54470c9a6a": {
+      "displayName": "Resource logs in Event Hub should be enabled",
+      "version": "5.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "requiredRetentionDays"
+      ],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_LT-3"
+      ]
+    },
+    "8405fdab-1faf-48aa-b702-999c9c172094": {
+      "displayName": "Managed disks should disable public network access",
+      "version": "2.1.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "862e97cf-49fc-4a5c-9de4-40d4e2e7c8eb": {
+      "displayName": "Azure Cosmos DB accounts should have firewall rules",
+      "version": "2.1.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Deny"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "871b205b-57cf-4e1e-a234-492616998bf7": {
+      "displayName": "App Service apps should have local authentication methods disabled for FTP deployments",
+      "version": "1.1.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-1"
+      ]
+    },
+    "89f2d532-c53c-4f8f-9afa-4927b1114a0d": {
+      "displayName": "Azure Kubernetes Service Clusters should disable Command Invoke",
+      "version": "1.0.1",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_PA-7"
+      ]
+    },
+    "8c6a50c6-9ffd-4ae7-986f-5fa6111f9a54": {
+      "displayName": "Storage accounts should prevent shared key access",
+      "version": "2.2.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "excludedManagedByResourceProviders"
+      ],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-1"
+      ]
+    },
+    "8d7e1fde-fe26-4b5f-8108-f8e432cbc2be": {
+      "displayName": "Blocked accounts with read and write permissions on Azure resources should be removed",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_PA-4"
+      ]
+    },
+    "92a89a79-6c52-4a7e-a03f-61306fc49312": {
+      "displayName": "Storage accounts should prevent cross tenant object replication",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_PV-2"
+      ]
+    },
+    "94e1c2ac-cbbe-4cac-a2b5-389c812dee87": {
+      "displayName": "Guest accounts with write permissions on Azure resources should be removed",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_PA-4"
+      ]
+    },
+    "969ac98b-88a8-449f-883c-2e9adb123127": {
+      "displayName": "Function apps should disable public network access",
+      "version": "1.2.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "9798d31d-6028-4dee-8643-46102185c016": {
+      "displayName": "Soft delete should be enabled for Backup Vaults",
+      "version": "1.0.1",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "checkAlwaysOnSoftDeleteOnly"
+      ],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_BR-2"
+      ]
+    },
+    "993c2fcd-2b29-49d2-9eb0-df2c3a730c32": {
+      "displayName": "Azure Kubernetes Service Clusters should have local authentication methods disabled",
+      "version": "2.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-1"
+      ]
+    },
+    "9dfea752-dd46-4766-aed1-c355fa93fb91": {
+      "displayName": "Azure SQL Managed Instances should disable public network access",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "9ebbbba3-4d65-4da9-bb67-b22cfaaff090": {
+      "displayName": "Azure Recovery Services vaults should disable public network access",
+      "version": "1.0.1",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "9f2dea28-e834-476c-99c5-3507b4728395": {
+      "displayName": "Container registries should have anonymous authentication disabled.",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-1"
+      ]
+    },
+    "a1817ec0-a368-432a-8057-8371e17ac6ee": {
+      "displayName": "All authorization rules except RootManageSharedAccessKey should be removed from Service Bus namespace",
+      "version": "1.0.1",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_PA-7"
+      ]
+    },
+    "a1840de2-8088-4ea8-b153-b4c723e9cb01": {
+      "displayName": "Azure Kubernetes Service clusters should have Defender profile enabled",
+      "version": "2.0.1",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_LT-1",
+        "Azure_Security_Benchmark_v3.0_LT-2"
+      ]
+    },
+    "a451c1ef-c6ca-483d-87ed-f49761e3ffb5": {
+      "displayName": "Audit usage of custom RBAC roles",
+      "version": "1.0.1",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_PA-7"
+      ]
+    },
+    "a4af4a39-4135-47fb-b175-47fbdf85311d": {
+      "displayName": "App Service apps should only be accessible over HTTPS",
+      "version": "4.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled",
+          "Deny"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-3"
+      ]
+    },
+    "a6fb4358-5bf4-4ad7-ba82-2cd2f41ce5e9": {
+      "displayName": "Auditing on SQL server should be enabled",
+      "version": "2.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "setting"
+      ],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_LT-3"
+      ]
+    },
+    "adbe85b5-83e6-4350-ab58-bf3a4f736e5e": {
+      "displayName": "Microsoft Defender for Azure Cosmos DB should be enabled",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_LT-1"
+      ]
+    },
+    "aede300b-d67f-480a-ae26-4b3dfb1a1fdc": {
+      "displayName": "App Service apps should have local authentication methods disabled for SCM site deployments",
+      "version": "1.1.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-1"
+      ]
+    },
+    "af3c26b2-6fad-493e-9236-9c68928516ab": {
+      "displayName": "Azure Kubernetes Service Clusters should enable Image Cleaner",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": []
+    },
+    "b278e460-7cfc-4451-8294-cccc40a940d7": {
+      "displayName": "All authorization rules except RootManageSharedAccessKey should be removed from Event Hub namespace",
+      "version": "1.0.1",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_PA-7"
+      ]
+    },
+    "b3a22bc9-66de-45fb-98fa-00f5df42f41a": {
+      "displayName": "Azure SQL Database should have Microsoft Entra-only authentication enabled",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-1"
+      ]
+    },
+    "b4330a05-a843-4bc8-bf9a-cacce50c67f4": {
+      "displayName": "Resource logs in Search services should be enabled",
+      "version": "5.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "requiredRetentionDays"
+      ],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_LT-3"
+      ]
+    },
+    "b6e2945c-0b7b-40f5-9233-7a5323b5cdc6": {
+      "displayName": "Network Watcher should be enabled",
+      "version": "3.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "listOfLocations",
+        "resourceGroupName"
+      ],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IR-4"
+      ]
+    },
+    "b874ab2d-72dd-47f1-8cb5-4a306478a4e7": {
+      "displayName": "Managed Identity should be enabled for Container Apps",
+      "version": "1.0.1",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-3"
+      ]
+    },
+    "c2c0c6d8-007b-4a48-8d9b-3539bddd8e87": {
+      "displayName": "Microsoft Defender for AI Services should be enabled",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": []
+    },
+    "c39ba22d-4428-4149-b981-70acb31fc383": {
+      "displayName": "Azure Key Vault Managed HSM should have purge protection enabled",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-6"
+      ]
+    },
+    "c3d20c29-b36d-48fe-808b-99a87530ad99": {
+      "displayName": "Azure Defender for Resource Manager should be enabled",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IR-3",
+        "Azure_Security_Benchmark_v3.0_IR-5",
+        "Azure_Security_Benchmark_v3.0_LT-1",
+        "Azure_Security_Benchmark_v3.0_LT-2"
+      ]
+    },
+    "c7031eab-0fc0-4cd9-acd0-4497bd66d91a": {
+      "displayName": "Multi-User Authorization (MUA) must be enabled for Recovery Services Vaults.",
+      "version": "1.0.1",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_PA-1"
+      ]
+    },
+    "c9299215-ae47-4f50-9c54-8a392f68a052": {
+      "displayName": "Public network access should be disabled for MySQL flexible servers",
+      "version": "2.3.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "c9d007d0-c057-4772-b18c-01e546713bcd": {
+      "displayName": "Storage accounts should allow access from trusted Microsoft services",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "cb510bfd-1cba-4d9f-a230-cb0976f4bb71": {
+      "displayName": "App Service apps should have remote debugging turned off",
+      "version": "2.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_PV-2"
+      ]
+    },
+    "cbd11fd3-3002-4907-b6c8-579f0e700e13": {
+      "displayName": "Service Bus Namespaces should disable public network access",
+      "version": "1.1.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "cf820ca0-f99e-4f3e-84fb-66e913812d21": {
+      "displayName": "Resource logs in Key Vault should be enabled",
+      "version": "5.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "requiredRetentionDays"
+      ],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-8",
+        "Azure_Security_Benchmark_v3.0_LT-3"
+      ]
+    },
+    "cfb11c26-f069-4c14-8e36-56c394dae5af": {
+      "displayName": "Azure Service Bus namespaces should have local authentication methods disabled",
+      "version": "1.0.1",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-1"
+      ]
+    },
+    "d0793b48-0edc-4296-a390-4c75d1bdfd71": {
+      "displayName": "Container registries should not allow unrestricted network access",
+      "version": "2.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "d6f6f560-14b7-49a4-9fc8-d2c3a9807868": {
+      "displayName": "Immutability must be enabled for Recovery Services vaults",
+      "version": "1.0.2",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "checkLockedImmutabilityOnly"
+      ],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_BR-2"
+      ]
+    },
+    "da6e2401-19da-4532-9141-fb8fbde08431": {
+      "displayName": "Azure Kubernetes Service Clusters should use managed identities",
+      "version": "1.0.1",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-3"
+      ]
+    },
+    "da79a7e2-8aa1-45ed-af81-ba050c153564": {
+      "displayName": "Azure Firewall Policy should enable Threat Intelligence",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": []
+    },
+    "db4a9d17-db75-4f46-9fcb-9f9526604417": {
+      "displayName": "Users must authenticate with multi-factor authentication to delete resources",
+      "version": "1.1.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditAction",
+          "DenyAction",
+          "Disabled"
+        ],
+        "defaultValue": "AuditAction"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": []
+    },
+    "dc921057-6b28-4fbe-9b83-f7bec05db6c2": {
+      "displayName": "Container registries should have local admin account disabled.",
+      "version": "1.0.1",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-1"
+      ]
+    },
+    "e345b6c3-24bd-4c93-9bbb-7e5e49a17b78": {
+      "displayName": "Azure VPN gateways should not use 'basic' SKU",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-8"
+      ]
+    },
+    "e5612cea-18dc-40b0-9390-8bf77072d5df": {
+      "displayName": "Encryption in transit should be required for Azure Files SMB and NFS protocols",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": []
+    },
+    "e9ac8f8e-ce22-4355-8f04-99b911d6be52": {
+      "displayName": "Guest accounts with read permissions on Azure resources should be removed",
+      "version": "1.0.0",
+      "mode": "All",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_PA-4"
+      ]
+    },
+    "ee980b6d-0eca-4501-8d54-f6290fd512c3": {
+      "displayName": "Azure AI Search services should disable public network access",
+      "version": "1.0.1",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_NS-2"
+      ]
+    },
+    "f0e6e85b-9b9f-4a4b-b67b-f730d42f1b0b": {
+      "displayName": "App Service apps should use the latest TLS version",
+      "version": "2.2.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-3",
+        "Azure_Security_Benchmark_v3.0_NS-8"
+      ]
+    },
+    "f8d36e2f-389b-4ee4-898d-21aeb69a0f45": {
+      "displayName": "Resource logs in Service Bus should be enabled",
+      "version": "5.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "requiredRetentionDays"
+      ],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_LT-3"
+      ]
+    },
+    "f9d614c5-c173-4d56-95a7-b4437057d193": {
+      "displayName": "Function apps should use the latest TLS version",
+      "version": "2.3.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-3",
+        "Azure_Security_Benchmark_v3.0_NS-8"
+      ]
+    },
+    "fc4d8e41-e223-45ea-9bf5-eada37891d87": {
+      "displayName": "Virtual machines and virtual machine scale sets should have encryption at host enabled",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-4"
+      ]
+    },
+    "fe3fd216-4f83-4fc1-8984-2bbec80a3418": {
+      "displayName": "Cognitive Services accounts should use a managed identity",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_IM-3"
+      ]
+    },
+    "fe83a0eb-a853-422d-aac2-1bffd182c5d0": {
+      "displayName": "Storage accounts should have the specified minimum TLS version",
+      "version": "1.0.0",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "minimumTlsVersion"
+      ],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_DP-3"
+      ]
+    }
+  },
+  "groups": {
+    "Azure_Security_Benchmark_v3.0_AM-2": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_AM-2"
+    },
+    "Azure_Security_Benchmark_v3.0_BR-1": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_BR-1"
+    },
+    "Azure_Security_Benchmark_v3.0_BR-2": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_BR-2"
+    },
+    "Azure_Security_Benchmark_v3.0_DP-1": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_DP-1"
+    },
+    "Azure_Security_Benchmark_v3.0_DP-2": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_DP-2"
+    },
+    "Azure_Security_Benchmark_v3.0_DP-3": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_DP-3"
+    },
+    "Azure_Security_Benchmark_v3.0_DP-4": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_DP-4"
+    },
+    "Azure_Security_Benchmark_v3.0_DP-6": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_DP-6"
+    },
+    "Azure_Security_Benchmark_v3.0_DP-8": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_DP-8"
+    },
+    "Azure_Security_Benchmark_v3.0_ES-1": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_ES-1"
+    },
+    "Azure_Security_Benchmark_v3.0_IM-1": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_IM-1"
+    },
+    "Azure_Security_Benchmark_v3.0_IM-2": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_IM-2"
+    },
+    "Azure_Security_Benchmark_v3.0_IM-3": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_IM-3"
+    },
+    "Azure_Security_Benchmark_v3.0_IM-4": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_IM-4"
+    },
+    "Azure_Security_Benchmark_v3.0_IR-2": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_IR-2"
+    },
+    "Azure_Security_Benchmark_v3.0_IR-3": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_IR-3"
+    },
+    "Azure_Security_Benchmark_v3.0_IR-4": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_IR-4"
+    },
+    "Azure_Security_Benchmark_v3.0_IR-5": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_IR-5"
+    },
+    "Azure_Security_Benchmark_v3.0_LT-1": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_LT-1"
+    },
+    "Azure_Security_Benchmark_v3.0_LT-2": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_LT-2"
+    },
+    "Azure_Security_Benchmark_v3.0_LT-3": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_LT-3"
+    },
+    "Azure_Security_Benchmark_v3.0_NS-2": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_NS-2"
+    },
+    "Azure_Security_Benchmark_v3.0_NS-6": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_NS-6"
+    },
+    "Azure_Security_Benchmark_v3.0_NS-8": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_NS-8"
+    },
+    "Azure_Security_Benchmark_v3.0_PA-1": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_PA-1"
+    },
+    "Azure_Security_Benchmark_v3.0_PA-4": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_PA-4"
+    },
+    "Azure_Security_Benchmark_v3.0_PA-7": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_PA-7"
+    },
+    "Azure_Security_Benchmark_v3.0_PV-2": {
+      "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_PV-2"
+    }
+  }
+}

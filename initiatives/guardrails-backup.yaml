@@ -1,0 +1,37 @@
+# Backups survive the attacker who has your admin account: soft delete, immutability and
+# multi-user authorisation on the vaults that hold them. Microsoft's built-ins ask by default for
+# the irreversible states (always-on soft delete, locked immutability); this initiative asks for
+# them switched on, and lockedOnly asks for the irreversible ones once you have chosen them.
+name: guardrails-backup
+displayName: "Guardrails: Backup"
+description: >-
+  Recovery Services vaults and Backup vaults keep deleted backups (soft delete), lock them against
+  change (immutability), and Recovery Services vaults need a second person's approval for critical
+  operations (multi-user authorisation) and refuse public network access.
+category: Backup
+version: 1.0.0
+parameters:
+  lockedOnly:
+    type: Boolean
+    defaultValue: false
+    metadata:
+      displayName: Irreversible states only
+      description: >-
+        True to count only always-on soft delete and locked immutability, which cannot be undone,
+        not merely switched on. Lock a vault only once its retention is settled.
+members:
+  - builtin: Soft delete must be enabled for Recovery Services Vaults.
+    parameters:
+      checkAlwaysOnSoftDeleteOnly: "[parameters('lockedOnly')]"
+  - builtin: Immutability must be enabled for Recovery Services vaults
+    parameters:
+      checkLockedImmutabilityOnly: "[parameters('lockedOnly')]"
+  - builtin: Multi-User Authorization (MUA) must be enabled for Recovery Services Vaults.
+  - builtin: Azure Recovery Services vaults should disable public network access
+  - builtin: Soft delete should be enabled for Backup Vaults
+    parameters:
+      checkAlwaysOnSoftDeleteOnly: "[parameters('lockedOnly')]"
+  - builtin: Immutability must be enabled for backup vaults
+    parameters:
+      # Microsoft's parameter name, spelled as it is.
+      checkLockedImmutabiltyOnly: "[parameters('lockedOnly')]"

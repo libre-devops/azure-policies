@@ -1,0 +1,21 @@
+# The storage account baseline: encrypted in transit, no anonymous or shared key access, a network
+# boundary, and no copying data out to another tenant.
+name: guardrails-storage
+displayName: "Guardrails: Storage"
+description: >-
+  Storage accounts require secure transfer and TLS 1.2, refuse anonymous blob access and shared key
+  authorisation, deny network access by default while letting trusted Microsoft services in, and
+  cannot replicate objects to another tenant. Azure Files requires encryption in transit, and classic
+  storage accounts are flagged for migration.
+category: Storage
+version: 1.0.0
+members:
+  - builtin: Secure transfer to storage accounts should be enabled
+  - builtin: Storage accounts should have the specified minimum TLS version
+  - builtin: Storage account public access should be disallowed
+  - builtin: Storage accounts should prevent shared key access
+  - builtin: Storage accounts should restrict network access
+  - builtin: Storage accounts should allow access from trusted Microsoft services
+  - builtin: Storage accounts should prevent cross tenant object replication
+  - builtin: Encryption in transit should be required for Azure Files SMB and NFS protocols
+  - builtin: Storage accounts should be migrated to new Azure Resource Manager resources

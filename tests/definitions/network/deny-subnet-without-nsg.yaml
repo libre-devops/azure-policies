@@ -1,0 +1,73 @@
+# What deny-subnet-without-nsg decides, for subnets created on their own and inside a virtual network.
+parameters:
+  effect: Deny
+cases:
+  - name: A subnet without a network security group
+    resource:
+      type: Microsoft.Network/virtualNetworks/subnets
+      name: snet-app
+      properties: {addressPrefix: 10.0.1.0/24}
+    expect: Deny
+  - name: A subnet with one
+    resource:
+      type: Microsoft.Network/virtualNetworks/subnets
+      name: snet-app
+      properties:
+        addressPrefix: 10.0.1.0/24
+        networkSecurityGroup: {id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-net/providers/Microsoft.Network/networkSecurityGroups/nsg-app}
+    expect: compliant
+  # Microsoft's applicability rules: a rule with type, name and other conditions applies only to
+  # what its type and name conditions match, so Azure does not evaluate the gateway subnet at all.
+  - name: The gateway subnet, which refuses one
+    resource:
+      type: Microsoft.Network/virtualNetworks/subnets
+      name: GatewaySubnet
+      properties: {addressPrefix: 10.0.0.0/27}
+    expect: not_applicable
+  - name: A virtual network with one bare subnet among others
+    resource:
+      type: Microsoft.Network/virtualNetworks
+      name: vnet-spoke
+      location: uksouth
+      properties:
+        addressSpace: {addressPrefixes: [10.0.0.0/16]}
+        subnets:
+          - name: AzureFirewallSubnet
+            properties: {addressPrefix: 10.0.0.0/26}
+          - name: snet-app
+            properties:
+              addressPrefix: 10.0.1.0/24
+              networkSecurityGroup: {id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-net/providers/Microsoft.Network/networkSecurityGroups/nsg-app}
+          - name: snet-data
+            properties: {addressPrefix: 10.0.2.0/24}
+    expect: Deny
+  - name: A virtual network whose subnets all have one or need none
+    resource:
+      type: Microsoft.Network/virtualNetworks
+      name: vnet-spoke
+      location: uksouth
+      properties:
+        addressSpace: {addressPrefixes: [10.0.0.0/16]}
+        subnets:
+          - name: GatewaySubnet
+            properties: {addressPrefix: 10.0.0.0/27}
+          - name: snet-app
+            properties:
+              addressPrefix: 10.0.1.0/24
+              networkSecurityGroup: {id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-net/providers/Microsoft.Network/networkSecurityGroups/nsg-app}
+    expect: compliant
+  - name: A virtual network created without subnets
+    resource:
+      type: Microsoft.Network/virtualNetworks
+      name: vnet-empty
+      location: uksouth
+      properties:
+        addressSpace: {addressPrefixes: [10.1.0.0/16]}
+    expect: compliant
+  - name: Something that is not a subnet or a virtual network
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-app
+      location: uksouth
+      properties: {}
+    expect: not_applicable

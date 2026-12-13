@@ -1,0 +1,23 @@
+# The network baseline: no management port open to the internet, a network security group on every
+# subnet, no default outbound access, and a WAF in front of web traffic. The first two
+# are this library's own definitions, because Azure's built-ins only report them after the fact.
+name: guardrails-network
+displayName: "Guardrails: Network"
+description: >-
+  Network security group rules cannot open SSH, RDP or another listed port to the internet, every
+  subnet has a network security group, subnets have no default outbound access, Application Gateway
+  and Front Door run a web application firewall, Azure Firewall policies use threat intelligence,
+  VPN gateways are not the basic SKU and their point-to-site users sign in with Microsoft Entra ID,
+  and Network Watcher is on.
+category: Network
+version: 1.0.0
+members:
+  - library: deny-management-ports-from-internet
+  - library: deny-subnet-without-nsg
+  - builtin: Subnets should be private
+  - builtin: Web Application Firewall (WAF) should be enabled for Application Gateway
+  - builtin: Azure Web Application Firewall should be enabled for Azure Front Door entry-points
+  - builtin: Azure Firewall Policy should enable Threat Intelligence
+  - builtin: VPN gateways should use only Azure Active Directory (Azure AD) authentication for point-to-site users
+  - builtin: Azure VPN gateways should not use 'basic' SKU
+  - builtin: Network Watcher should be enabled

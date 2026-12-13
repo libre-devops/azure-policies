@@ -1,0 +1,29 @@
+# The cases for one definition, at the same path under tests/definitions as the definition is under
+# library/definitions. Each resource is written as Azure Resource Manager holds it (az resource show
+# gives one), and expect is the effect the rule gives, compliant when its condition is false, or
+# not_applicable when the resource is not of a type it reads. Cover every way the rule triggers,
+# and the lookalikes it must leave alone.
+parameters:
+  effect: Deny
+cases:
+  - name: A storage account that allows anonymous blob access
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stexample
+      location: uksouth
+      properties: {allowBlobPublicAccess: true}
+    expect: Deny
+  - name: One that does not
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stexample
+      location: uksouth
+      properties: {allowBlobPublicAccess: false}
+    expect: compliant
+  - name: Something else
+    resource:
+      type: Microsoft.KeyVault/vaults
+      name: kv-example
+      location: uksouth
+      properties: {}
+    expect: not_applicable

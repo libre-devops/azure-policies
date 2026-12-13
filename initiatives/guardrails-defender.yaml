@@ -1,0 +1,28 @@
+# Which Defender for Cloud plans are on, and whether anyone hears about a high severity alert. It
+# reports; turning the plans on is the policy module's defender_plans entry, or a deliberate choice
+# per subscription.
+name: guardrails-defender
+displayName: "Guardrails: Defender for Cloud"
+description: >-
+  Reports subscriptions without the Defender CSPM plan or the workload plans (servers, App Service,
+  Key Vault, Storage, SQL, open-source databases, Cosmos DB, containers, Resource Manager, APIs and AI
+  services), and without a security contact and alert emails to it and the owners.
+category: Security Center
+version: 1.0.0
+members:
+  - builtin: Microsoft Defender CSPM should be enabled
+  - builtin: Azure Defender for servers should be enabled
+  - builtin: Azure Defender for App Service should be enabled
+  - builtin: Azure Defender for Key Vault should be enabled
+  - builtin: Microsoft Defender for Storage should be enabled
+  - builtin: Azure Defender for Azure SQL Database servers should be enabled
+  - builtin: Azure Defender for SQL servers on machines should be enabled
+  - builtin: Azure Defender for open-source relational databases should be enabled
+  - builtin: Microsoft Defender for Azure Cosmos DB should be enabled
+  - builtin: Microsoft Defender for Containers should be enabled
+  - builtin: Azure Defender for Resource Manager should be enabled
+  - builtin: Microsoft Defender for APIs should be enabled
+  - builtin: Microsoft Defender for AI Services should be enabled
+  - builtin: Subscriptions should have a contact email address for security issues
+  - builtin: Email notification for high severity alerts should be enabled
+  - builtin: Email notification to subscription owner for high severity alerts should be enabled
