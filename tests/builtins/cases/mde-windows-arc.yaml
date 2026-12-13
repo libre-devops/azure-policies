@@ -1,0 +1,70 @@
+# What Microsoft's "[Preview]: Deploy Microsoft Defender for Endpoint agent on Windows Azure Arc
+# machines" decides, as guardrails-endpoint pins it. The MDE.Windows extension, when
+# there is one, is the related resource it looks for under the machine.
+# A machine its if does not match is not_applicable rather than compliant: for the IfNotExists
+# effects Azure decides applicability by the whole if.
+parameters:
+  effect: AuditIfNotExists
+cases:
+  - name: A Windows Server 2022 Arc machine with no MDE extension
+    resource: &server2022
+      type: Microsoft.HybridCompute/machines
+      name: srv01
+      location: uksouth
+      properties: {osName: windows, osType: windows, osSku: Windows Server 2022 Datacenter}
+    related: []
+    expect: AuditIfNotExists
+  - name: The same machine once the effect is DeployIfNotExists
+    parameters: {effect: DeployIfNotExists}
+    resource: *server2022
+    related: []
+    expect: DeployIfNotExists
+  - name: The same machine with MDE.Windows provisioned
+    resource: *server2022
+    related:
+      - type: Microsoft.HybridCompute/machines/extensions
+        name: MDE.Windows
+        properties: {publisher: Microsoft.Azure.AzureDefenderForServers, type: MDE.Windows, provisioningState: Succeeded}
+    expect: compliant
+  - name: A Windows Server 2012 R2 Arc machine (on Extended Security Updates) with no MDE extension
+    resource:
+      type: Microsoft.HybridCompute/machines
+      name: srv2012
+      location: uksouth
+      properties: {osName: windows, osType: windows, osSku: Windows Server 2012 R2 Standard}
+    related: []
+    expect: AuditIfNotExists
+  - name: A Windows Server 2025 Arc machine, which Microsoft's policy does not list yet
+    resource:
+      type: Microsoft.HybridCompute/machines
+      name: srv2025
+      location: uksouth
+      properties: {osName: windows, osType: windows, osSku: Windows Server 2025 Datacenter}
+    related: []
+    expect: not_applicable
+  - name: A machine Defender for Cloud's multicloud connector brought in, which it provisions itself
+    resource:
+      type: Microsoft.HybridCompute/machines
+      name: ec2-web01
+      location: uksouth
+      tags: {MDFCSecurityConnector: "true"}
+      properties: {osName: windows, osType: windows, osSku: Windows Server 2022 Datacenter}
+    related: []
+    expect: not_applicable
+  - name: A Linux Arc machine
+    resource:
+      type: Microsoft.HybridCompute/machines
+      name: db01
+      location: uksouth
+      properties: {osName: linux, osType: linux, osSku: Ubuntu 24.04 LTS}
+    related: []
+    expect: not_applicable
+  - name: An Azure VM, which the VM policies look after
+    resource:
+      type: Microsoft.Compute/virtualMachines
+      name: web01
+      location: uksouth
+      properties:
+        storageProfile:
+          osDisk: {osType: Windows}
+    expect: not_applicable

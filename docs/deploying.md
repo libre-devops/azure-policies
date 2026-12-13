@@ -9,8 +9,14 @@ management group, assigns each guardrail there, and makes the exemptions, throug
 - **A management group.** Every subscription beneath it is governed. Try a rollout on a management
   group of its own first, with a test subscription in it.
 - **An identity** with Resource Policy Contributor on that management group, to create
-  definitions, initiatives, assignments and exemptions. No guardrail deploys or modifies
-  resources, so no assignment has a managed identity and nothing needs a role beyond that.
+  definitions, initiatives, assignments and exemptions. As deployed, every guardrail reports, so no
+  assignment has a managed identity and nothing needs a role beyond that.
+- **For a guardrail that deploys** (the root's `deploy` variable, such as
+  `["guardrails-endpoint"]`): its assignment gets a managed identity, which the identity applying
+  must grant the roles its members deploy with ([guardrails.md](guardrails.md) lists them). Give it
+  Role Based Access Control Administrator on the management group too, ideally with a condition
+  allowing only those roles, rather than Owner or User Access Administrator. The managed identity
+  is kept in the root's `location`.
 - **State** in an Azure storage account, which the identity can read and write.
 
 ## The workflow

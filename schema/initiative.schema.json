@@ -34,6 +34,8 @@
           "builtin": {"type": "string", "minLength": 1, "description": "A built-in's display name, or its GUID when the name is shared."},
           "library": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "One of this library's own definitions, by name."},
           "parameters": {"type": "object", "description": "Values for the member's other parameters."},
+          "deploy": {"type": "boolean", "description": "The member deploys what is missing when the initiative's deployIfNotExistsEffect is DeployIfNotExists, and the roles it deploys with go in the initiative's metadata."},
+          "preview": {"type": "string", "minLength": 20, "description": "Why a built-in still in preview is used anyway. The build refuses one in preview without a reason, and the reason once it is out of preview."},
           "referenceId": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64, "description": "The member's id in the initiative, which exemptions name. Made from the display name when not given."}
         },
         "oneOf": [{"required": ["builtin"]}, {"required": ["library"]}]

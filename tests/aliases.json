@@ -1413,6 +1413,111 @@
         }
       }
     },
+    "Microsoft.Compute/virtualMachines/extensions": {
+      "capabilities": [
+        "SupportsLocation",
+        "SupportsTags"
+      ],
+      "aliases": {
+        "Microsoft.Compute/virtualMachines/extensions/autoUpgradeMinorVersion": {
+          "path": "properties.autoUpgradeMinorVersion"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/enableAutomaticUpgrade": {
+          "path": "properties.enableAutomaticUpgrade",
+          "modifiable": true
+        },
+        "Microsoft.Compute/virtualMachines/extensions/forceUpdateTag": {
+          "path": "properties.forceUpdateTag"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/protectedSettings": {
+          "path": "properties.protectedSettings"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/protectedSettingsFromKeyVault": {
+          "path": "properties.protectedSettingsFromKeyVault"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/protectedSettingsFromKeyVault.secretUrl": {
+          "path": "properties.protectedSettingsFromKeyVault.secretUrl"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/protectedSettingsFromKeyVault.sourceVault": {
+          "path": "properties.protectedSettingsFromKeyVault.sourceVault"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/protectedSettingsFromKeyVault.sourceVault.id": {
+          "path": "properties.protectedSettingsFromKeyVault.sourceVault.id"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/provisionAfterExtensions": {
+          "path": "properties.provisionAfterExtensions"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/provisionAfterExtensions[*]": {
+          "path": "properties.provisionAfterExtensions[*]"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/provisioningState": {
+          "path": "properties.provisioningState"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/publisher": {
+          "path": "properties.publisher"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/resources": {
+          "path": "properties.resources"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/resources[*]": {
+          "path": "properties.resources[*]"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/resources[*].autoUpgradeMinorVersion": {
+          "path": "properties.resources[*].properties.autoUpgradeMinorVersion"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/resources[*].forceUpdateTag": {
+          "path": "properties.resources[*].properties.forceUpdateTag"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/resources[*].id": {
+          "path": "properties.resources[*].properties.id"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/resources[*].location": {
+          "path": "properties.resources[*].properties.location"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/resources[*].name": {
+          "path": "properties.resources[*].properties.name"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/resources[*].protectedSettings": {
+          "path": "properties.resources[*].properties.protectedSettings"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/resources[*].provisioningState": {
+          "path": "properties.resources[*].properties.provisioningState"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/resources[*].publisher": {
+          "path": "properties.resources[*].properties.publisher"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/resources[*].settings": {
+          "path": "properties.resources[*].properties.settings"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/resources[*].tags": {
+          "path": "properties.resources[*].properties.tags"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/resources[*].type": {
+          "path": "properties.resources[*].properties.type"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/resources[*].typeHandlerVersion": {
+          "path": "properties.resources[*].properties.typeHandlerVersion"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/settings": {
+          "path": "properties.settings"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/settings.timestamp": {
+          "path": "properties.settings.timestamp"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/settings.workspaceId": {
+          "path": "properties.settings.workspaceId"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/suppressFailures": {
+          "path": "properties.suppressFailures"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/type": {
+          "path": "properties.type"
+        },
+        "Microsoft.Compute/virtualMachines/extensions/typeHandlerVersion": {
+          "path": "properties.typeHandlerVersion"
+        }
+      }
+    },
     "Microsoft.Consumption/Budgets": {
       "capabilities": [
         "SupportsExtension"
@@ -1573,6 +1678,684 @@
         },
         "Microsoft.Consumption/budgets/timePeriod.startDate": {
           "path": "properties.timePeriod.startDate"
+        }
+      }
+    },
+    "Microsoft.HybridCompute/machines": {
+      "capabilities": [
+        "SupportsLocation",
+        "SupportsTags"
+      ],
+      "aliases": {
+        "Microsoft.HybridCompute/imageOffer": {
+          "path": "properties.osName"
+        },
+        "Microsoft.HybridCompute/imageSKU": {
+          "path": "properties.osVersion"
+        },
+        "Microsoft.HybridCompute/machines/adFqdn": {
+          "path": "properties.adFqdn"
+        },
+        "Microsoft.HybridCompute/machines/agentConfiguration": {
+          "path": "properties.agentConfiguration"
+        },
+        "Microsoft.HybridCompute/machines/agentConfiguration.configMode": {
+          "path": "properties.agentConfiguration.configMode"
+        },
+        "Microsoft.HybridCompute/machines/agentConfiguration.extensionsAllowList": {
+          "path": "properties.agentConfiguration.extensionsAllowList"
+        },
+        "Microsoft.HybridCompute/machines/agentConfiguration.extensionsAllowList[*]": {
+          "path": "properties.agentConfiguration.extensionsAllowList[*]"
+        },
+        "Microsoft.HybridCompute/machines/agentConfiguration.extensionsAllowList[*].publisher": {
+          "path": "properties.agentConfiguration.extensionsAllowList[*].publisher"
+        },
+        "Microsoft.HybridCompute/machines/agentConfiguration.extensionsAllowList[*].type": {
+          "path": "properties.agentConfiguration.extensionsAllowList[*].type"
+        },
+        "Microsoft.HybridCompute/machines/agentConfiguration.extensionsBlockList": {
+          "path": "properties.agentConfiguration.extensionsBlockList"
+        },
+        "Microsoft.HybridCompute/machines/agentConfiguration.extensionsBlockList[*]": {
+          "path": "properties.agentConfiguration.extensionsBlockList[*]"
+        },
+        "Microsoft.HybridCompute/machines/agentConfiguration.extensionsBlockList[*].publisher": {
+          "path": "properties.agentConfiguration.extensionsBlockList[*].publisher"
+        },
+        "Microsoft.HybridCompute/machines/agentConfiguration.extensionsBlockList[*].type": {
+          "path": "properties.agentConfiguration.extensionsBlockList[*].type"
+        },
+        "Microsoft.HybridCompute/machines/agentConfiguration.extensionsEnabled": {
+          "path": "properties.agentConfiguration.extensionsEnabled"
+        },
+        "Microsoft.HybridCompute/machines/agentConfiguration.guestConfigurationEnabled": {
+          "path": "properties.agentConfiguration.guestConfigurationEnabled"
+        },
+        "Microsoft.HybridCompute/machines/agentConfiguration.incomingConnectionsPorts": {
+          "path": "properties.agentConfiguration.incomingConnectionsPorts"
+        },
+        "Microsoft.HybridCompute/machines/agentConfiguration.incomingConnectionsPorts[*]": {
+          "path": "properties.agentConfiguration.incomingConnectionsPorts[*]"
+        },
+        "Microsoft.HybridCompute/machines/agentConfiguration.proxyBypass": {
+          "path": "properties.agentConfiguration.proxyBypass"
+        },
+        "Microsoft.HybridCompute/machines/agentConfiguration.proxyBypass[*]": {
+          "path": "properties.agentConfiguration.proxyBypass[*]"
+        },
+        "Microsoft.HybridCompute/machines/agentConfiguration.proxyUrl": {
+          "path": "properties.agentConfiguration.proxyUrl"
+        },
+        "Microsoft.HybridCompute/machines/agentUpgrade": {
+          "path": "properties.agentUpgrade"
+        },
+        "Microsoft.HybridCompute/machines/agentUpgrade.correlationId": {
+          "path": "properties.agentUpgrade.correlationId"
+        },
+        "Microsoft.HybridCompute/machines/agentUpgrade.desiredVersion": {
+          "path": "properties.agentUpgrade.desiredVersion"
+        },
+        "Microsoft.HybridCompute/machines/agentUpgrade.enableAutomaticUpgrade": {
+          "path": "properties.agentUpgrade.enableAutomaticUpgrade",
+          "modifiable": true
+        },
+        "Microsoft.HybridCompute/machines/agentUpgrade.lastAttemptDesiredVersion": {
+          "path": "properties.agentUpgrade.lastAttemptDesiredVersion"
+        },
+        "Microsoft.HybridCompute/machines/agentUpgrade.lastAttemptMessage": {
+          "path": "properties.agentUpgrade.lastAttemptMessage"
+        },
+        "Microsoft.HybridCompute/machines/agentUpgrade.lastAttemptStatus": {
+          "path": "properties.agentUpgrade.lastAttemptStatus"
+        },
+        "Microsoft.HybridCompute/machines/agentUpgrade.lastAttemptTimestamp": {
+          "path": "properties.agentUpgrade.lastAttemptTimestamp"
+        },
+        "Microsoft.HybridCompute/machines/agentVersion": {
+          "path": "properties.agentVersion"
+        },
+        "Microsoft.HybridCompute/machines/clientPublicKey": {
+          "path": "properties.clientPublicKey"
+        },
+        "Microsoft.HybridCompute/machines/cloudMetadata": {
+          "path": "properties.cloudMetadata"
+        },
+        "Microsoft.HybridCompute/machines/cloudMetadata.provider": {
+          "path": "properties.cloudMetadata.provider"
+        },
+        "Microsoft.HybridCompute/machines/detectedProperties": {
+          "path": "properties.detectedProperties"
+        },
+        "Microsoft.HybridCompute/machines/displayName": {
+          "path": "properties.displayName"
+        },
+        "Microsoft.HybridCompute/machines/dnsFqdn": {
+          "path": "properties.dnsFqdn"
+        },
+        "Microsoft.HybridCompute/machines/domainName": {
+          "path": "properties.domainName"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails": {
+          "path": "properties.errorDetails"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails[*]": {
+          "path": "properties.errorDetails[*]"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails[*].additionalInfo": {
+          "path": "properties.errorDetails[*].additionalInfo"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails[*].additionalInfo[*]": {
+          "path": "properties.errorDetails[*].additionalInfo[*]"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails[*].additionalInfo[*].type": {
+          "path": "properties.errorDetails[*].additionalInfo[*].type"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails[*].code": {
+          "path": "properties.errorDetails[*].code"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails[*].details": {
+          "path": "properties.errorDetails[*].details"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails[*].details[*]": {
+          "path": "properties.errorDetails[*].details[*]"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails[*].details[*].additionalInfo": {
+          "path": "properties.errorDetails[*].details[*].additionalInfo"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails[*].details[*].additionalInfo[*]": {
+          "path": "properties.errorDetails[*].details[*].additionalInfo[*]"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails[*].details[*].additionalInfo[*].type": {
+          "path": "properties.errorDetails[*].details[*].additionalInfo[*].type"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails[*].details[*].code": {
+          "path": "properties.errorDetails[*].details[*].code"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails[*].details[*].details": {
+          "path": "properties.errorDetails[*].details[*].details"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails[*].details[*].details[*]": {
+          "path": "properties.errorDetails[*].details[*].details[*]"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails[*].details[*].message": {
+          "path": "properties.errorDetails[*].details[*].message"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails[*].details[*].target": {
+          "path": "properties.errorDetails[*].details[*].target"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails[*].message": {
+          "path": "properties.errorDetails[*].message"
+        },
+        "Microsoft.HybridCompute/machines/errorDetails[*].target": {
+          "path": "properties.errorDetails[*].target"
+        },
+        "Microsoft.HybridCompute/machines/extensions": {
+          "path": "properties.extensions"
+        },
+        "Microsoft.HybridCompute/machines/extensions[*]": {
+          "path": "properties.extensions[*]"
+        },
+        "Microsoft.HybridCompute/machines/extensions[*].name": {
+          "path": "properties.extensions[*].name"
+        },
+        "Microsoft.HybridCompute/machines/extensions[*].status": {
+          "path": "properties.extensions[*].status"
+        },
+        "Microsoft.HybridCompute/machines/extensions[*].status.code": {
+          "path": "properties.extensions[*].status.code"
+        },
+        "Microsoft.HybridCompute/machines/extensions[*].status.displayStatus": {
+          "path": "properties.extensions[*].status.displayStatus"
+        },
+        "Microsoft.HybridCompute/machines/extensions[*].status.level": {
+          "path": "properties.extensions[*].status.level"
+        },
+        "Microsoft.HybridCompute/machines/extensions[*].status.message": {
+          "path": "properties.extensions[*].status.message"
+        },
+        "Microsoft.HybridCompute/machines/extensions[*].status.time": {
+          "path": "properties.extensions[*].status.time"
+        },
+        "Microsoft.HybridCompute/machines/extensions[*].type": {
+          "path": "properties.extensions[*].type"
+        },
+        "Microsoft.HybridCompute/machines/extensions[*].typeHandlerVersion": {
+          "path": "properties.extensions[*].typeHandlerVersion"
+        },
+        "Microsoft.HybridCompute/machines/firmwareProfile": {
+          "path": "properties.firmwareProfile"
+        },
+        "Microsoft.HybridCompute/machines/firmwareProfile.serialNumber": {
+          "path": "properties.firmwareProfile.serialNumber"
+        },
+        "Microsoft.HybridCompute/machines/firmwareProfile.type": {
+          "path": "properties.firmwareProfile.type"
+        },
+        "Microsoft.HybridCompute/machines/hardwareProfile": {
+          "path": "properties.hardwareProfile"
+        },
+        "Microsoft.HybridCompute/machines/hardwareProfile.numberOfCpuSockets": {
+          "path": "properties.hardwareProfile.numberOfCpuSockets"
+        },
+        "Microsoft.HybridCompute/machines/hardwareProfile.processors": {
+          "path": "properties.hardwareProfile.processors"
+        },
+        "Microsoft.HybridCompute/machines/hardwareProfile.processors[*]": {
+          "path": "properties.hardwareProfile.processors[*]"
+        },
+        "Microsoft.HybridCompute/machines/hardwareProfile.processors[*].name": {
+          "path": "properties.hardwareProfile.processors[*].name"
+        },
+        "Microsoft.HybridCompute/machines/hardwareProfile.processors[*].numberOfCores": {
+          "path": "properties.hardwareProfile.processors[*].numberOfCores"
+        },
+        "Microsoft.HybridCompute/machines/hardwareProfile.totalPhysicalMemoryInBytes": {
+          "path": "properties.hardwareProfile.totalPhysicalMemoryInBytes"
+        },
+        "Microsoft.HybridCompute/machines/hardwareResourceId": {
+          "path": "properties.hardwareResourceId"
+        },
+        "Microsoft.HybridCompute/machines/identityKeyStore": {
+          "path": "properties.identityKeyStore"
+        },
+        "Microsoft.HybridCompute/machines/lastStatusChange": {
+          "path": "properties.lastStatusChange"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile": {
+          "path": "properties.licenseProfile"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile": {
+          "path": "properties.licenseProfile.esuProfile"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicense": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicense"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicense.id": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicense.id"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicense.licenseDetails": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicense.properties.licenseDetails"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicense.licenseDetails.assignedLicenses": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicense.properties.licenseDetails.assignedLicenses"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicense.licenseDetails.edition": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicense.properties.licenseDetails.edition"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicense.licenseDetails.immutableId": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicense.properties.licenseDetails.immutableId"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicense.licenseDetails.processors": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicense.properties.licenseDetails.processors"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicense.licenseDetails.state": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicense.properties.licenseDetails.state"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicense.licenseDetails.target": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicense.properties.licenseDetails.target"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicense.licenseDetails.type": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicense.properties.licenseDetails.type"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicense.licenseType": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicense.properties.licenseType"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicense.location": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicense.location"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicense.name": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicense.name"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicense.provisioningState": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicense.properties.provisioningState"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicense.tags": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicense.tags"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicense.tenantId": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicense.properties.tenantId"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicense.type": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicense.type"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.assignedLicenseImmutableId": {
+          "path": "properties.licenseProfile.esuProfile.assignedLicenseImmutableId"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.esuEligibility": {
+          "path": "properties.licenseProfile.esuProfile.esuEligibility"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.esuKeys": {
+          "path": "properties.licenseProfile.esuProfile.esuKeys"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.esuKeys[*]": {
+          "path": "properties.licenseProfile.esuProfile.esuKeys[*]"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.esuKeys[*].licenseStatus": {
+          "path": "properties.licenseProfile.esuProfile.esuKeys[*].licenseStatus"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.esuKeys[*].sku": {
+          "path": "properties.licenseProfile.esuProfile.esuKeys[*].sku"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.esuKeyState": {
+          "path": "properties.licenseProfile.esuProfile.esuKeyState"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.licenseAssignmentState": {
+          "path": "properties.licenseProfile.esuProfile.licenseAssignmentState"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.esuProfile.serverType": {
+          "path": "properties.licenseProfile.esuProfile.serverType"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.licenseChannel": {
+          "path": "properties.licenseProfile.licenseChannel"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.licenseStatus": {
+          "path": "properties.licenseProfile.licenseStatus"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile": {
+          "path": "properties.licenseProfile.productProfile"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.billingEndDate": {
+          "path": "properties.licenseProfile.productProfile.billingEndDate"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.billingStartDate": {
+          "path": "properties.licenseProfile.productProfile.billingStartDate"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.disenrollmentDate": {
+          "path": "properties.licenseProfile.productProfile.disenrollmentDate"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.enrollmentDate": {
+          "path": "properties.licenseProfile.productProfile.enrollmentDate"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.error": {
+          "path": "properties.licenseProfile.productProfile.error"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.error.additionalInfo": {
+          "path": "properties.licenseProfile.productProfile.error.additionalInfo"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.error.additionalInfo[*]": {
+          "path": "properties.licenseProfile.productProfile.error.additionalInfo[*]"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.error.code": {
+          "path": "properties.licenseProfile.productProfile.error.code"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.error.details": {
+          "path": "properties.licenseProfile.productProfile.error.details"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.error.details[*]": {
+          "path": "properties.licenseProfile.productProfile.error.details[*]"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.error.message": {
+          "path": "properties.licenseProfile.productProfile.error.message"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.error.target": {
+          "path": "properties.licenseProfile.productProfile.error.target"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.productFeatures": {
+          "path": "properties.licenseProfile.productProfile.productFeatures"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.productFeatures[*]": {
+          "path": "properties.licenseProfile.productProfile.productFeatures[*]"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.productFeatures[*].billingEndDate": {
+          "path": "properties.licenseProfile.productProfile.productFeatures[*].billingEndDate"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.productFeatures[*].billingStartDate": {
+          "path": "properties.licenseProfile.productProfile.productFeatures[*].billingStartDate"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.productFeatures[*].disenrollmentDate": {
+          "path": "properties.licenseProfile.productProfile.productFeatures[*].disenrollmentDate"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.productFeatures[*].enrollmentDate": {
+          "path": "properties.licenseProfile.productProfile.productFeatures[*].enrollmentDate"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.productFeatures[*].error": {
+          "path": "properties.licenseProfile.productProfile.productFeatures[*].error"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.productFeatures[*].name": {
+          "path": "properties.licenseProfile.productProfile.productFeatures[*].name"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.productFeatures[*].subscriptionStatus": {
+          "path": "properties.licenseProfile.productProfile.productFeatures[*].subscriptionStatus"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.productType": {
+          "path": "properties.licenseProfile.productProfile.productType"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.productProfile.subscriptionStatus": {
+          "path": "properties.licenseProfile.productProfile.subscriptionStatus"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.softwareAssurance": {
+          "path": "properties.licenseProfile.softwareAssurance"
+        },
+        "Microsoft.HybridCompute/machines/licenseProfile.softwareAssurance.softwareAssuranceCustomer": {
+          "path": "properties.licenseProfile.softwareAssurance.softwareAssuranceCustomer"
+        },
+        "Microsoft.HybridCompute/machines/locationData": {
+          "path": "properties.locationData"
+        },
+        "Microsoft.HybridCompute/machines/locationData.city": {
+          "path": "properties.locationData.city"
+        },
+        "Microsoft.HybridCompute/machines/locationData.countryOrRegion": {
+          "path": "properties.locationData.countryOrRegion"
+        },
+        "Microsoft.HybridCompute/machines/locationData.district": {
+          "path": "properties.locationData.district"
+        },
+        "Microsoft.HybridCompute/machines/locationData.name": {
+          "path": "properties.locationData.name"
+        },
+        "Microsoft.HybridCompute/machines/machineFqdn": {
+          "path": "properties.machineFqdn"
+        },
+        "Microsoft.HybridCompute/machines/mssqlDiscovered": {
+          "path": "properties.mssqlDiscovered"
+        },
+        "Microsoft.HybridCompute/machines/networkProfile": {
+          "path": "properties.networkProfile"
+        },
+        "Microsoft.HybridCompute/machines/networkProfile.networkInterfaces": {
+          "path": "properties.networkProfile.networkInterfaces"
+        },
+        "Microsoft.HybridCompute/machines/networkProfile.networkInterfaces[*]": {
+          "path": "properties.networkProfile.networkInterfaces[*]"
+        },
+        "Microsoft.HybridCompute/machines/networkProfile.networkInterfaces[*].id": {
+          "path": "properties.networkProfile.networkInterfaces[*].id"
+        },
+        "Microsoft.HybridCompute/machines/networkProfile.networkInterfaces[*].ipAddresses": {
+          "path": "properties.networkProfile.networkInterfaces[*].ipAddresses"
+        },
+        "Microsoft.HybridCompute/machines/networkProfile.networkInterfaces[*].ipAddresses[*]": {
+          "path": "properties.networkProfile.networkInterfaces[*].ipAddresses[*]"
+        },
+        "Microsoft.HybridCompute/machines/networkProfile.networkInterfaces[*].ipAddresses[*].address": {
+          "path": "properties.networkProfile.networkInterfaces[*].ipAddresses[*].address"
+        },
+        "Microsoft.HybridCompute/machines/networkProfile.networkInterfaces[*].ipAddresses[*].ipAddressVersion": {
+          "path": "properties.networkProfile.networkInterfaces[*].ipAddresses[*].ipAddressVersion"
+        },
+        "Microsoft.HybridCompute/machines/networkProfile.networkInterfaces[*].ipAddresses[*].subnet": {
+          "path": "properties.networkProfile.networkInterfaces[*].ipAddresses[*].subnet"
+        },
+        "Microsoft.HybridCompute/machines/networkProfile.networkInterfaces[*].ipAddresses[*].subnet.addressPrefix": {
+          "path": "properties.networkProfile.networkInterfaces[*].ipAddresses[*].subnet.addressPrefix"
+        },
+        "Microsoft.HybridCompute/machines/networkProfile.networkInterfaces[*].macAddress": {
+          "path": "properties.networkProfile.networkInterfaces[*].macAddress"
+        },
+        "Microsoft.HybridCompute/machines/networkProfile.networkInterfaces[*].name": {
+          "path": "properties.networkProfile.networkInterfaces[*].name"
+        },
+        "Microsoft.HybridCompute/machines/osEdition": {
+          "path": "properties.osEdition"
+        },
+        "Microsoft.HybridCompute/machines/osName": {
+          "path": "properties.osName"
+        },
+        "Microsoft.HybridCompute/machines/osProfile": {
+          "path": "properties.osProfile"
+        },
+        "Microsoft.HybridCompute/machines/osProfile.computerName": {
+          "path": "properties.osProfile.computerName"
+        },
+        "Microsoft.HybridCompute/machines/osProfile.linuxConfiguration": {
+          "path": "properties.osProfile.linuxConfiguration"
+        },
+        "Microsoft.HybridCompute/machines/osProfile.linuxConfiguration.patchSettings": {
+          "path": "properties.osProfile.linuxConfiguration.patchSettings"
+        },
+        "Microsoft.HybridCompute/machines/osProfile.linuxConfiguration.patchSettings.assessmentMode": {
+          "path": "properties.osProfile.linuxConfiguration.patchSettings.assessmentMode",
+          "modifiable": true
+        },
+        "Microsoft.HybridCompute/machines/osProfile.linuxConfiguration.patchSettings.enableHotpatching": {
+          "path": "properties.osProfile.linuxConfiguration.patchSettings.enableHotpatching"
+        },
+        "Microsoft.HybridCompute/machines/osProfile.linuxConfiguration.patchSettings.patchMode": {
+          "path": "properties.osProfile.linuxConfiguration.patchSettings.patchMode"
+        },
+        "Microsoft.HybridCompute/machines/osProfile.linuxConfiguration.patchSettings.status": {
+          "path": "properties.osProfile.linuxConfiguration.patchSettings.status"
+        },
+        "Microsoft.HybridCompute/machines/osProfile.windowsConfiguration": {
+          "path": "properties.osProfile.windowsConfiguration"
+        },
+        "Microsoft.HybridCompute/machines/osProfile.windowsConfiguration.patchSettings": {
+          "path": "properties.osProfile.windowsConfiguration.patchSettings"
+        },
+        "Microsoft.HybridCompute/machines/osProfile.windowsConfiguration.patchSettings.assessmentMode": {
+          "path": "properties.osProfile.windowsConfiguration.patchSettings.assessmentMode",
+          "modifiable": true
+        },
+        "Microsoft.HybridCompute/machines/osProfile.windowsConfiguration.patchSettings.enableHotpatching": {
+          "path": "properties.osProfile.windowsConfiguration.patchSettings.enableHotpatching"
+        },
+        "Microsoft.HybridCompute/machines/osProfile.windowsConfiguration.patchSettings.patchMode": {
+          "path": "properties.osProfile.windowsConfiguration.patchSettings.patchMode"
+        },
+        "Microsoft.HybridCompute/machines/osProfile.windowsConfiguration.patchSettings.status": {
+          "path": "properties.osProfile.windowsConfiguration.patchSettings.status"
+        },
+        "Microsoft.HybridCompute/machines/osSku": {
+          "path": "properties.osSku"
+        },
+        "Microsoft.HybridCompute/machines/osType": {
+          "path": "properties.osType"
+        },
+        "Microsoft.HybridCompute/machines/osVersion": {
+          "path": "properties.osVersion"
+        },
+        "Microsoft.HybridCompute/machines/parentClusterResourceId": {
+          "path": "properties.parentClusterResourceId"
+        },
+        "Microsoft.HybridCompute/machines/physicalLocation": {
+          "path": "properties.physicalLocation"
+        },
+        "Microsoft.HybridCompute/machines/privateLinkScopedResources": {
+          "path": "properties.privateLinkScopedResources"
+        },
+        "Microsoft.HybridCompute/machines/privateLinkScopedResources[*]": {
+          "path": "properties.privateLinkScopedResources[*]"
+        },
+        "Microsoft.HybridCompute/machines/privateLinkScopeResourceId": {
+          "path": "properties.privateLinkScopeResourceId",
+          "modifiable": true
+        },
+        "Microsoft.HybridCompute/machines/provisioningState": {
+          "path": "properties.provisioningState"
+        },
+        "Microsoft.HybridCompute/machines/serviceStatuses": {
+          "path": "properties.serviceStatuses"
+        },
+        "Microsoft.HybridCompute/machines/serviceStatuses.extensionService": {
+          "path": "properties.serviceStatuses.extensionService"
+        },
+        "Microsoft.HybridCompute/machines/serviceStatuses.extensionService.startupType": {
+          "path": "properties.serviceStatuses.extensionService.startupType"
+        },
+        "Microsoft.HybridCompute/machines/serviceStatuses.extensionService.status": {
+          "path": "properties.serviceStatuses.extensionService.status"
+        },
+        "Microsoft.HybridCompute/machines/serviceStatuses.guestConfigurationService": {
+          "path": "properties.serviceStatuses.guestConfigurationService"
+        },
+        "Microsoft.HybridCompute/machines/serviceStatuses.guestConfigurationService.startupType": {
+          "path": "properties.serviceStatuses.guestConfigurationService.startupType"
+        },
+        "Microsoft.HybridCompute/machines/serviceStatuses.guestConfigurationService.status": {
+          "path": "properties.serviceStatuses.guestConfigurationService.status"
+        },
+        "Microsoft.HybridCompute/machines/status": {
+          "path": "properties.status"
+        },
+        "Microsoft.HybridCompute/machines/statusReason": {
+          "path": "properties.statusReason"
+        },
+        "Microsoft.HybridCompute/machines/storageProfile": {
+          "path": "properties.storageProfile"
+        },
+        "Microsoft.HybridCompute/machines/storageProfile.disks": {
+          "path": "properties.storageProfile.disks"
+        },
+        "Microsoft.HybridCompute/machines/storageProfile.disks[*]": {
+          "path": "properties.storageProfile.disks[*]"
+        },
+        "Microsoft.HybridCompute/machines/storageProfile.disks[*].diskType": {
+          "path": "properties.storageProfile.disks[*].diskType"
+        },
+        "Microsoft.HybridCompute/machines/storageProfile.disks[*].generatedId": {
+          "path": "properties.storageProfile.disks[*].generatedId"
+        },
+        "Microsoft.HybridCompute/machines/storageProfile.disks[*].id": {
+          "path": "properties.storageProfile.disks[*].id"
+        },
+        "Microsoft.HybridCompute/machines/storageProfile.disks[*].maxSizeInBytes": {
+          "path": "properties.storageProfile.disks[*].maxSizeInBytes"
+        },
+        "Microsoft.HybridCompute/machines/storageProfile.disks[*].name": {
+          "path": "properties.storageProfile.disks[*].name"
+        },
+        "Microsoft.HybridCompute/machines/storageProfile.disks[*].path": {
+          "path": "properties.storageProfile.disks[*].path"
+        },
+        "Microsoft.HybridCompute/machines/storageProfile.disks[*].usedSpaceInBytes": {
+          "path": "properties.storageProfile.disks[*].usedSpaceInBytes"
+        },
+        "Microsoft.HybridCompute/machines/tpmEkCertificate": {
+          "path": "properties.tpmEkCertificate"
+        },
+        "Microsoft.HybridCompute/machines/vmId": {
+          "path": "properties.vmId"
+        },
+        "Microsoft.HybridCompute/machines/vmUuid": {
+          "path": "properties.vmUuid"
+        }
+      }
+    },
+    "Microsoft.HybridCompute/machines/extensions": {
+      "capabilities": [
+        "SupportsLocation",
+        "SupportsTags"
+      ],
+      "aliases": {
+        "Microsoft.HybridCompute/machines/extensions/autoUpgradeMinorVersion": {
+          "path": "properties.autoUpgradeMinorVersion"
+        },
+        "Microsoft.HybridCompute/machines/extensions/enableAutomaticUpgrade": {
+          "path": "properties.enableAutomaticUpgrade",
+          "modifiable": true
+        },
+        "Microsoft.HybridCompute/machines/extensions/forceUpdateTag": {
+          "path": "properties.forceUpdateTag"
+        },
+        "Microsoft.HybridCompute/machines/extensions/instanceView": {
+          "path": "properties.instanceView"
+        },
+        "Microsoft.HybridCompute/machines/extensions/instanceView.name": {
+          "path": "properties.instanceView.name"
+        },
+        "Microsoft.HybridCompute/machines/extensions/instanceView.status": {
+          "path": "properties.instanceView.status"
+        },
+        "Microsoft.HybridCompute/machines/extensions/instanceView.status.code": {
+          "path": "properties.instanceView.status.code"
+        },
+        "Microsoft.HybridCompute/machines/extensions/instanceView.status.displayStatus": {
+          "path": "properties.instanceView.status.displayStatus"
+        },
+        "Microsoft.HybridCompute/machines/extensions/instanceView.status.level": {
+          "path": "properties.instanceView.status.level"
+        },
+        "Microsoft.HybridCompute/machines/extensions/instanceView.status.message": {
+          "path": "properties.instanceView.status.message"
+        },
+        "Microsoft.HybridCompute/machines/extensions/instanceView.status.time": {
+          "path": "properties.instanceView.status.time"
+        },
+        "Microsoft.HybridCompute/machines/extensions/instanceView.type": {
+          "path": "properties.instanceView.type"
+        },
+        "Microsoft.HybridCompute/machines/extensions/instanceView.typeHandlerVersion": {
+          "path": "properties.instanceView.typeHandlerVersion"
+        },
+        "Microsoft.HybridCompute/machines/extensions/protectedSettings": {
+          "path": "properties.protectedSettings"
+        },
+        "Microsoft.HybridCompute/machines/extensions/provisioningState": {
+          "path": "properties.provisioningState"
+        },
+        "Microsoft.HybridCompute/machines/extensions/publisher": {
+          "path": "properties.publisher"
+        },
+        "Microsoft.HybridCompute/machines/extensions/settings": {
+          "path": "properties.settings"
+        },
+        "Microsoft.HybridCompute/machines/extensions/type": {
+          "path": "properties.type"
+        },
+        "Microsoft.HybridCompute/machines/extensions/typeHandlerVersion": {
+          "path": "properties.typeHandlerVersion"
         }
       }
     },

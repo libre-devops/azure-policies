@@ -23,7 +23,28 @@ The build refuses a built-in that is deprecated or in preview, one whose effect 
 that changes resources, and a display name two built-ins share (give the GUID instead). It pins the
 member to its major version, so a breaking change in it waits for the next refresh, and wires its
 effect to the initiative's `effect`, `denyActionEffect`, `auditIfNotExistsEffect` or `auditEffect`
-parameter by the effects it allows. Bump the manifest's `version`: a member added or removed is a
+parameter by the effects it allows.
+
+Two keys on a member change that, and each is a decision to write down:
+
+- `deploy: true`, for a member that can deploy what is missing (DeployIfNotExists), wires it to
+  `deployIfNotExistsEffect` instead. That starts at AuditIfNotExists; the roles the member deploys
+  with go in the initiative's metadata, and terraform/main.tf grants them only to a guardrail its
+  `deploy` variable names ([rollout.md](rollout.md#guardrails-that-deploy)).
+- `preview: <reason>` lets in a built-in still in preview, pinned to its major preview version as
+  Microsoft's own initiatives pin it. The build refuses the reason once the built-in is out of
+  preview, so it is never left behind.
+
+See [guardrails-endpoint.yaml](../initiatives/guardrails-endpoint.yaml) for both.
+
+### Testing a built-in
+
+A built-in can have test cases too, in the same form as your own definitions' tests, at
+`tests/builtins/cases/<its reference id>.yaml`. `just refresh-builtins` then keeps its whole
+definition in the lock file, and `just build` writes it to `tests/builtins/definitions`, as the
+version the initiative pins, for `just test` to run the cases against. The cases are where what a
+built-in leaves out is written down: the Defender for Endpoint ones show, for example, that
+Microsoft's Windows Arc policy does not yet cover Windows Server 2025. Bump the manifest's `version`: a member added or removed is a
 minor change, an effect tightened a major one.
 
 A member's other parameters are given as values, or read from a parameter the manifest declares

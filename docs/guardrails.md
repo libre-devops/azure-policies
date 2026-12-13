@@ -20,6 +20,7 @@ initiative maps them.
 | [Cost](#guardrails-cost) | Reports unattached managed disks, public IP addresses associated with nothing, App Service plans hosting no apps, and subscriptions without a budget. | 4 |
 | [Databases](#guardrails-databases) | Azure SQL Database and Managed Instance, Azure Database for PostgreSQL and MySQL flexible servers, Cosmos DB and Azure Cache for Redis: public network access off, Microsoft Entra-only authentication (no local or access key sign-in on Cosmos DB and Redis), TLS 1.2 on SQL Database, transparent data encryption, a Microsoft Entra administrator and auditing on SQL servers, and firewall rules on Cosmos DB. | 16 |
 | [Defender for Cloud](#guardrails-defender) | Reports subscriptions without the Defender CSPM plan or the workload plans (servers, App Service, Key Vault, Storage, SQL, open-source databases, Cosmos DB, containers, Resource Manager, APIs and AI services), and without a security contact and alert emails to it and the owners. | 16 |
+| [Defender for Endpoint](#guardrails-endpoint) | Reports Azure virtual machines and Azure Arc machines, Windows and Linux, without a working Microsoft Defender for Endpoint agent (the MDE.Windows or MDE.Linux extension, provisioned), and installs it when deployIfNotExistsEffect is DeployIfNotExists. | 4 |
 | [Identity and access](#guardrails-identity) | Each subscription has more than one owner and no more than three, guest and blocked accounts hold no access, custom RBAC roles are reported, and creating, updating or deleting resources needs a multi-factor sign-in. | 10 |
 | [Key Vault](#guardrails-key-vault) | Key vaults and managed HSMs keep deleted keys, secrets and certificates (soft delete and purge protection), authorise with the Azure RBAC permission model, accept traffic only through their firewall or a private endpoint, and send their resource logs somewhere. | 6 |
 | [Messaging](#guardrails-messaging) | Event Hub and Service Bus namespaces: local (SAS key) authentication off, no authorisation rules beyond RootManageSharedAccessKey, public network access off, and resource logs on. | 8 |
@@ -210,6 +211,23 @@ initiative maps them.
 | `subscriptions-contact-email-address-security-issues` | [Subscriptions should have a contact email address for security issues](https://www.azadvertizer.net/azpolicyadvertizer/4f4f78b8-e367-4b10-a341-d9a4ad5cf1c7.html) | auditIfNotExistsEffect | 1.*.* | IR-2 |
 | `email-notification-high-severity-alerts-enabled` | [Email notification for high severity alerts should be enabled](https://www.azadvertizer.net/azpolicyadvertizer/6e2593d9-add6-4083-9c9b-4b7d2188c899.html) | auditIfNotExistsEffect | 1.*.* | IR-2 |
 | `email-notification-subscription-owner-high-severity-alerts` | [Email notification to subscription owner for high severity alerts should be enabled](https://www.azadvertizer.net/azpolicyadvertizer/0b15565f-aa9e-48ba-8619-45960f2c314d.html) | auditIfNotExistsEffect | 2.*.* | IR-2 |
+
+## guardrails-endpoint
+
+**Guardrails: Defender for Endpoint**, version 1.0.0. Reports Azure virtual machines and Azure Arc machines, Windows and Linux, without a working Microsoft Defender for Endpoint agent (the MDE.Windows or MDE.Linux extension, provisioned), and installs it when deployIfNotExistsEffect is DeployIfNotExists.
+
+| Parameter | Default | Allowed |
+| --- | --- | --- |
+| `deployIfNotExistsEffect` | `"AuditIfNotExists"` | DeployIfNotExists, AuditIfNotExists, Disabled |
+
+| Reference id | Member | Effect from | Version | Benchmark controls |
+| --- | --- | --- | --- | --- |
+| `mde-windows-vms` | [[Preview]: Deploy Microsoft Defender for Endpoint agent on Windows virtual machines](https://www.azadvertizer.net/azpolicyadvertizer/1ec9c2c2-6d64-656d-6465-3ec3309b8579.html) ([tests](../tests/builtins/cases/mde-windows-vms.yaml)) | deployIfNotExistsEffect | 2.*.*-preview | ES-1 |
+| `mde-linux-vms` | [[Preview]: Deploy Microsoft Defender for Endpoint agent on Linux virtual machines](https://www.azadvertizer.net/azpolicyadvertizer/d30025d0-6d64-656d-6465-67688881b632.html) ([tests](../tests/builtins/cases/mde-linux-vms.yaml)) | deployIfNotExistsEffect | 3.*.*-preview | ES-1 |
+| `mde-windows-arc` | [[Preview]: Deploy Microsoft Defender for Endpoint agent on Windows Azure Arc machines](https://www.azadvertizer.net/azpolicyadvertizer/37c043a6-6d64-656d-6465-b362dfeb354a.html) ([tests](../tests/builtins/cases/mde-windows-arc.yaml)) | deployIfNotExistsEffect | 2.*.*-preview | ES-1 |
+| `mde-linux-arc` | [[Preview]: Deploy Microsoft Defender for Endpoint agent on Linux hybrid machines](https://www.azadvertizer.net/azpolicyadvertizer/4eb909e7-6d64-656d-6465-2eeb297a1625.html) ([tests](../tests/builtins/cases/mde-linux-arc.yaml)) | deployIfNotExistsEffect | 2.*.*-preview | ES-1 |
+
+With `deployIfNotExistsEffect` at DeployIfNotExists, `mde-windows-vms`, `mde-linux-vms`, `mde-windows-arc`, `mde-linux-arc` deploy what is missing, through the assignment's managed identity, which needs Contributor (`b24988ac-6180-42a0-ab88-20f7382dd24c`).
 
 ## guardrails-identity
 

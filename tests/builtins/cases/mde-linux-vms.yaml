@@ -1,0 +1,107 @@
+# What Microsoft's "[Preview]: Deploy Microsoft Defender for Endpoint agent on Linux virtual
+# machines" decides, as guardrails-endpoint pins it. The MDE.Linux extension, when
+# there is one, is the related resource it looks for under the VM.
+# A machine its if does not match is not_applicable rather than compliant: for the IfNotExists
+# effects Azure decides applicability by the whole if.
+parameters:
+  effect: AuditIfNotExists
+cases:
+  - name: An Ubuntu 24.04 VM with no MDE extension
+    resource: &ubuntu
+      type: Microsoft.Compute/virtualMachines
+      name: lnx01
+      location: uksouth
+      properties:
+        storageProfile:
+          osDisk: {osType: Linux}
+          imageReference: {publisher: Canonical, offer: ubuntu-24_04-lts, sku: server, version: latest}
+    related: []
+    expect: AuditIfNotExists
+  - name: The same VM once the effect is DeployIfNotExists
+    parameters: {effect: DeployIfNotExists}
+    resource: *ubuntu
+    related: []
+    expect: DeployIfNotExists
+  - name: The same VM with MDE.Linux provisioned
+    resource: *ubuntu
+    related:
+      - type: Microsoft.Compute/virtualMachines/extensions
+        name: MDE.Linux
+        properties: {publisher: Microsoft.Azure.AzureDefenderForServers, type: MDE.Linux, provisioningState: Succeeded}
+    expect: compliant
+  - name: The same VM with MDE.Linux still being provisioned
+    resource: *ubuntu
+    related:
+      - type: Microsoft.Compute/virtualMachines/extensions
+        name: MDE.Linux
+        properties: {publisher: Microsoft.Azure.AzureDefenderForServers, type: MDE.Linux, provisioningState: Creating}
+    expect: AuditIfNotExists
+  - name: A Red Hat Enterprise Linux 9 VM with no MDE extension
+    resource:
+      type: Microsoft.Compute/virtualMachines
+      name: rhel01
+      location: uksouth
+      properties:
+        storageProfile:
+          osDisk: {osType: Linux}
+          imageReference: {publisher: RedHat, offer: RHEL, sku: 9-lvm-gen2, version: latest}
+    related: []
+    expect: AuditIfNotExists
+  - name: A Red Hat Enterprise Linux 6 VM, which MDE does not support
+    resource:
+      type: Microsoft.Compute/virtualMachines
+      name: rhel6
+      location: uksouth
+      properties:
+        storageProfile:
+          osDisk: {osType: Linux}
+          imageReference: {publisher: RedHat, offer: RHEL, sku: "6.10", version: latest}
+    related: []
+    expect: not_applicable
+  - name: A firewall appliance from the Marketplace, which runs no agent
+    resource:
+      type: Microsoft.Compute/virtualMachines
+      name: fw01
+      location: uksouth
+      properties:
+        storageProfile:
+          osDisk: {osType: Linux}
+          imageReference: {publisher: paloaltonetworks, offer: vmseries-flex, sku: byol, version: latest}
+    related: []
+    expect: not_applicable
+  - name: An AKS node VM, which Defender for Containers looks after
+    resource:
+      type: Microsoft.Compute/virtualMachines
+      name: aks-node01
+      location: uksouth
+      properties:
+        storageProfile:
+          osDisk: {osType: Linux}
+          imageReference: {publisher: microsoft-aks, offer: aks, sku: aks-ubuntu-2204, version: latest}
+    related: []
+    expect: not_applicable
+  - name: A VM built from an image left out by ImageIdsToExclude
+    parameters:
+      effect: AuditIfNotExists
+      ImageIdsToExclude: [/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-images/providers/Microsoft.Compute/galleries/gallery/images/appliance/versions/1.0.0]
+    resource:
+      type: Microsoft.Compute/virtualMachines
+      name: appliance01
+      location: uksouth
+      properties:
+        storageProfile:
+          osDisk: {osType: Linux}
+          imageReference: {id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-images/providers/Microsoft.Compute/galleries/gallery/images/appliance/versions/1.0.0}
+    related: []
+    expect: not_applicable
+  - name: A Windows VM
+    resource:
+      type: Microsoft.Compute/virtualMachines
+      name: web01
+      location: uksouth
+      properties:
+        storageProfile:
+          osDisk: {osType: Windows}
+          imageReference: {publisher: MicrosoftWindowsServer, offer: WindowsServer, sku: 2022-datacenter-azure-edition, version: latest}
+    related: []
+    expect: not_applicable

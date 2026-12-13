@@ -1,0 +1,33 @@
+# Defender for Endpoint on every server Azure knows of: its virtual machines, and the machines Azure
+# Arc connects from anywhere else, Windows and Linux. It reports by default; with
+# deployIfNotExistsEffect at DeployIfNotExists it installs the agent, through an identity
+# terraform/main.tf gives the assignment only then (docs/rollout.md).
+#
+# Microsoft's four policies that install the MDE extension are all still in preview, so each member
+# says why it is used anyway. They are the ones the Microsoft cloud security benchmark itself uses,
+# and Defender for Cloud's own provisioning misses VMs built from generalised images.
+name: guardrails-endpoint
+displayName: "Guardrails: Defender for Endpoint"
+description: >-
+  Reports Azure virtual machines and Azure Arc machines, Windows and Linux, without a working
+  Microsoft Defender for Endpoint agent (the MDE.Windows or MDE.Linux extension, provisioned), and
+  installs it when deployIfNotExistsEffect is DeployIfNotExists.
+category: Security Center
+version: 1.0.0
+members:
+  - builtin: "[Preview]: Deploy Microsoft Defender for Endpoint agent on Windows virtual machines"
+    referenceId: mde-windows-vms
+    deploy: true
+    preview: Microsoft's own policy for the MDE extension on Windows VMs, in its benchmark as it is.
+  - builtin: "[Preview]: Deploy Microsoft Defender for Endpoint agent on Linux virtual machines"
+    referenceId: mde-linux-vms
+    deploy: true
+    preview: Microsoft's own policy for the MDE extension on Linux VMs, in its benchmark as it is.
+  - builtin: "[Preview]: Deploy Microsoft Defender for Endpoint agent on Windows Azure Arc machines"
+    referenceId: mde-windows-arc
+    deploy: true
+    preview: Microsoft's own policy for the MDE extension on Windows Arc machines, in its benchmark as it is.
+  - builtin: "[Preview]: Deploy Microsoft Defender for Endpoint agent on Linux hybrid machines"
+    referenceId: mde-linux-arc
+    deploy: true
+    preview: Microsoft's own policy for the MDE extension on Linux Arc machines, in its benchmark as it is.

@@ -40,7 +40,7 @@ run "assignments_give_only_known_parameters" {
 
   assert {
     condition = alltrue(flatten([
-      for name, parameters in local.guardrails : [
+      for name, parameters in local.parameters : [
         for parameter in keys(parameters) :
         contains(keys(jsondecode(file("${path.module}/../library/initiatives/${name}.json")).properties.parameters), parameter)
       ]
@@ -78,6 +78,82 @@ run "an_exemption_for_no_guardrail_fails_the_plan" {
 
   variables {
     exemptions_dir = "./tests/fixtures/exemptions-unassigned"
+  }
+
+  expect_failures = [terraform_data.exemption_rules]
+}
+
+run "a_guardrail_that_can_deploy_reports_until_deploy_names_it" {
+  command = plan
+
+  assert {
+    condition     = local.parameters["guardrails-endpoint"].deployIfNotExistsEffect == "AuditIfNotExists"
+    error_message = "guardrails-endpoint should report (AuditIfNotExists) until deploy names it."
+  }
+
+  assert {
+    condition     = length(module.policy.identity_role_assignment_ids) == 0 && length(module.policy.remediation_ids) == 0
+    error_message = "No guardrail should have an identity, roles or remediation tasks until it deploys."
+  }
+}
+
+run "deploying_gives_the_assignment_an_identity_with_its_members_roles" {
+  command = plan
+
+  variables {
+    deploy = ["guardrails-endpoint"]
+  }
+
+  assert {
+    condition     = local.parameters["guardrails-endpoint"].deployIfNotExistsEffect == "DeployIfNotExists"
+    error_message = "A guardrail deploy names should have deployIfNotExistsEffect DeployIfNotExists."
+  }
+
+  assert {
+    condition = (
+      length(module.policy.identity_role_assignment_ids) == 1
+      && alltrue([for key in keys(module.policy.identity_role_assignment_ids) : strcontains(key, "guardrails-endpoint") && endswith(key, "b24988ac-6180-42a0-ab88-20f7382dd24c")])
+    )
+    error_message = "guardrails-endpoint's identity should be granted the one role its members ask for (Contributor), and nothing else should have an identity."
+  }
+
+  assert {
+    condition     = length(module.policy.remediation_ids) == 0
+    error_message = "Remediation tasks should wait for remediate."
+  }
+}
+
+run "remediating_adds_a_task_per_member_that_deploys" {
+  command = plan
+
+  variables {
+    deploy    = ["guardrails-endpoint"]
+    remediate = ["guardrails-endpoint"]
+  }
+
+  assert {
+    condition = toset(keys(module.policy.remediation_ids)) == toset([
+      for reference in ["mde-windows-vms", "mde-linux-vms", "mde-windows-arc", "mde-linux-arc"] : "guardrails-endpoint|${reference}"
+    ])
+    error_message = "remediate should add one task for each member of guardrails-endpoint that deploys."
+  }
+}
+
+run "remediating_a_guardrail_that_does_not_deploy_fails_the_plan" {
+  command = plan
+
+  variables {
+    remediate = ["guardrails-endpoint"]
+  }
+
+  expect_failures = [terraform_data.exemption_rules]
+}
+
+run "deploying_a_guardrail_with_nothing_to_deploy_fails_the_plan" {
+  command = plan
+
+  variables {
+    deploy = ["guardrails-storage"]
   }
 
   expect_failures = [terraform_data.exemption_rules]

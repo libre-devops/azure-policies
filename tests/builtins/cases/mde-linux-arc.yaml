@@ -1,0 +1,77 @@
+# What Microsoft's "[Preview]: Deploy Microsoft Defender for Endpoint agent on Linux hybrid
+# machines" decides, as guardrails-endpoint pins it. The MDE.Linux extension, when
+# there is one, is the related resource it looks for under the machine.
+# A machine its if does not match is not_applicable rather than compliant: for the IfNotExists
+# effects Azure decides applicability by the whole if.
+parameters:
+  effect: AuditIfNotExists
+cases:
+  - name: An Ubuntu Arc machine with no MDE extension
+    resource: &ubuntu
+      type: Microsoft.HybridCompute/machines
+      name: db01
+      location: uksouth
+      properties: {osName: linux, osType: linux, osSku: Ubuntu 24.04 LTS}
+    related: []
+    expect: AuditIfNotExists
+  - name: The same machine once the effect is DeployIfNotExists
+    parameters: {effect: DeployIfNotExists}
+    resource: *ubuntu
+    related: []
+    expect: DeployIfNotExists
+  - name: The same machine with MDE.Linux provisioned
+    resource: *ubuntu
+    related:
+      - type: Microsoft.HybridCompute/machines/extensions
+        name: MDE.Linux
+        properties: {publisher: Microsoft.Azure.AzureDefenderForServers, type: MDE.Linux, provisioningState: Succeeded}
+    expect: compliant
+  - name: The same machine with MDE.Linux failed, which is put right as if it were missing
+    resource: *ubuntu
+    related:
+      - type: Microsoft.HybridCompute/machines/extensions
+        name: MDE.Linux
+        properties: {publisher: Microsoft.Azure.AzureDefenderForServers, type: MDE.Linux, provisioningState: Failed}
+    expect: AuditIfNotExists
+  - name: A Red Hat Enterprise Linux 9 Arc machine with no MDE extension
+    resource:
+      type: Microsoft.HybridCompute/machines
+      name: rhel01
+      location: uksouth
+      properties: {osName: linux, osType: linux, osSku: Red Hat Enterprise Linux 9.4 (Plow)}
+    related: []
+    expect: AuditIfNotExists
+  - name: An OpenShift node, which runs its own security agent
+    resource:
+      type: Microsoft.HybridCompute/machines
+      name: ocp-worker01
+      location: uksouth
+      properties: {osName: linux, osType: linux, osSku: Red Hat Enterprise Linux CoreOS 416 (OpenShift 4.16)}
+    related: []
+    expect: not_applicable
+  - name: A machine Defender for Cloud's multicloud connector brought in, which it provisions itself
+    resource:
+      type: Microsoft.HybridCompute/machines
+      name: ec2-db01
+      location: uksouth
+      tags: {MDFCSecurityConnector: "true"}
+      properties: {osName: linux, osType: linux, osSku: Ubuntu 24.04 LTS}
+    related: []
+    expect: not_applicable
+  - name: A Windows Arc machine
+    resource:
+      type: Microsoft.HybridCompute/machines
+      name: srv01
+      location: uksouth
+      properties: {osName: windows, osType: windows, osSku: Windows Server 2022 Datacenter}
+    related: []
+    expect: not_applicable
+  - name: An Azure VM, which the VM policies look after
+    resource:
+      type: Microsoft.Compute/virtualMachines
+      name: lnx01
+      location: uksouth
+      properties:
+        storageProfile:
+          osDisk: {osType: Linux}
+    expect: not_applicable

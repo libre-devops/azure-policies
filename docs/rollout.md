@@ -39,3 +39,45 @@ way to switch one member off (`Disabled`) while the rest deny.
 Cost, Defender for Cloud and parts of Identity and access only report: their members are
 AuditIfNotExists, which Azure checks after the fact. Read them like a report, and act on them with
 the teams that own the resources.
+
+## Guardrails that deploy
+
+Defender for Endpoint (`guardrails-endpoint`) does more than report: its members can install the
+MDE agent (the `MDE.Windows` or `MDE.Linux` extension) on Azure virtual machines and on the
+machines Azure Arc connects from anywhere else. It moves in its own steps, each an apply of its
+own:
+
+1. **Audit.** As deployed, it reports the machines without a working agent (AuditIfNotExists).
+   Read them as for any guardrail, and exempt what should never have one.
+2. **Deploy.** Add it to the root's `deploy` variable (`deploy = ["guardrails-endpoint"]`, in the
+   workflow's variables or a tfvars file). Its assignment is given a managed identity with the
+   roles its members deploy with (Contributor), and Azure installs the agent on every machine
+   created or changed from then on.
+3. **Remediate.** Once a compliance scan has run under DeployIfNotExists, add it to `remediate`
+   as well. That makes a remediation task per member, which installs the agent on the machines
+   that already existed. A task runs once, when it is made: to run one again, take the guardrail
+   out of `remediate` for an apply and put it back.
+4. **Watch.** Each machine shows in the Defender portal, under Devices, within hours (up to 12 for
+   the first in a tenant). A machine whose extension fails stays non-compliant; the extension's own
+   status on the machine says why.
+
+What has to be in place first:
+
+- **Defender for Servers** (Plan 1 or Plan 2) on the subscriptions, which licenses the machines for
+  MDE. The policies read the agent's onboarding package from Defender for Cloud
+  (`Microsoft.Security/mdeOnboardings`). Defender for Servers' own endpoint protection setting
+  installs the same extension on most machines without this guardrail; the guardrail adds a report
+  on every machine, a choice of scope, and VMs built from generalised images, which that setting
+  leaves out. A machine the setting has already provisioned has the same extension, so the
+  guardrail finds it compliant.
+- **Linux machines** need Python 3, and `/opt/microsoft/mdatp` on a file system not mounted
+  `noexec`. A machine onboarded to MDE in another tenant must be offboarded from it first.
+
+What Microsoft's policies leave out, which their [test cases](../tests/builtins/cases) show:
+operating systems MDE does not support (Windows Server 2008, CentOS and RHEL 6), Windows desktop
+images (Intune's job) including current Virtual Desktop multi-session ones (only the older `evd`
+SKUs are covered), Marketplace appliances (firewalls and the like), AKS and OpenShift nodes,
+machines Defender for Cloud's multicloud connector brought in, and, for now, **Windows Server 2025
+Arc machines**, which the Windows Arc policy does not list. Those need the agent another way:
+the Defender for Servers setting, or the onboarding package through your own configuration
+management.

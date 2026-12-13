@@ -468,6 +468,258 @@
         "Azure_Security_Benchmark_v3.0_DP-8"
       ]
     },
+    "1ec9c2c2-6d64-656d-6465-3ec3309b8579": {
+      "displayName": "[Preview]: Deploy Microsoft Defender for Endpoint agent on Windows virtual machines",
+      "version": "2.0.1-preview",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "DeployIfNotExists",
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "DeployIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "ImageIdsToExclude",
+        "PublishersToExclude"
+      ],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_ES-1"
+      ],
+      "preview": true,
+      "roles": [
+        "b24988ac-6180-42a0-ab88-20f7382dd24c"
+      ],
+      "definition": {
+        "id": "/providers/Microsoft.Authorization/policyDefinitions/1ec9c2c2-6d64-656d-6465-3ec3309b8579",
+        "name": "1ec9c2c2-6d64-656d-6465-3ec3309b8579",
+        "properties": {
+          "displayName": "[Preview]: Deploy Microsoft Defender for Endpoint agent on Windows virtual machines",
+          "description": "Deploys Microsoft Defender for Endpoint on applicable Windows VM images.",
+          "policyType": "BuiltIn",
+          "mode": "Indexed",
+          "version": "2.0.1-preview",
+          "metadata": {
+            "category": "Security Center",
+            "preview": true,
+            "version": "2.0.1-preview"
+          },
+          "parameters": {
+            "ImageIdsToExclude": {
+              "defaultValue": [],
+              "metadata": {
+                "description": "Example value: '/subscriptions/<subscriptionId>/resourceGroups/YourResourceGroup/providers/Microsoft.Compute/images/ContosoImage'",
+                "displayName": "Optional: List of virtual machine images to exclude"
+              },
+              "type": "Array"
+            },
+            "PublishersToExclude": {
+              "defaultValue": [],
+              "metadata": {
+                "description": "List of Windows image Publishers to exclude from MDE provision",
+                "displayName": "Optional: List Of Image Publishers to exclude"
+              },
+              "type": "Array"
+            },
+            "effect": {
+              "allowedValues": [
+                "DeployIfNotExists",
+                "AuditIfNotExists",
+                "Disabled"
+              ],
+              "defaultValue": "DeployIfNotExists",
+              "metadata": {
+                "description": "Enable or disable the execution of the policy",
+                "displayName": "Effect"
+              },
+              "type": "String"
+            }
+          },
+          "policyRule": {
+            "if": {
+              "allOf": [
+                {
+                  "equals": "Microsoft.Compute/virtualMachines",
+                  "field": "type"
+                },
+                {
+                  "field": "Microsoft.Compute/virtualMachines/storageProfile.osDisk.osType",
+                  "like": "Windows*"
+                },
+                {
+                  "anyOf": [
+                    {
+                      "not": {
+                        "field": "Microsoft.Compute/virtualMachines/imagePublisher",
+                        "in": "[parameters('PublishersToExclude')]"
+                      }
+                    },
+                    {
+                      "equals": "true",
+                      "value": "[empty(parameters('PublishersToExclude'))]"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "not": {
+                        "field": "Microsoft.Compute/virtualMachines/storageProfile.imageReference.id",
+                        "in": "[parameters('ImageIdsToExclude')]"
+                      }
+                    },
+                    {
+                      "equals": "true",
+                      "value": "[empty(parameters('ImageIdsToExclude'))]"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "not": {
+                        "anyOf": [
+                          {
+                            "contains": "win7",
+                            "field": "Microsoft.Compute/imageSKU"
+                          },
+                          {
+                            "contains": "win8",
+                            "field": "Microsoft.Compute/imageSKU"
+                          },
+                          {
+                            "contains": "2008",
+                            "field": "Microsoft.Compute/imageSKU"
+                          },
+                          {
+                            "contains": "win10",
+                            "field": "Microsoft.Compute/imageSKU"
+                          },
+                          {
+                            "contains": "windows-10",
+                            "field": "Microsoft.Compute/imageSKU"
+                          },
+                          {
+                            "contains": "windows-10",
+                            "field": "Microsoft.Compute/imageOffer"
+                          },
+                          {
+                            "equals": "MicrosoftWindowsDesktop",
+                            "field": "Microsoft.Compute/imagePublisher"
+                          },
+                          {
+                            "equals": "azureopenshift",
+                            "field": "Microsoft.Compute/imagePublisher"
+                          },
+                          {
+                            "equals": "AzureDatabricks",
+                            "field": "Microsoft.Compute/imagePublisher"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "equals": "MicrosoftWindowsDesktop",
+                          "field": "Microsoft.Compute/imagePublisher"
+                        },
+                        {
+                          "contains": "evd",
+                          "field": "Microsoft.Compute/imageSKU"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "details": {
+                "deployment": {
+                  "properties": {
+                    "mode": "incremental",
+                    "parameters": {
+                      "azureResourceId": {
+                        "value": "[concat('/subscriptions/', subscription().subscriptionId, '/resourceGroups/', resourceGroup().name, '/providers/Microsoft.Compute/virtualMachines/',field('name'))]"
+                      },
+                      "location": {
+                        "value": "[field('location')]"
+                      },
+                      "vmName": {
+                        "value": "[field('name')]"
+                      }
+                    },
+                    "template": {
+                      "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+                      "contentVersion": "1.0.0.0",
+                      "parameters": {
+                        "azureResourceId": {
+                          "type": "string"
+                        },
+                        "location": {
+                          "type": "string"
+                        },
+                        "vmName": {
+                          "type": "string"
+                        }
+                      },
+                      "resources": [
+                        {
+                          "apiVersion": "2020-06-01",
+                          "location": "[parameters('location')]",
+                          "name": "[concat(parameters('vmName'), '/MDE.Windows')]",
+                          "properties": {
+                            "autoUpgradeMinorVersion": true,
+                            "protectedSettings": {
+                              "defenderForEndpointOnboardingScript": "[reference(subscriptionResourceId('Microsoft.Security/mdeOnboardings', 'Windows'), '2021-10-01-preview', 'full').properties.onboardingPackageWindows]"
+                            },
+                            "publisher": "Microsoft.Azure.AzureDefenderForServers",
+                            "settings": {
+                              "azureResourceId": "[parameters('azureResourceId')]",
+                              "installedBy": "Policy",
+                              "vNextEnabled": "true"
+                            },
+                            "type": "MDE.Windows",
+                            "typeHandlerVersion": "1.0"
+                          },
+                          "type": "Microsoft.Compute/virtualMachines/extensions"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "existenceCondition": {
+                  "allOf": [
+                    {
+                      "equals": "Microsoft.Azure.AzureDefenderForServers",
+                      "field": "Microsoft.Compute/virtualMachines/extensions/publisher"
+                    },
+                    {
+                      "equals": "MDE.Windows",
+                      "field": "Microsoft.Compute/virtualMachines/extensions/type"
+                    },
+                    {
+                      "equals": "Succeeded",
+                      "field": "Microsoft.Compute/virtualMachines/extensions/provisioningState"
+                    }
+                  ]
+                },
+                "name": "MDE.Windows",
+                "roleDefinitionIds": [
+                  "/providers/microsoft.authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c"
+                ],
+                "type": "Microsoft.Compute/virtualMachines/extensions"
+              },
+              "effect": "[parameters('effect')]"
+            }
+          }
+        }
+      }
+    },
     "1f314764-cb73-4fc9-b863-8eca98ac36e9": {
       "displayName": "An Azure Active Directory administrator should be provisioned for SQL servers",
       "version": "1.0.0",
@@ -717,6 +969,185 @@
         "Azure_Security_Benchmark_v3.0_NS-2"
       ]
     },
+    "37c043a6-6d64-656d-6465-b362dfeb354a": {
+      "displayName": "[Preview]: Deploy Microsoft Defender for Endpoint agent on Windows Azure Arc machines",
+      "version": "2.0.1-preview",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "DeployIfNotExists",
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "DeployIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_ES-1"
+      ],
+      "preview": true,
+      "roles": [
+        "b24988ac-6180-42a0-ab88-20f7382dd24c"
+      ],
+      "definition": {
+        "id": "/providers/Microsoft.Authorization/policyDefinitions/37c043a6-6d64-656d-6465-b362dfeb354a",
+        "name": "37c043a6-6d64-656d-6465-b362dfeb354a",
+        "properties": {
+          "displayName": "[Preview]: Deploy Microsoft Defender for Endpoint agent on Windows Azure Arc machines",
+          "description": "Deploys Microsoft Defender for Endpoint on Windows Azure Arc machines.",
+          "policyType": "BuiltIn",
+          "mode": "Indexed",
+          "version": "2.0.1-preview",
+          "metadata": {
+            "category": "Security Center",
+            "preview": true,
+            "version": "2.0.1-preview"
+          },
+          "parameters": {
+            "effect": {
+              "allowedValues": [
+                "DeployIfNotExists",
+                "AuditIfNotExists",
+                "Disabled"
+              ],
+              "defaultValue": "DeployIfNotExists",
+              "metadata": {
+                "description": "Enable or disable the execution of the policy",
+                "displayName": "Effect"
+              },
+              "type": "String"
+            }
+          },
+          "policyRule": {
+            "if": {
+              "allOf": [
+                {
+                  "equals": "Microsoft.HybridCompute/machines",
+                  "field": "type"
+                },
+                {
+                  "field": "Microsoft.HybridCompute/machines/osName",
+                  "like": "windows*"
+                },
+                {
+                  "field": "tags['MDFCSecurityConnector']",
+                  "notEquals": "true"
+                },
+                {
+                  "anyOf": [
+                    {
+                      "contains": "2012",
+                      "field": "Microsoft.HybridCompute/machines/osSku"
+                    },
+                    {
+                      "contains": "2016",
+                      "field": "Microsoft.HybridCompute/machines/osSku"
+                    },
+                    {
+                      "contains": "2019",
+                      "field": "Microsoft.HybridCompute/machines/osSku"
+                    },
+                    {
+                      "contains": "2022",
+                      "field": "Microsoft.HybridCompute/machines/osSku"
+                    },
+                    {
+                      "equals": "Windows 10 Enterprise multi-session",
+                      "field": "Microsoft.HybridCompute/machines/osSku"
+                    },
+                    {
+                      "equals": "Windows 10 Enterprise for Virtual Desktops",
+                      "field": "Microsoft.HybridCompute/machines/osSku"
+                    }
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "details": {
+                "deployment": {
+                  "properties": {
+                    "mode": "incremental",
+                    "parameters": {
+                      "azureResourceId": {
+                        "value": "[concat('/subscriptions/', subscription().subscriptionId, '/resourceGroups/', resourceGroup().name, '/providers/Microsoft.HybridCompute/machines/',field('name'))]"
+                      },
+                      "location": {
+                        "value": "[field('location')]"
+                      },
+                      "vmName": {
+                        "value": "[field('name')]"
+                      }
+                    },
+                    "template": {
+                      "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+                      "contentVersion": "1.0.0.0",
+                      "parameters": {
+                        "azureResourceId": {
+                          "type": "string"
+                        },
+                        "location": {
+                          "type": "string"
+                        },
+                        "vmName": {
+                          "type": "string"
+                        }
+                      },
+                      "resources": [
+                        {
+                          "apiVersion": "2019-12-12",
+                          "location": "[parameters('location')]",
+                          "name": "[concat(parameters('vmName'), '/MDE.Windows')]",
+                          "properties": {
+                            "autoUpgradeMinorVersion": true,
+                            "protectedSettings": {
+                              "defenderForEndpointOnboardingScript": "[reference(subscriptionResourceId('Microsoft.Security/mdeOnboardings', 'Windows'), '2021-10-01-preview', 'full').properties.onboardingPackageWindows]"
+                            },
+                            "publisher": "Microsoft.Azure.AzureDefenderForServers",
+                            "settings": {
+                              "azureResourceId": "[parameters('azureResourceId')]",
+                              "installedBy": "Policy",
+                              "vNextEnabled": "true"
+                            },
+                            "type": "MDE.Windows",
+                            "typeHandlerVersion": "1.0"
+                          },
+                          "type": "Microsoft.HybridCompute/machines/extensions"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "existenceCondition": {
+                  "allOf": [
+                    {
+                      "equals": "Microsoft.Azure.AzureDefenderForServers",
+                      "field": "Microsoft.HybridCompute/machines/extensions/publisher"
+                    },
+                    {
+                      "equals": "MDE.Windows",
+                      "field": "Microsoft.HybridCompute/machines/extensions/type"
+                    },
+                    {
+                      "equals": "Succeeded",
+                      "field": "Microsoft.HybridCompute/machines/extensions/provisioningState"
+                    }
+                  ]
+                },
+                "name": "MDE.Windows",
+                "roleDefinitionIds": [
+                  "/providers/microsoft.authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c"
+                ],
+                "type": "Microsoft.HybridCompute/machines/extensions"
+              },
+              "effect": "[parameters('effect')]"
+            }
+          }
+        }
+      }
+    },
     "37e0d2fe-28a5-43d6-a273-67d37d1f5606": {
       "displayName": "Storage accounts should be migrated to new Azure Resource Manager resources",
       "version": "1.0.0",
@@ -922,6 +1353,160 @@
       "groups": [
         "Azure_Security_Benchmark_v3.0_IM-2"
       ]
+    },
+    "4eb909e7-6d64-656d-6465-2eeb297a1625": {
+      "displayName": "[Preview]: Deploy Microsoft Defender for Endpoint agent on Linux hybrid machines",
+      "version": "2.0.1-preview",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "DeployIfNotExists",
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "DeployIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_ES-1"
+      ],
+      "preview": true,
+      "roles": [
+        "b24988ac-6180-42a0-ab88-20f7382dd24c"
+      ],
+      "definition": {
+        "id": "/providers/Microsoft.Authorization/policyDefinitions/4eb909e7-6d64-656d-6465-2eeb297a1625",
+        "name": "4eb909e7-6d64-656d-6465-2eeb297a1625",
+        "properties": {
+          "displayName": "[Preview]: Deploy Microsoft Defender for Endpoint agent on Linux hybrid machines",
+          "description": "Deploys Microsoft Defender for Endpoint agent on Linux hybrid machines",
+          "policyType": "BuiltIn",
+          "mode": "Indexed",
+          "version": "2.0.1-preview",
+          "metadata": {
+            "category": "Security Center",
+            "preview": true,
+            "version": "2.0.1-preview"
+          },
+          "parameters": {
+            "effect": {
+              "allowedValues": [
+                "DeployIfNotExists",
+                "AuditIfNotExists",
+                "Disabled"
+              ],
+              "defaultValue": "DeployIfNotExists",
+              "metadata": {
+                "description": "Enable or disable the execution of the policy",
+                "displayName": "Effect"
+              },
+              "type": "String"
+            }
+          },
+          "policyRule": {
+            "if": {
+              "allOf": [
+                {
+                  "equals": "Microsoft.HybridCompute/machines",
+                  "field": "type"
+                },
+                {
+                  "field": "Microsoft.HybridCompute/machines/osName",
+                  "like": "linux*"
+                },
+                {
+                  "field": "Microsoft.HybridCompute/machines/osSku",
+                  "notContains": "openshift"
+                },
+                {
+                  "field": "tags['MDFCSecurityConnector']",
+                  "notEquals": "true"
+                }
+              ]
+            },
+            "then": {
+              "details": {
+                "deployment": {
+                  "properties": {
+                    "mode": "incremental",
+                    "parameters": {
+                      "azureResourceId": {
+                        "value": "[concat('/subscriptions/', subscription().subscriptionId, '/resourceGroups/', resourceGroup().name, '/providers/Microsoft.HybridCompute/machines/',field('name'))]"
+                      },
+                      "location": {
+                        "value": "[field('location')]"
+                      },
+                      "vmName": {
+                        "value": "[field('name')]"
+                      }
+                    },
+                    "template": {
+                      "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+                      "contentVersion": "1.0.0.0",
+                      "parameters": {
+                        "azureResourceId": {
+                          "type": "string"
+                        },
+                        "location": {
+                          "type": "string"
+                        },
+                        "vmName": {
+                          "type": "string"
+                        }
+                      },
+                      "resources": [
+                        {
+                          "apiVersion": "2019-12-12",
+                          "location": "[parameters('location')]",
+                          "name": "[concat(parameters('vmName'), '/MDE.Linux')]",
+                          "properties": {
+                            "autoUpgradeMinorVersion": true,
+                            "protectedSettings": {
+                              "defenderForEndpointOnboardingScript": "[reference(subscriptionResourceId('Microsoft.Security/mdeOnboardings', 'Linux'), '2021-10-01-preview', 'full').properties.onboardingPackageLinux]"
+                            },
+                            "publisher": "Microsoft.Azure.AzureDefenderForServers",
+                            "settings": {
+                              "azureResourceId": "[parameters('azureResourceId')]",
+                              "installedBy": "Policy"
+                            },
+                            "type": "MDE.Linux",
+                            "typeHandlerVersion": "1.0"
+                          },
+                          "type": "Microsoft.HybridCompute/machines/extensions"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "existenceCondition": {
+                  "allOf": [
+                    {
+                      "equals": "Microsoft.Azure.AzureDefenderForServers",
+                      "field": "Microsoft.HybridCompute/machines/extensions/publisher"
+                    },
+                    {
+                      "equals": "MDE.Linux",
+                      "field": "Microsoft.HybridCompute/machines/extensions/type"
+                    },
+                    {
+                      "equals": "Succeeded",
+                      "field": "Microsoft.HybridCompute/machines/extensions/provisioningState"
+                    }
+                  ]
+                },
+                "name": "MDE.Linux",
+                "roleDefinitionIds": [
+                  "/providers/microsoft.authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c"
+                ],
+                "type": "Microsoft.HybridCompute/machines/extensions"
+              },
+              "effect": "[parameters('effect')]"
+            }
+          }
+        }
+      }
     },
     "4f11b553-d42e-4e3a-89be-32ca364cad4c": {
       "displayName": "A maximum of 3 owners should be designated for your subscription",
@@ -2050,6 +2635,368 @@
       "groups": [
         "Azure_Security_Benchmark_v3.0_NS-2"
       ]
+    },
+    "d30025d0-6d64-656d-6465-67688881b632": {
+      "displayName": "[Preview]: Deploy Microsoft Defender for Endpoint agent on Linux virtual machines",
+      "version": "3.0.0-preview",
+      "mode": "Indexed",
+      "effect": {
+        "parameter": "effect",
+        "allowedValues": [
+          "DeployIfNotExists",
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "DeployIfNotExists"
+      },
+      "requiredParameters": [],
+      "otherParameters": [
+        "ImageIdsToExclude",
+        "PublishersToExclude"
+      ],
+      "groups": [
+        "Azure_Security_Benchmark_v3.0_ES-1"
+      ],
+      "preview": true,
+      "roles": [
+        "b24988ac-6180-42a0-ab88-20f7382dd24c"
+      ],
+      "definition": {
+        "id": "/providers/Microsoft.Authorization/policyDefinitions/d30025d0-6d64-656d-6465-67688881b632",
+        "name": "d30025d0-6d64-656d-6465-67688881b632",
+        "properties": {
+          "displayName": "[Preview]: Deploy Microsoft Defender for Endpoint agent on Linux virtual machines",
+          "description": "Deploys Microsoft Defender for Endpoint agent on applicable Linux VM images.",
+          "policyType": "BuiltIn",
+          "mode": "Indexed",
+          "version": "3.0.0-preview",
+          "metadata": {
+            "category": "Security Center",
+            "preview": true,
+            "version": "3.0.0-preview"
+          },
+          "parameters": {
+            "ImageIdsToExclude": {
+              "defaultValue": [],
+              "metadata": {
+                "description": "Example value: '/subscriptions/<subscriptionId>/resourceGroups/YourResourceGroup/providers/Microsoft.Compute/images/ContosoImage'",
+                "displayName": "Optional: List of virtual machine images to exclude"
+              },
+              "type": "Array"
+            },
+            "PublishersToExclude": {
+              "defaultValue": [],
+              "metadata": {
+                "description": "List of Linux image Publishers to exclude from MDE provision",
+                "displayName": "Optional: List Of Image Publishers to exclude"
+              },
+              "type": "Array"
+            },
+            "effect": {
+              "allowedValues": [
+                "DeployIfNotExists",
+                "AuditIfNotExists",
+                "Disabled"
+              ],
+              "defaultValue": "DeployIfNotExists",
+              "metadata": {
+                "description": "Enable or disable the execution of the policy",
+                "displayName": "Effect"
+              },
+              "type": "String"
+            }
+          },
+          "policyRule": {
+            "if": {
+              "allOf": [
+                {
+                  "equals": "Microsoft.Compute/virtualMachines",
+                  "field": "type"
+                },
+                {
+                  "field": "Microsoft.Compute/virtualMachines/storageProfile.osDisk.osType",
+                  "like": "linux*"
+                },
+                {
+                  "anyOf": [
+                    {
+                      "not": {
+                        "field": "Microsoft.Compute/virtualMachines/imagePublisher",
+                        "in": "[parameters('PublishersToExclude')]"
+                      }
+                    },
+                    {
+                      "equals": "true",
+                      "value": "[empty(parameters('PublishersToExclude'))]"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "not": {
+                        "field": "Microsoft.Compute/virtualMachines/storageProfile.imageReference.id",
+                        "in": "[parameters('ImageIdsToExclude')]"
+                      }
+                    },
+                    {
+                      "equals": "true",
+                      "value": "[empty(parameters('ImageIdsToExclude'))]"
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "not": {
+                        "field": "Microsoft.Compute/imagePublisher",
+                        "in": [
+                          "AzureDatabricks",
+                          "azureopenshift",
+                          "cisco",
+                          "fortinet",
+                          "juniper-networks",
+                          "barracudanetworks",
+                          "checkpoint",
+                          "imperva",
+                          "qualysguard",
+                          "f5-networks",
+                          "paloaltonetworks",
+                          "rohdeschwarzcybersecuritysas",
+                          "sonicwall-inc",
+                          "esdenera",
+                          "brocade_communications",
+                          "5nine-software-inc",
+                          "forcepoint-llc",
+                          "hillstone-networks",
+                          "netgate",
+                          "microsoft-aks"
+                        ]
+                      }
+                    },
+                    {
+                      "not": {
+                        "contains": "firewall",
+                        "field": "Microsoft.Compute/imageOffer"
+                      }
+                    },
+                    {
+                      "not": {
+                        "Like": "centos-6*",
+                        "field": "Microsoft.Compute/imageSKU"
+                      }
+                    },
+                    {
+                      "not": {
+                        "allOf": [
+                          {
+                            "equals": "cloudera",
+                            "field": "Microsoft.Compute/imagePublisher"
+                          },
+                          {
+                            "contains": "6",
+                            "field": "Microsoft.Compute/imageSKU"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "not": {
+                        "allOf": [
+                          {
+                            "equals": "CentOS",
+                            "field": "Microsoft.Compute/imageOffer"
+                          },
+                          {
+                            "Like": "6*",
+                            "field": "Microsoft.Compute/imageSKU"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "not": {
+                        "allOf": [
+                          {
+                            "Like": "RHEL",
+                            "field": "Microsoft.Compute/imageOffer"
+                          },
+                          {
+                            "Like": "6*",
+                            "field": "Microsoft.Compute/imageSKU"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "not": {
+                        "allOf": [
+                          {
+                            "Like": "UbuntuServer",
+                            "field": "Microsoft.Compute/imageOffer"
+                          },
+                          {
+                            "Like": "12*",
+                            "field": "Microsoft.Compute/imageSKU"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "not": {
+                        "allOf": [
+                          {
+                            "Like": "UbuntuServer",
+                            "field": "Microsoft.Compute/imageOffer"
+                          },
+                          {
+                            "Like": "14*",
+                            "field": "Microsoft.Compute/imageSKU"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "not": {
+                        "allOf": [
+                          {
+                            "Like": "RightImage-Ubuntu",
+                            "field": "Microsoft.Compute/imageOffer"
+                          },
+                          {
+                            "Like": "14*",
+                            "field": "Microsoft.Compute/imageSKU"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "not": {
+                        "allOf": [
+                          {
+                            "Like": "RightImage-Ubuntu",
+                            "field": "Microsoft.Compute/imageOffer"
+                          },
+                          {
+                            "Like": "12*",
+                            "field": "Microsoft.Compute/imageSKU"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "not": {
+                        "allOf": [
+                          {
+                            "Like": "Debian*",
+                            "field": "Microsoft.Compute/imageOffer"
+                          },
+                          {
+                            "Like": "8*",
+                            "field": "Microsoft.Compute/imageSKU"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "not": {
+                        "allOf": [
+                          {
+                            "Like": "Oracle-Linux*",
+                            "field": "Microsoft.Compute/imageOffer"
+                          },
+                          {
+                            "contains": "6",
+                            "field": "Microsoft.Compute/imageSKU"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "details": {
+                "deployment": {
+                  "properties": {
+                    "mode": "incremental",
+                    "parameters": {
+                      "azureResourceId": {
+                        "value": "[concat('/subscriptions/', subscription().subscriptionId, '/resourceGroups/', resourceGroup().name, '/providers/Microsoft.Compute/virtualMachines/',field('name'))]"
+                      },
+                      "location": {
+                        "value": "[field('location')]"
+                      },
+                      "vmName": {
+                        "value": "[field('name')]"
+                      }
+                    },
+                    "template": {
+                      "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+                      "contentVersion": "1.0.0.0",
+                      "parameters": {
+                        "azureResourceId": {
+                          "type": "string"
+                        },
+                        "location": {
+                          "type": "string"
+                        },
+                        "vmName": {
+                          "type": "string"
+                        }
+                      },
+                      "resources": [
+                        {
+                          "apiVersion": "2020-06-01",
+                          "location": "[parameters('location')]",
+                          "name": "[concat(parameters('vmName'), '/MDE.Linux')]",
+                          "properties": {
+                            "autoUpgradeMinorVersion": true,
+                            "protectedSettings": {
+                              "defenderForEndpointOnboardingScript": "[reference(subscriptionResourceId('Microsoft.Security/mdeOnboardings', 'Linux'), '2021-10-01-preview', 'full').properties.onboardingPackageLinux]"
+                            },
+                            "publisher": "Microsoft.Azure.AzureDefenderForServers",
+                            "settings": {
+                              "azureResourceId": "[parameters('azureResourceId')]",
+                              "installedBy": "Policy"
+                            },
+                            "type": "MDE.Linux",
+                            "typeHandlerVersion": "1.0"
+                          },
+                          "type": "Microsoft.Compute/virtualMachines/extensions"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "existenceCondition": {
+                  "allOf": [
+                    {
+                      "equals": "Microsoft.Azure.AzureDefenderForServers",
+                      "field": "Microsoft.Compute/virtualMachines/extensions/publisher"
+                    },
+                    {
+                      "equals": "MDE.Linux",
+                      "field": "Microsoft.Compute/virtualMachines/extensions/type"
+                    },
+                    {
+                      "equals": "Succeeded",
+                      "field": "Microsoft.Compute/virtualMachines/extensions/provisioningState"
+                    }
+                  ]
+                },
+                "name": "MDE.Linux",
+                "roleDefinitionIds": [
+                  "/providers/microsoft.authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c"
+                ],
+                "type": "Microsoft.Compute/virtualMachines/extensions"
+              },
+              "effect": "[parameters('effect')]"
+            }
+          }
+        }
+      }
     },
     "d6f6f560-14b7-49a4-9fc8-d2c3a9807868": {
       "displayName": "Immutability must be enabled for Recovery Services vaults",

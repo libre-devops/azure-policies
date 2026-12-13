@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/libre-devops/azure-policies/schema/definition-tests.schema.json",
   "title": "Definition tests",
-  "description": "The cases for one definition in library/definitions, at the same path under tests/definitions.",
+  "description": "The cases for one definition: one of this library's own, at its path under tests/definitions, or a built-in an initiative uses, at tests/builtins/cases/<its reference id>.yaml.",
   "type": "object",
   "additionalProperties": false,
   "required": ["cases"],

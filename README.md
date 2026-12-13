@@ -49,6 +49,7 @@ the Libre DevOps tools: [ldo](https://github.com/libre-devops/ldo-cli), the comm
 | [Cost](docs/guardrails.md#guardrails-cost) | Reports unattached managed disks, public IP addresses associated with nothing, App Service plans hosting no apps, and subscriptions without a budget. | 4 |
 | [Databases](docs/guardrails.md#guardrails-databases) | Azure SQL Database and Managed Instance, Azure Database for PostgreSQL and MySQL flexible servers, Cosmos DB and Azure Cache for Redis: public network access off, Microsoft Entra-only authentication (no local or access key sign-in on Cosmos DB and Redis), TLS 1.2 on SQL Database, transparent data encryption, a Microsoft Entra administrator and auditing on SQL servers, and firewall rules on Cosmos DB. | 16 |
 | [Defender for Cloud](docs/guardrails.md#guardrails-defender) | Reports subscriptions without the Defender CSPM plan or the workload plans (servers, App Service, Key Vault, Storage, SQL, open-source databases, Cosmos DB, containers, Resource Manager, APIs and AI services), and without a security contact and alert emails to it and the owners. | 16 |
+| [Defender for Endpoint](docs/guardrails.md#guardrails-endpoint) | Reports Azure virtual machines and Azure Arc machines, Windows and Linux, without a working Microsoft Defender for Endpoint agent (the MDE.Windows or MDE.Linux extension, provisioned), and installs it when deployIfNotExistsEffect is DeployIfNotExists. | 4 |
 | [Identity and access](docs/guardrails.md#guardrails-identity) | Each subscription has more than one owner and no more than three, guest and blocked accounts hold no access, custom RBAC roles are reported, and creating, updating or deleting resources needs a multi-factor sign-in. | 10 |
 | [Key Vault](docs/guardrails.md#guardrails-key-vault) | Key vaults and managed HSMs keep deleted keys, secrets and certificates (soft delete and purge protection), authorise with the Azure RBAC permission model, accept traffic only through their firewall or a private endpoint, and send their resource logs somewhere. | 6 |
 | [Messaging](docs/guardrails.md#guardrails-messaging) | Event Hub and Service Bus namespaces: local (SAS key) authentication off, no authorisation rules beyond RootManageSharedAccessKey, public network access off, and resource logs on. | 8 |
@@ -92,11 +93,11 @@ scripts/                           the build, the house rules, and the PowerShel
 | ----- | --------------- | ----------- |
 | JSON and YAML | broken files, and values Azure or Terraform reads differently from what was meant (a repeated key, an unquoted date), with line and column | `just lint` (ldo) and `just gate` (LibreDevOpsHelpers) |
 | Schemas | a misspelt key or a missing field in a manifest, test file or exemption, with the key meant | `just lint` and `just gate` |
-| Built-ins | a member that is deprecated, in preview, or named by more than one built-in; a member whose effect would change resources | `just build` and `just refresh-builtins` |
+| Built-ins | a member that is deprecated, in preview without a reason, or named by more than one built-in; a member whose effect would change resources, unless it is marked to deploy | `just build` and `just refresh-builtins` |
 | In step | an initiative, the catalogue or the README summary that no longer matches its manifest | `just lint` |
 | House rules | a definition that starts at Deny, lacks a description or its tests; a test that gives a parameter the definition lacks or expects an effect it cannot give | `just lint` |
 | Exemptions | one past its day or more than a year ahead, for no guardrail, or for a member the initiative does not have | `just lint` and every plan |
-| Terraform | every file created, every initiative assigned with only the parameters it has, exemptions that lapse failing the plan, with Azure mocked | `just terraform` |
+| Terraform | every file created, every initiative assigned with only the parameters it has, exemptions that lapse failing the plan, an identity and remediation only for a guardrail that deploys, with Azure mocked | `just terraform` |
 | PowerShell | PSScriptAnalyzer and the Pester tests of the repository's own scripts | `just pwsh-check` |
 
 The test cases in [tests/definitions](tests/definitions) are checked for their shape and their

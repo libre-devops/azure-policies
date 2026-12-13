@@ -1,0 +1,100 @@
+{
+  "name": "guardrails-endpoint",
+  "properties": {
+    "displayName": "Guardrails: Defender for Endpoint",
+    "description": "Reports Azure virtual machines and Azure Arc machines, Windows and Linux, without a working Microsoft Defender for Endpoint agent (the MDE.Windows or MDE.Linux extension, provisioned), and installs it when deployIfNotExistsEffect is DeployIfNotExists.",
+    "policyType": "Custom",
+    "metadata": {
+      "category": "Security Center",
+      "version": "1.0.0",
+      "source": "https://github.com/libre-devops/azure-policies",
+      "builtInsCheckedOn": "2026-12-13",
+      "deployIfNotExists": {
+        "referenceIds": [
+          "mde-windows-vms",
+          "mde-linux-vms",
+          "mde-windows-arc",
+          "mde-linux-arc"
+        ],
+        "roleDefinitionIds": [
+          "b24988ac-6180-42a0-ab88-20f7382dd24c"
+        ]
+      }
+    },
+    "parameters": {
+      "deployIfNotExistsEffect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "deployIfNotExistsEffect",
+          "description": "DeployIfNotExists, AuditIfNotExists or Disabled, for the members that can deploy what is missing. Start with AuditIfNotExists; DeployIfNotExists needs the assignment to have a managed identity holding the roles in metadata.deployIfNotExists.roleDefinitionIds."
+        },
+        "allowedValues": [
+          "DeployIfNotExists",
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "AuditIfNotExists"
+      }
+    },
+    "policyDefinitions": [
+      {
+        "policyDefinitionReferenceId": "mde-windows-vms",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/1ec9c2c2-6d64-656d-6465-3ec3309b8579",
+        "definitionVersion": "2.*.*-preview",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('deployIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_ES-1"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "mde-linux-vms",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/d30025d0-6d64-656d-6465-67688881b632",
+        "definitionVersion": "3.*.*-preview",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('deployIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_ES-1"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "mde-windows-arc",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/37c043a6-6d64-656d-6465-b362dfeb354a",
+        "definitionVersion": "2.*.*-preview",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('deployIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_ES-1"
+        ]
+      },
+      {
+        "policyDefinitionReferenceId": "mde-linux-arc",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/4eb909e7-6d64-656d-6465-2eeb297a1625",
+        "definitionVersion": "2.*.*-preview",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('deployIfNotExistsEffect')]"
+          }
+        },
+        "groupNames": [
+          "Azure_Security_Benchmark_v3.0_ES-1"
+        ]
+      }
+    ],
+    "policyDefinitionGroups": [
+      {
+        "name": "Azure_Security_Benchmark_v3.0_ES-1",
+        "additionalMetadataId": "/providers/Microsoft.PolicyInsights/policyMetadata/Azure_Security_Benchmark_v3.0_ES-1"
+      }
+    ]
+  }
+}

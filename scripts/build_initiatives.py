@@ -13,14 +13,24 @@ so a build needs no network and no sign-in.
 With --refresh, the lock file is written again from a snapshot of Azure's built-ins: either the
 file --snapshot names, or one listed now with `az policy definition list` and
 `az policy set-definition list` (signed in to any tenant). A refresh refuses a built-in Microsoft
-has deprecated or that is still in preview, and its diff is the review of what Microsoft changed.
+has deprecated, and one still in preview unless its member says why it is used anyway (`preview`,
+a reason), and its diff is the review of what Microsoft changed.
 
 Each member's effect is wired to one of four initiative parameters, chosen by the effects the
 member allows: `effect` (Audit, Deny or Disabled) for those that can deny, `denyActionEffect` for
 those that block an action such as a delete, and `auditIfNotExistsEffect` and `auditEffect` for
-those that only report. A member whose effect is fixed at one that changes resources is refused.
-Every member is pinned to its major version, so a breaking change in a built-in waits for a
-refresh. With --check, nothing is written: it fails if
+those that only report. A member marked `deploy: true` that can deploy a missing resource reads
+`deployIfNotExistsEffect` instead (AuditIfNotExists by default), and the roles it needs are listed
+in the initiative's metadata, under deployIfNotExists, for whoever assigns it to grant the
+assignment's identity. A member whose effect is fixed at one that changes resources is refused.
+Every member is pinned to its major version (a preview one to its major preview version), so a
+breaking change in a built-in waits for a refresh.
+
+A built-in is tested when tests/builtins/cases/<its reference id>.yaml exists: the refresh keeps
+its definition in the lock file, and the build writes it to tests/builtins/definitions, as the
+version the initiative pins, for `just test` to run the cases against.
+
+With --check, nothing is written: it fails if
 an initiative is out of step with its manifest or the lock file, or no manifest makes it. The same
 run writes docs/guardrails.md, the catalogue of every initiative and member, and the README's
 summary between its BEGIN_GUARDRAILS and END_GUARDRAILS markers.
@@ -41,6 +51,8 @@ LOCK = MANIFESTS / "builtins.lock.json"
 DEFINITIONS = ROOT / "library" / "definitions"
 INITIATIVES = ROOT / "library" / "initiatives"
 TESTS = ROOT / "tests" / "definitions"
+BUILTIN_CASES = ROOT / "tests" / "builtins" / "cases"
+BUILTIN_DEFINITIONS = ROOT / "tests" / "builtins" / "definitions"
 CATALOGUE = ROOT / "docs" / "guardrails.md"
 README = ROOT / "README.md"
 BUILTIN_PAGE = "https://www.azadvertizer.net/azpolicyadvertizer/{}.html"
@@ -118,12 +130,33 @@ EFFECT_GROUPS = (
         "Audit or Disabled, for the members that can only report.",
     ),
 )
+# The effect parameter of the members marked deploy: true. It starts at AuditIfNotExists, so an
+# initiative that can deploy reports until its assignment is given an identity and moved on.
+DEPLOY_GROUP = (
+    "deployIfNotExistsEffect",
+    ["DeployIfNotExists", "AuditIfNotExists", "Disabled"],
+    "AuditIfNotExists",
+    "DeployIfNotExists, AuditIfNotExists or Disabled, for the members that can deploy what is "
+    "missing. Start with AuditIfNotExists; DeployIfNotExists needs the assignment to have a "
+    "managed identity holding the roles in metadata.deployIfNotExists.roleDefinitionIds.",
+)
+ALL_GROUPS = (DEPLOY_GROUP, *EFFECT_GROUPS)
+EFFECT_NAMES = {group[0] for group in ALL_GROUPS}
+# Names for the roles a deploying member asks for, where the catalogue can say one.
+ROLE_NAMES = {
+    "b24988ac-6180-42a0-ab88-20f7382dd24c": "Contributor",
+    "9980e02c-c2be-4d73-94e8-173b1dc7cf3c": "Virtual Machine Contributor",
+    "cd570a14-e51a-42ad-bac8-bafd67325302": "Azure Connected Machine Resource Administrator",
+    "92aaf0da-9dab-42b6-94a3-d43ce8d16293": "Log Analytics Contributor",
+    "749f88d5-cbae-40b8-bcfc-e573ddc772fa": "Monitoring Contributor",
+    "18d7d88d-d35e-4fb5-a5c3-7773c20a72d9": "User Access Administrator",
+}
 # Left out of reference ids made from display names, which are otherwise long.
 FILLER = {"a", "an", "and", "be", "for", "have", "in", "of", "on", "should", "the", "to", "your"}
 MANIFEST_KEYS = {"name", "displayName", "description", "category", "version", "members"}
 OPTIONAL_KEYS = {"parameters"}
 PARAMETER_REFERENCE = re.compile(r"\[parameters\('([^']+)'\)\]")
-MEMBER_KEYS = {"builtin", "library", "parameters", "referenceId"}
+MEMBER_KEYS = {"builtin", "deploy", "library", "parameters", "preview", "referenceId"}
 
 
 class BuildError(Exception):
@@ -154,7 +187,7 @@ def check_manifest(path: Path, manifest: dict) -> None:
         raise BuildError(f"{where}: missing {', '.join(missing)}")
     if manifest["name"] != path.stem:
         raise BuildError(f"{where}: name {manifest['name']!r} should be the file's name")
-    clashes = sorted(set(manifest.get("parameters") or {}) & {group[0] for group in EFFECT_GROUPS})
+    clashes = sorted(set(manifest.get("parameters") or {}) & EFFECT_NAMES)
     if clashes:
         raise BuildError(
             f"{where}: parameters {', '.join(clashes)} are the build's own effect parameters"
@@ -165,6 +198,19 @@ def check_manifest(path: Path, manifest: dict) -> None:
             raise BuildError(f"{where}: member {index} has unknown keys {', '.join(unknown)}")
         if ("builtin" in member) == ("library" in member):
             raise BuildError(f"{where}: member {index} needs one of builtin or library")
+        check_member_flags(f"{where}: member {index}", member)
+
+
+def check_member_flags(where: str, member: dict) -> None:
+    """Fail on a member's deploy or preview that is not as the build reads it."""
+    if "deploy" in member and not isinstance(member["deploy"], bool):
+        raise BuildError(f"{where}: deploy is true or false")
+    if "preview" in member:
+        reason = member["preview"]
+        if "builtin" not in member:
+            raise BuildError(f"{where}: preview is for a built-in still in preview")
+        if not isinstance(reason, str) or len(reason.split()) < 4:
+            raise BuildError(f"{where}: preview is the reason a built-in in preview is used anyway")
 
 
 def read_manifests(ldo: list[str]) -> list[dict]:
@@ -250,8 +296,9 @@ def is_retired(definition: dict) -> str:
     return ""
 
 
-def resolve(given: str, definitions: list[dict]) -> dict:
-    """The one built-in a manifest names, by GUID or by display name."""
+def resolve(given: str, definitions: list[dict], preview_reason: str = "") -> dict:
+    """The one built-in a manifest names, by GUID or by display name. One in preview is refused
+    unless its member gives a reason, and the reason is refused once it is not in preview."""
     if GUID.fullmatch(given):
         found = [d for d in definitions if d["name"] == given]
     else:
@@ -264,8 +311,12 @@ def resolve(given: str, definitions: list[dict]) -> dict:
         ids = ", ".join(d["name"] for d in found)
         raise BuildError(f"{given!r} names more than one built-in ({ids}): give its GUID")
     retired = is_retired(found[0])
+    if retired == "in preview" and preview_reason:
+        return found[0]
     if retired:
         raise BuildError(f"{given!r} ({found[0]['name']}) is {retired}")
+    if preview_reason:
+        raise BuildError(f"{given!r} ({found[0]['name']}) is no longer in preview: drop preview")
     return found[0]
 
 
@@ -282,10 +333,20 @@ def benchmark_groups(initiatives: list[dict]) -> tuple[dict, dict]:
     return groups, members
 
 
-def lock_entry(definition: dict, mapped: list[str]) -> dict:
-    """What the build needs to know of one built-in."""
+def deploy_roles(rule: dict) -> list[str]:
+    """The GUIDs of the roles a definition's deployment asks for, if it deploys."""
+    details = (rule.get("then") or {}).get("details")
+    if not isinstance(details, dict):
+        return []
+    return sorted(
+        {str(role).rsplit("/", 1)[-1].lower() for role in details.get("roleDefinitionIds") or []}
+    )
+
+
+def lock_entry(definition: dict, mapped: list[str], tested: bool) -> dict:
+    """What the build needs to know of one built-in, and its whole definition when it is tested."""
     effect = describe_effect(definition)
-    return {
+    entry = {
         "displayName": definition["displayName"],
         "version": definition.get("version"),
         "mode": definition.get("mode"),
@@ -299,6 +360,31 @@ def lock_entry(definition: dict, mapped: list[str]) -> dict:
         ),
         "groups": sorted(set(mapped)),
     }
+    if is_retired(definition) == "in preview":
+        entry["preview"] = True
+    roles = deploy_roles(definition.get("policyRule") or {})
+    if roles:
+        entry["roles"] = roles
+    if tested:
+        entry["definition"] = saved_definition(definition)
+    return entry
+
+
+def saved_definition(definition: dict) -> dict:
+    """A built-in as Azure exports a definition, for the tests to read."""
+    keys = ("displayName", "description", "policyType", "mode", "version", "metadata", "parameters")
+    properties = {key: definition[key] for key in keys if key in definition}
+    properties["policyRule"] = definition["policyRule"]
+    return {
+        "id": BUILTIN_PREFIX + definition["name"],
+        "name": definition["name"],
+        "properties": properties,
+    }
+
+
+def tested_references() -> set[str]:
+    """The reference ids of the built-ins with test cases."""
+    return {path.stem for path in BUILTIN_CASES.glob("*.yaml")}
 
 
 def refresh(manifests: list[dict], snapshot: Path | None) -> dict:
@@ -307,17 +393,21 @@ def refresh(manifests: list[dict], snapshot: Path | None) -> dict:
     groups, mapped = benchmark_groups(initiatives)
     builtins: dict[str, dict] = {}
     problems = []
+    tested = tested_references()
     for manifest in manifests:
         for member in manifest["members"]:
             if "builtin" not in member:
                 continue
             try:
-                definition = resolve(member["builtin"], definitions)
+                definition = resolve(member["builtin"], definitions, member.get("preview", ""))
             except BuildError as problem:
                 problems.append(f"{manifest['name']}: {problem}")
                 continue
+            keep = member.get("referenceId") in tested or "definition" in builtins.get(
+                definition["name"], {}
+            )
             builtins[definition["name"]] = lock_entry(
-                definition, mapped.get(definition["name"], [])
+                definition, mapped.get(definition["name"], []), keep
             )
     if problems:
         raise BuildError("\n".join(problems))
@@ -358,8 +448,16 @@ def lookup_builtin(given: str, lock: dict) -> tuple[str, dict]:
     raise BuildError(f"{given!r} is not in {LOCK.relative_to(ROOT)}: run just refresh-builtins")
 
 
-def effect_group(effect: dict, where: str) -> str | None:
+def effect_group(effect: dict, where: str, deploy: bool = False) -> str | None:
     """The initiative parameter that sets a member's effect, or None when it is fixed."""
+    if deploy:
+        name, values, _default, _description = DEPLOY_GROUP
+        if "parameter" in effect and all(value in effect["allowedValues"] for value in values):
+            return name
+        allowed = ", ".join(map(str, effect.get("allowedValues") or [effect.get("fixed")]))
+        raise BuildError(
+            f"{where}: deploy is for a member that can deploy, and its effects are {allowed}"
+        )
     if "parameter" not in effect:
         if str(effect.get("fixed", "")).lower() in {"deployifnotexists", "modify", "append"}:
             raise BuildError(
@@ -380,7 +478,7 @@ def member_parameters(member: dict, effect: dict, required: list[str], where: st
     if missing:
         raise BuildError(f"{where}: needs parameters {', '.join(missing)}")
     values = {}
-    group = effect_group(effect, where)
+    group = effect_group(effect, where, member.get("deploy", False))
     if group is not None:
         values[effect["parameter"]] = {"value": f"[parameters('{group}')]"}
     for name, value in sorted(given.items()):
@@ -388,8 +486,9 @@ def member_parameters(member: dict, effect: dict, required: list[str], where: st
     return values
 
 
-def builtin_reference(member: dict, lock: dict, where: str) -> tuple[dict, str | None]:
-    """One built-in member's reference, and the effect parameter it reads."""
+def builtin_reference(member: dict, lock: dict, where: str) -> tuple[dict, str | None, list[str]]:
+    """One built-in member's reference, the effect parameter it reads, and the roles it deploys
+    with."""
     guid, entry = lookup_builtin(member["builtin"], lock)
     where = f"{where}: {entry['displayName']}"
     unknown = sorted(
@@ -399,21 +498,29 @@ def builtin_reference(member: dict, lock: dict, where: str) -> tuple[dict, str |
     )
     if unknown:
         raise BuildError(f"{where}: has no parameters {', '.join(unknown)}")
+    if entry.get("preview") and not member.get("preview"):
+        raise BuildError(f"{where}: is in preview: give preview, the reason it is used anyway")
+    major = str(entry["version"]).split(".")[0]
     reference = {
         "policyDefinitionReferenceId": member.get("referenceId") or slug(entry["displayName"]),
         "policyDefinitionId": BUILTIN_PREFIX + guid,
-        "definitionVersion": f"{str(entry['version']).split('.')[0]}.*.*",
+        "definitionVersion": f"{major}.*.*-preview" if entry.get("preview") else f"{major}.*.*",
         "parameters": member_parameters(
             member, entry["effect"], entry["requiredParameters"], where
         ),
     }
     if entry["groups"]:
         reference["groupNames"] = entry["groups"]
-    return reference, effect_group(entry["effect"], where)
+    deploy = member.get("deploy", False)
+    roles = entry.get("roles", []) if deploy else []
+    return reference, effect_group(entry["effect"], where, deploy), roles
 
 
-def library_reference(member: dict, library: dict, where: str) -> tuple[dict, str | None]:
-    """One of this library's own definitions as a member, and the effect parameter it reads."""
+def library_reference(
+    member: dict, library: dict, where: str
+) -> tuple[dict, str | None, list[str]]:
+    """One of this library's own definitions as a member, the effect parameter it reads, and the
+    roles it deploys with."""
     name = member["library"]
     if name not in library:
         raise BuildError(f"{where}: no definition in library/definitions is called {name!r}")
@@ -430,32 +537,54 @@ def library_reference(member: dict, library: dict, where: str) -> tuple[dict, st
             member, effect, required_parameters(properties, effect), where
         ),
     }
-    return reference, effect_group(effect, where)
+    deploy = member.get("deploy", False)
+    roles = deploy_roles(properties.get("policyRule") or {}) if deploy else []
+    return reference, effect_group(effect, where, deploy), roles
 
 
 def referenced_parameters(references: list[dict]) -> set[str]:
     """The initiative parameters the members' values read, other than the effect parameters."""
-    effect_names = {group[0] for group in EFFECT_GROUPS}
     found = set()
     for reference in references:
         for given in reference["parameters"].values():
             found.update(PARAMETER_REFERENCE.findall(json.dumps(given["value"])))
-    return found - effect_names
+    return found - EFFECT_NAMES
+
+
+class Members:
+    """An initiative's member references, and what they need of it: the effect parameters they
+    read, the benchmark groups they map to, and the members that deploy and with which roles."""
+
+    def __init__(self, manifest: dict, lock: dict, library: dict) -> None:
+        where = manifest["name"]
+        self.references: list[dict] = []
+        self.groups: set[str] = set()
+        self.parameters: set[str] = set()
+        self.roles: set[str] = set()
+        self.deploying: list[str] = []
+        for member in manifest["members"]:
+            if "builtin" in member:
+                reference, parameter, roles = builtin_reference(member, lock, where)
+            else:
+                reference, parameter, roles = library_reference(member, library, where)
+            if member.get("deploy"):
+                self.deploying.append(reference["policyDefinitionReferenceId"])
+                self.roles.update(roles)
+            self.references.append(reference)
+            self.groups.update(reference.get("groupNames", []))
+            if parameter is not None:
+                self.parameters.add(parameter)
 
 
 def build(manifest: dict, lock: dict, library: dict) -> dict:
     """One initiative from its manifest."""
     where = manifest["name"]
-    references, groups_used, parameters_used = [], set(), set()
-    for member in manifest["members"]:
-        if "builtin" in member:
-            reference, parameter = builtin_reference(member, lock, where)
-        else:
-            reference, parameter = library_reference(member, library, where)
-        references.append(reference)
-        groups_used.update(reference.get("groupNames", []))
-        if parameter is not None:
-            parameters_used.add(parameter)
+    members = Members(manifest, lock, library)
+    references, groups_used, parameters_used = (
+        members.references,
+        members.groups,
+        members.parameters,
+    )
     ids = [reference["policyDefinitionReferenceId"] for reference in references]
     repeated = sorted({i for i in ids if ids.count(i) > 1})
     if repeated:
@@ -470,7 +599,7 @@ def build(manifest: dict, lock: dict, library: dict) -> dict:
             + ", ".join(undeclared)
         )
     parameters = dict(declared)
-    for name, values, default, description in EFFECT_GROUPS:
+    for name, values, default, description in ALL_GROUPS:
         if name in parameters_used:
             parameters[name] = {
                 "type": "String",
@@ -491,6 +620,11 @@ def build(manifest: dict, lock: dict, library: dict) -> dict:
         "parameters": parameters,
         "policyDefinitions": references,
     }
+    if members.deploying:
+        properties["metadata"]["deployIfNotExists"] = {
+            "referenceIds": members.deploying,
+            "roleDefinitionIds": sorted(members.roles),
+        }
     if groups_used:
         properties["policyDefinitionGroups"] = [
             {"name": name, **lock["groups"][name]} for name in sorted(groups_used)
@@ -505,10 +639,9 @@ def as_text(document: dict) -> str:
 
 def effect_source(reference: dict) -> str:
     """The initiative parameter a member's effect reads, or "fixed"."""
-    effect_names = {group[0] for group in EFFECT_GROUPS}
     for given in reference["parameters"].values():
         read = PARAMETER_REFERENCE.findall(json.dumps(given["value"]))
-        if read and read[0] in effect_names:
+        if read and read[0] in EFFECT_NAMES:
             return read[0]
     return "fixed"
 
@@ -524,6 +657,9 @@ def member_row(reference: dict, lock: dict, library_paths: dict[str, Path]) -> s
     if reference["policyDefinitionId"].startswith(BUILTIN_PREFIX):
         title = f"[{lock['builtins'][guid]['displayName']}]({BUILTIN_PAGE.format(guid)})"
         version = reference["definitionVersion"]
+        cases = BUILTIN_CASES / f"{reference['policyDefinitionReferenceId']}.yaml"
+        if cases.exists():
+            title += f" ([tests](../{cases.relative_to(ROOT).as_posix()}))"
     else:
         path = library_paths[guid].relative_to(ROOT).as_posix()
         title = f"[{guid}](../{path}) (this library's)"
@@ -558,6 +694,17 @@ def initiative_section(initiative: dict, lock: dict, library_paths: dict[str, Pa
     lines += [
         member_row(reference, lock, library_paths) for reference in properties["policyDefinitions"]
     ]
+    deploys = properties["metadata"].get("deployIfNotExists")
+    if deploys:
+        roles = ", ".join(
+            f"{ROLE_NAMES.get(role, role)} (`{role}`)" for role in deploys["roleDefinitionIds"]
+        )
+        lines += [
+            "",
+            f"With `deployIfNotExistsEffect` at DeployIfNotExists, "
+            f"{', '.join(f'`{ref}`' for ref in deploys['referenceIds'])} deploy what is missing, "
+            f"through the assignment's managed identity, which needs {roles}.",
+        ]
     return [*lines, ""]
 
 
@@ -620,8 +767,37 @@ def readme(initiatives: list[dict]) -> str:
     return f"{before}{start}\n{summary(initiatives, 'docs/guardrails.md#')}\n{end}{after}"
 
 
+def builtin_tests(manifests: list[dict], lock: dict) -> dict[Path, str]:
+    """Each tested built-in's definition, as the lock file keeps it, by the path it is tested at."""
+    files, problems = {}, []
+    tested = tested_references()
+    for manifest in manifests:
+        for member in manifest["members"]:
+            reference = member.get("referenceId")
+            if "builtin" not in member or reference not in tested:
+                continue
+            guid, entry = lookup_builtin(member["builtin"], lock)
+            if "definition" not in entry:
+                problems.append(
+                    f"{manifest['name']}: {reference} has tests but the lock file keeps no "
+                    "definition for it: run just refresh-builtins"
+                )
+                continue
+            files[BUILTIN_DEFINITIONS / f"{reference}.json"] = as_text(entry["definition"])
+            tested.discard(reference)
+    for reference in sorted(tested):
+        problems.append(
+            f"{BUILTIN_CASES.relative_to(ROOT)}/{reference}.yaml: no built-in member has the "
+            f"reference id {reference}"
+        )
+    if problems:
+        raise BuildError("\n".join(problems))
+    return files
+
+
 def written(ldo: list[str], manifests: list[dict], lock: dict) -> dict[Path, str]:
-    """Every initiative file, the catalogue and the README, by path, as they should read."""
+    """Every initiative file, tested built-in, the catalogue and the README, by path, as they
+    should read."""
     library = library_definitions()
     problems, files, initiatives = [], {}, []
     for manifest in manifests:
@@ -634,9 +810,15 @@ def written(ldo: list[str], manifests: list[dict], lock: dict) -> dict[Path, str
         files[INITIATIVES / f"{manifest['name']}.json"] = as_text(initiative)
     if problems:
         raise BuildError("\n".join(problems))
+    files.update(builtin_tests(manifests, lock))
     files[CATALOGUE] = catalogue(ldo, initiatives, lock)
     files[README] = readme(initiatives)
     return files
+
+
+def made_folders() -> list[Path]:
+    """The folders every file in which the build writes, so one it no longer makes is removed."""
+    return [INITIATIVES, BUILTIN_DEFINITIONS]
 
 
 def out_of_step(files: dict[Path, str]) -> list[str]:
@@ -647,9 +829,10 @@ def out_of_step(files: dict[Path, str]) -> list[str]:
             stale.append(
                 f"{path.relative_to(ROOT)} is out of step with the manifests: run just build"
             )
-    for path in sorted(INITIATIVES.glob("*.json")):
-        if path not in files:
-            stale.append(f"{path.relative_to(ROOT)} has no manifest in initiatives/")
+    for folder in made_folders():
+        for path in sorted(folder.glob("*.json")):
+            if path not in files:
+                stale.append(f"{path.relative_to(ROOT)} is made by nothing: run just build")
     return stale
 
 
@@ -675,13 +858,14 @@ def main() -> int:
         for line in stale:
             print(line, file=sys.stderr)
         return 1 if stale else 0
-    INITIATIVES.mkdir(parents=True, exist_ok=True)
-    for path in sorted(INITIATIVES.glob("*.json")):
-        if path not in files:
-            path.unlink()
+    for folder in made_folders():
+        folder.mkdir(parents=True, exist_ok=True)
+        for path in sorted(folder.glob("*.json")):
+            if path not in files:
+                path.unlink()
     for path, text in files.items():
         path.write_text(text, encoding="utf-8")
-    count = len(files) - 2
+    count = sum(1 for path in files if path.parent == INITIATIVES)
     print(f"{count} initiatives, {len(lock['builtins'])} built-ins checked on {lock['checkedOn']}")
     return 0
 

@@ -6,7 +6,9 @@
 Each definition in library/definitions/<area>/ is named after its file, says what it does, starts
 at a reporting effect (Audit, AuditIfNotExists, AuditAction), and has its tests at the same path
 under tests/definitions. Each test file gives only parameters the definition has, all those it
-requires, and expects only effects the definition can give. Each exemption names an initiative and
+requires, and expects only effects the definition can give; the same goes for the cases of the
+built-ins in tests/builtins/cases, against the definitions the build writes beside them. Each
+exemption names an initiative and
 members it has, and ends within a year, and follows schema/exemption.schema.json (checked here, as
 `ldo yaml check` refuses a folder with no files, which exemptions/ often is). YAML is read as JSON
 through `ldo yaml show --json`, so this needs nothing beyond the standard library.
@@ -24,6 +26,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFINITIONS = ROOT / "library" / "definitions"
 INITIATIVES = ROOT / "library" / "initiatives"
 TESTS = ROOT / "tests" / "definitions"
+BUILTIN_CASES = ROOT / "tests" / "builtins" / "cases"
+BUILTIN_DEFINITIONS = ROOT / "tests" / "builtins" / "definitions"
 EXEMPTIONS = ROOT / "exemptions"
 
 # Effects that act on a resource, which no definition may start at.
@@ -155,6 +159,22 @@ def check_library(ldo: list[str]) -> list[str]:
     return problems
 
 
+def check_builtin_tests(ldo: list[str]) -> list[str]:
+    """Each tested built-in's cases, against the definition the build wrote for them."""
+    problems = []
+    for tests in sorted(BUILTIN_CASES.glob("*.yaml")):
+        definition = BUILTIN_DEFINITIONS / f"{tests.stem}.json"
+        if not definition.exists():
+            problems.append(
+                f"{tests.relative_to(ROOT)}: has no definition at "
+                f"{definition.relative_to(ROOT)}: run just build"
+            )
+            continue
+        properties = json.loads(definition.read_text(encoding="utf-8"))["properties"]
+        problems.extend(check_tests(ldo, tests, properties))
+    return problems
+
+
 def check_exemption(path: Path, exemption: dict, today: date) -> list[str]:
     """What is wrong with one exemption, beyond what its schema checks."""
     where = path.relative_to(ROOT)
@@ -210,6 +230,7 @@ def main() -> int:
     given = parser.parse_args()
     ldo = shlex.split(given.ldo)
     problems = check_library(ldo)
+    problems.extend(check_builtin_tests(ldo))
     exemptions = sorted(EXEMPTIONS.glob("*.y*ml"))
     problems.extend(check_exemption_schema(ldo, exemptions))
     for path in exemptions:

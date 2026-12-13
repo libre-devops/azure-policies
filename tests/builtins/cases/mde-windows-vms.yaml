@@ -1,0 +1,123 @@
+# What Microsoft's "[Preview]: Deploy Microsoft Defender for Endpoint agent on Windows virtual
+# machines" decides, as guardrails-endpoint pins it. The MDE.Windows extension, when
+# there is one, is the related resource it looks for under the VM.
+# A machine its if does not match is not_applicable rather than compliant: for the IfNotExists
+# effects Azure decides applicability by the whole if.
+parameters:
+  effect: AuditIfNotExists
+cases:
+  - name: A Windows Server 2022 VM with no MDE extension
+    resource: &server2022
+      type: Microsoft.Compute/virtualMachines
+      name: web01
+      location: uksouth
+      properties:
+        storageProfile:
+          osDisk: {osType: Windows}
+          imageReference: {publisher: MicrosoftWindowsServer, offer: WindowsServer, sku: 2022-datacenter-azure-edition, version: latest}
+    related: []
+    expect: AuditIfNotExists
+  - name: The same VM once the effect is DeployIfNotExists
+    parameters: {effect: DeployIfNotExists}
+    resource: *server2022
+    related: []
+    expect: DeployIfNotExists
+  - name: The same VM with MDE.Windows provisioned
+    resource: *server2022
+    related:
+      - type: Microsoft.Compute/virtualMachines/extensions
+        name: MDE.Windows
+        properties: {publisher: Microsoft.Azure.AzureDefenderForServers, type: MDE.Windows, provisioningState: Succeeded}
+    expect: compliant
+  - name: The same VM with MDE.Windows failed, which is put right as if it were missing
+    resource: *server2022
+    related:
+      - type: Microsoft.Compute/virtualMachines/extensions
+        name: MDE.Windows
+        properties: {publisher: Microsoft.Azure.AzureDefenderForServers, type: MDE.Windows, provisioningState: Failed}
+    expect: AuditIfNotExists
+  - name: The same VM with only another agent's extension
+    resource: *server2022
+    related:
+      - type: Microsoft.Compute/virtualMachines/extensions
+        name: AzureMonitorWindowsAgent
+        properties: {publisher: Microsoft.Azure.Monitor, type: AzureMonitorWindowsAgent, provisioningState: Succeeded}
+    expect: AuditIfNotExists
+  - name: A Windows Server 2025 VM, which nothing in the rule leaves out
+    resource:
+      type: Microsoft.Compute/virtualMachines
+      name: app01
+      location: uksouth
+      properties:
+        storageProfile:
+          osDisk: {osType: Windows}
+          imageReference: {publisher: MicrosoftWindowsServer, offer: WindowsServer, sku: 2025-datacenter-azure-edition, version: latest}
+    related: []
+    expect: AuditIfNotExists
+  - name: A Windows Server 2008 R2 VM, which MDE does not support
+    resource:
+      type: Microsoft.Compute/virtualMachines
+      name: legacy01
+      location: uksouth
+      properties:
+        storageProfile:
+          osDisk: {osType: Windows}
+          imageReference: {publisher: MicrosoftWindowsServer, offer: WindowsServer, sku: 2008-R2-SP1, version: latest}
+    related: []
+    expect: not_applicable
+  - name: A Windows 10 desktop VM, which Intune and not this policy looks after
+    resource:
+      type: Microsoft.Compute/virtualMachines
+      name: desk01
+      location: uksouth
+      properties:
+        storageProfile:
+          osDisk: {osType: Windows}
+          imageReference: {publisher: MicrosoftWindowsDesktop, offer: Windows-10, sku: win10-22h2-ent, version: latest}
+    related: []
+    expect: not_applicable
+  - name: A Virtual Desktop VM from an older multi-session image (an evd SKU), which it covers
+    resource:
+      type: Microsoft.Compute/virtualMachines
+      name: avd01
+      location: uksouth
+      properties:
+        storageProfile:
+          osDisk: {osType: Windows}
+          imageReference: {publisher: MicrosoftWindowsDesktop, offer: Windows-10, sku: 21h1-evd, version: latest}
+    related: []
+    expect: AuditIfNotExists
+  - name: A Virtual Desktop VM from a current multi-session image (an avd SKU), which it leaves out
+    resource:
+      type: Microsoft.Compute/virtualMachines
+      name: avd02
+      location: uksouth
+      properties:
+        storageProfile:
+          osDisk: {osType: Windows}
+          imageReference: {publisher: MicrosoftWindowsDesktop, offer: windows-11, sku: win11-24h2-avd, version: latest}
+    related: []
+    expect: not_applicable
+  - name: A VM from a publisher left out by PublishersToExclude
+    parameters: {effect: AuditIfNotExists, PublishersToExclude: [MicrosoftWindowsServer]}
+    resource: *server2022
+    related: []
+    expect: not_applicable
+  - name: A Linux VM
+    resource:
+      type: Microsoft.Compute/virtualMachines
+      name: lnx01
+      location: uksouth
+      properties:
+        storageProfile:
+          osDisk: {osType: Linux}
+          imageReference: {publisher: Canonical, offer: ubuntu-24_04-lts, sku: server, version: latest}
+    related: []
+    expect: not_applicable
+  - name: An Azure Arc machine, which the Arc policies look after
+    resource:
+      type: Microsoft.HybridCompute/machines
+      name: srv01
+      location: uksouth
+      properties: {osName: windows, osSku: Windows Server 2022 Datacenter}
+    expect: not_applicable

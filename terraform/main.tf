@@ -14,6 +14,7 @@ locals {
     "guardrails-cost"        = {}
     "guardrails-databases"   = { effect = "Audit" }
     "guardrails-defender"    = {}
+    "guardrails-endpoint"    = {}
     "guardrails-identity"    = { effect = "Audit", denyActionEffect = "AuditAction" }
     "guardrails-key-vault"   = { effect = "Audit" }
     "guardrails-messaging"   = { effect = "Audit" }
@@ -21,6 +22,29 @@ locals {
     "guardrails-storage"     = { effect = "Audit" }
     "guardrails-tagging"     = { effect = "Audit", tagName = "Environment", allowedValues = ["prd", "ppd", "tst", "dev"] }
   }
+
+  # The guardrails with members that can deploy what is missing (their initiative's
+  # metadata.deployIfNotExists: those members, and the roles they deploy with). Each reports
+  # (AuditIfNotExists) until var.deploy names it; only then is its assignment given a managed
+  # identity holding those roles, and only once var.remediate names it too are the machines that
+  # already exist put right (docs/rollout.md).
+  initiatives = {
+    for name in keys(local.guardrails) :
+    name => jsondecode(file("${path.module}/../library/initiatives/${name}.json")).properties
+  }
+  can_deploy = {
+    for name, initiative in local.initiatives :
+    name => initiative.metadata.deployIfNotExists if can(initiative.metadata.deployIfNotExists)
+  }
+  parameters = {
+    for name, given in local.guardrails : name => merge(
+      given,
+      contains(keys(local.can_deploy), name) ? {
+        deployIfNotExistsEffect = contains(var.deploy, name) ? "DeployIfNotExists" : "AuditIfNotExists"
+      } : {},
+    )
+  }
+  deploying = { for name, deploys in local.can_deploy : name => deploys if contains(var.deploy, name) }
 
   exemptions_dir = coalesce(var.exemptions_dir, "${path.module}/../exemptions")
   exemptions = {
@@ -35,7 +59,7 @@ locals {
 
 module "policy" {
   source  = "libre-devops/policy/azurerm"
-  version = "~> 5.0"
+  version = "~> 5.1"
 
   scope_id                       = var.management_group_id
   definition_management_group_id = var.management_group_id
@@ -45,12 +69,23 @@ module "policy" {
   policy_library_name_suffix = var.name_suffix
 
   policy_assignments = {
-    for name, parameters in local.guardrails : name => {
+    for name, parameters in local.parameters : name => {
       set_definition_key = name
       parameters         = parameters
       non_compliance_messages = [{
         content = "This breaks the ${trimprefix(name, "guardrails-")} guardrails. What each one asks, and how to ask for an exemption: ${local.docs}"
       }]
+      # Only a guardrail that deploys has an identity, and so the roles its members ask for.
+      location                     = contains(keys(local.deploying), name) ? var.location : null
+      identity                     = contains(keys(local.deploying), name) ? { type = "SystemAssigned", identity_ids = null } : null
+      identity_role_definition_ids = try(local.deploying[name].roleDefinitionIds, null)
+      # One remediation task per member that deploys, at the management group: each acts on the
+      # last compliance scan, so it is added in an apply after the one that started deploying.
+      remediations = contains(var.remediate, name) && contains(keys(local.deploying), name) ? {
+        for reference in local.deploying[name].referenceIds : reference => {
+          policy_definition_reference_id = reference
+        }
+      } : null
     }
   }
 
@@ -77,6 +112,14 @@ resource "terraform_data" "exemption_rules" {
     precondition {
       condition     = length(local.lapsed) == 0
       error_message = "These exemptions expired before ${local.today}: ${join(", ", local.lapsed)}. Renew each with a new expires and reason, or delete its file."
+    }
+    precondition {
+      condition     = length(setsubtract(var.deploy, keys(local.can_deploy))) == 0
+      error_message = "deploy names guardrails with nothing to deploy: ${join(", ", setsubtract(var.deploy, keys(local.can_deploy)))}. Those that can: ${join(", ", sort(keys(local.can_deploy)))}."
+    }
+    precondition {
+      condition     = length(setsubtract(var.remediate, var.deploy)) == 0
+      error_message = "remediate names guardrails that do not deploy: ${join(", ", setsubtract(var.remediate, var.deploy))}. Add each to deploy first, in an apply of its own."
     }
     precondition {
       condition     = length(local.unassigned) == 0

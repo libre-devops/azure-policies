@@ -1,0 +1,131 @@
+{
+  "id": "/providers/Microsoft.Authorization/policyDefinitions/4eb909e7-6d64-656d-6465-2eeb297a1625",
+  "name": "4eb909e7-6d64-656d-6465-2eeb297a1625",
+  "properties": {
+    "displayName": "[Preview]: Deploy Microsoft Defender for Endpoint agent on Linux hybrid machines",
+    "description": "Deploys Microsoft Defender for Endpoint agent on Linux hybrid machines",
+    "policyType": "BuiltIn",
+    "mode": "Indexed",
+    "version": "2.0.1-preview",
+    "metadata": {
+      "category": "Security Center",
+      "preview": true,
+      "version": "2.0.1-preview"
+    },
+    "parameters": {
+      "effect": {
+        "allowedValues": [
+          "DeployIfNotExists",
+          "AuditIfNotExists",
+          "Disabled"
+        ],
+        "defaultValue": "DeployIfNotExists",
+        "metadata": {
+          "description": "Enable or disable the execution of the policy",
+          "displayName": "Effect"
+        },
+        "type": "String"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "equals": "Microsoft.HybridCompute/machines",
+            "field": "type"
+          },
+          {
+            "field": "Microsoft.HybridCompute/machines/osName",
+            "like": "linux*"
+          },
+          {
+            "field": "Microsoft.HybridCompute/machines/osSku",
+            "notContains": "openshift"
+          },
+          {
+            "field": "tags['MDFCSecurityConnector']",
+            "notEquals": "true"
+          }
+        ]
+      },
+      "then": {
+        "details": {
+          "deployment": {
+            "properties": {
+              "mode": "incremental",
+              "parameters": {
+                "azureResourceId": {
+                  "value": "[concat('/subscriptions/', subscription().subscriptionId, '/resourceGroups/', resourceGroup().name, '/providers/Microsoft.HybridCompute/machines/',field('name'))]"
+                },
+                "location": {
+                  "value": "[field('location')]"
+                },
+                "vmName": {
+                  "value": "[field('name')]"
+                }
+              },
+              "template": {
+                "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+                "contentVersion": "1.0.0.0",
+                "parameters": {
+                  "azureResourceId": {
+                    "type": "string"
+                  },
+                  "location": {
+                    "type": "string"
+                  },
+                  "vmName": {
+                    "type": "string"
+                  }
+                },
+                "resources": [
+                  {
+                    "apiVersion": "2019-12-12",
+                    "location": "[parameters('location')]",
+                    "name": "[concat(parameters('vmName'), '/MDE.Linux')]",
+                    "properties": {
+                      "autoUpgradeMinorVersion": true,
+                      "protectedSettings": {
+                        "defenderForEndpointOnboardingScript": "[reference(subscriptionResourceId('Microsoft.Security/mdeOnboardings', 'Linux'), '2021-10-01-preview', 'full').properties.onboardingPackageLinux]"
+                      },
+                      "publisher": "Microsoft.Azure.AzureDefenderForServers",
+                      "settings": {
+                        "azureResourceId": "[parameters('azureResourceId')]",
+                        "installedBy": "Policy"
+                      },
+                      "type": "MDE.Linux",
+                      "typeHandlerVersion": "1.0"
+                    },
+                    "type": "Microsoft.HybridCompute/machines/extensions"
+                  }
+                ]
+              }
+            }
+          },
+          "existenceCondition": {
+            "allOf": [
+              {
+                "equals": "Microsoft.Azure.AzureDefenderForServers",
+                "field": "Microsoft.HybridCompute/machines/extensions/publisher"
+              },
+              {
+                "equals": "MDE.Linux",
+                "field": "Microsoft.HybridCompute/machines/extensions/type"
+              },
+              {
+                "equals": "Succeeded",
+                "field": "Microsoft.HybridCompute/machines/extensions/provisioningState"
+              }
+            ]
+          },
+          "name": "MDE.Linux",
+          "roleDefinitionIds": [
+            "/providers/microsoft.authorization/roleDefinitions/b24988ac-6180-42a0-ab88-20f7382dd24c"
+          ],
+          "type": "Microsoft.HybridCompute/machines/extensions"
+        },
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

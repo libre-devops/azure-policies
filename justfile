@@ -38,15 +38,17 @@ gate:
     pwsh -NoLogo -NoProfile -File scripts/Test-PolicyLibrary.ps1
 
 # Run every definition's test cases with ldo's offline policy evaluator, against the aliases in
-# tests/aliases.json. Needs an ldo with `azure policy` (the release after 0.13.1); it joins `check`
-# when the pin above moves to that release.
+# tests/aliases.json: this library's own definitions, then the built-ins with cases in
+# tests/builtins, as the initiatives pin them. Needs an ldo with `azure policy` (the release after
+# 0.13.1); it joins `check` when the pin above moves to that release.
 test:
     {{ ldo }} azure policy test library/definitions --tests tests/definitions --aliases tests/aliases.json
+    {{ ldo }} azure policy test tests/builtins/definitions --tests tests/builtins/cases --aliases tests/aliases.json
 
 # Fetch the aliases the definitions and tests read into tests/aliases.json (az signed in to any
 # tenant, read only). Add a type here when a definition starts reading it; the diff is what Microsoft changed.
 aliases:
-    {{ ldo }} azure policy aliases Microsoft.Compute/disks Microsoft.Compute/virtualMachines Microsoft.Consumption/budgets Microsoft.KeyVault/vaults Microsoft.Network/networkSecurityGroups Microsoft.Network/networkSecurityGroups/securityRules Microsoft.Network/publicIPAddresses Microsoft.Network/virtualNetworks Microsoft.Network/virtualNetworks/subnets Microsoft.Network/virtualNetworks/virtualNetworkPeerings Microsoft.Storage/storageAccounts Microsoft.Web/serverFarms --save tests/aliases.json
+    {{ ldo }} azure policy aliases Microsoft.Compute/disks Microsoft.Compute/virtualMachines Microsoft.Compute/virtualMachines/extensions Microsoft.Consumption/budgets Microsoft.HybridCompute/machines Microsoft.HybridCompute/machines/extensions Microsoft.KeyVault/vaults Microsoft.Network/networkSecurityGroups Microsoft.Network/networkSecurityGroups/securityRules Microsoft.Network/publicIPAddresses Microsoft.Network/virtualNetworks Microsoft.Network/virtualNetworks/subnets Microsoft.Network/virtualNetworks/virtualNetworkPeerings Microsoft.Storage/storageAccounts Microsoft.Web/serverFarms --save tests/aliases.json
 
 # Write library/initiatives from initiatives/*.yaml, with docs/guardrails.md and the README's summary.
 build:

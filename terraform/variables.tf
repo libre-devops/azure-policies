@@ -37,3 +37,35 @@ DESC
   type        = string
   default     = null
 }
+
+variable "deploy" {
+  description = <<DESC
+The guardrails whose members that can deploy what is missing do so (DeployIfNotExists) rather than
+report it (AuditIfNotExists), such as ["guardrails-endpoint"] to install Defender for Endpoint on
+the machines without it. Each one's assignment is then given a managed identity holding the roles
+its members deploy with, so whoever applies needs to be able to grant them. Empty, every guardrail
+only reports.
+DESC
+  type        = set(string)
+  default     = []
+  nullable    = false
+}
+
+variable "remediate" {
+  description = <<DESC
+The guardrails in deploy whose machines that already exist are put right too, by a remediation task
+per member that deploys. A task acts on the last compliance scan, so add a guardrail here in an
+apply after the one that added it to deploy, once a scan has run. New and changed machines need
+nothing: Azure deploys to them as they come.
+DESC
+  type        = set(string)
+  default     = []
+  nullable    = false
+}
+
+variable "location" {
+  description = "Where the managed identity of a guardrail that deploys is kept. Any region will do: it governs every region beneath the management group."
+  type        = string
+  default     = "uksouth"
+  nullable    = false
+}
