@@ -17,6 +17,7 @@
         "required": ["name", "resource", "expect"],
         "properties": {
           "name": {"type": "string", "minLength": 1},
+          "description": {"type": "string", "minLength": 1, "description": "Why the outcome is what it is, when the name cannot say it."},
           "parameters": {"type": "object", "description": "Values that replace the file's for this case."},
           "resource": {
             "type": "object",
@@ -29,10 +30,11 @@
             "description": "The resources an AuditIfNotExists or DeployIfNotExists rule looks for.",
             "items": {"type": "object", "required": ["type", "name"]}
           },
+          "request": {"type": "object", "description": "What requestContext() gives the rule, such as identity and apiVersion."},
           "expect": {
             "type": "string",
-            "description": "The effect the rule gives (Deny, Audit, AuditIfNotExists ...), compliant when its condition is false, or not_applicable when the resource is not of a type it reads.",
-            "pattern": "^(compliant|not_applicable|Append|Audit|AuditIfNotExists|Deny|DenyAction|AuditAction|DeployIfNotExists|Modify|Disabled|Manual)$"
+            "description": "The effect the rule gives (Deny, Audit, AuditIfNotExists ...), compliant when its condition is false, not_applicable when the resource is not of a type it reads, or failed when the rule cannot be evaluated, which Azure takes as a deny.",
+            "pattern": "^(compliant|not_applicable|failed|Append|Audit|AuditIfNotExists|Deny|DenyAction|AuditAction|DeployIfNotExists|Modify|Disabled|Manual)$"
           }
         }
       }

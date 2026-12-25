@@ -10,7 +10,7 @@
     "assignment": {"type": "string", "pattern": "^guardrails-[a-z0-9-]+$", "description": "The guardrail exempted from, as terraform/main.tf assigns it."},
     "scope": {"type": "string", "pattern": "^/(subscriptions|providers/Microsoft\\.Management/managementGroups)/", "description": "The resource id of what is exempt: a subscription, resource group or resource, or a management group."},
     "category": {"enum": ["Waiver", "Mitigated"], "description": "Waiver while it is put right; Mitigated when something else does the job."},
-    "reason": {"type": "string", "minLength": 20, "description": "Why, in a sentence the next reader understands."},
+    "reason": {"type": "string", "minLength": 20, "maxLength": 512, "description": "Why, in a sentence the next reader understands: 512 characters at most, Azure's limit for an exemption's description."},
     "owner": {"type": "string", "minLength": 1, "description": "Who answers for it: a team's address or name."},
     "expires": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "The last day it applies, quoted. The first plan after it fails until it is renewed or removed."},
     "ticket": {"type": "string", "description": "The change or risk record, if there is one."},

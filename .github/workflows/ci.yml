@@ -6,6 +6,9 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    # Mondays: an exemption about to end, and one that has, with no pull request open to say so.
+    - cron: "23 6 * * 1"
   workflow_dispatch:
 
 permissions: {}
@@ -63,6 +66,9 @@ jobs:
           terraform_wrapper: false
       - name: Install just
         run: uv tool install rust-just==1.59.0
+      - name: Check that no exemption ends within two weeks
+        if: github.event_name == 'schedule' && runner.os == 'Linux'
+        run: just exemptions-due
       - name: Check the files, the house rules, and the initiatives in step with their manifests (ldo)
         run: just lint
       - name: Run the definitions' test cases (ldo's offline policy evaluator)

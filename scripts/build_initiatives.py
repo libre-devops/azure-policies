@@ -22,7 +22,8 @@ those that block an action such as a delete, and `auditIfNotExistsEffect` and `a
 those that only report. A member marked `deploy: true` that can deploy a missing resource reads
 `deployIfNotExistsEffect` instead (AuditIfNotExists by default), and the roles it needs are listed
 in the initiative's metadata, under deployIfNotExists, for whoever assigns it to grant the
-assignment's identity. A member whose effect is fixed at one that changes resources is refused.
+assignment's identity. A member whose effect is fixed at one that denies or changes resources is
+refused.
 Every member is pinned to its major version (a preview one to its major preview version), so a
 breaking change in a built-in waits for a refresh.
 
@@ -459,9 +460,14 @@ def effect_group(effect: dict, where: str, deploy: bool = False) -> str | None:
             f"{where}: deploy is for a member that can deploy, and its effects are {allowed}"
         )
     if "parameter" not in effect:
-        if str(effect.get("fixed", "")).lower() in {"deployifnotexists", "modify", "append"}:
+        fixed = str(effect.get("fixed", "")).lower()
+        if fixed in {"deployifnotexists", "modify", "append"}:
             raise BuildError(
                 f"{where}: its effect is fixed at {effect['fixed']}, which changes resources"
+            )
+        if fixed in {"deny", "denyaction"}:
+            raise BuildError(
+                f"{where}: its effect is fixed at {effect['fixed']}, so it cannot only report"
             )
         return None
     for name, values, _default, _description in EFFECT_GROUPS:

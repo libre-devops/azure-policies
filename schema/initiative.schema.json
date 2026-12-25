@@ -9,7 +9,7 @@
   "properties": {
     "name": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 24, "description": "The file's name, and the assignment's: 24 characters at most, Azure's limit at a management group."},
     "displayName": {"type": "string", "minLength": 1, "maxLength": 128},
-    "description": {"type": "string", "minLength": 1, "maxLength": 1024},
+    "description": {"type": "string", "minLength": 1, "maxLength": 512, "description": "What the initiative covers: 512 characters at most, Azure's limit."},
     "category": {"type": "string", "minLength": 1},
     "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$", "description": "The initiative's own version: a member added or removed is a minor change, an effect tightened a major one."},
     "parameters": {

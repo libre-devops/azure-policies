@@ -3,15 +3,15 @@
 # ///
 """Check the house rules for this library's own definitions, their tests and the exemptions.
 
-Each definition in library/definitions/<area>/ is named after its file, says what it does, starts
-at a reporting effect (Audit, AuditIfNotExists, AuditAction), and has its tests at the same path
-under tests/definitions. Each test file gives only parameters the definition has, all those it
-requires, and expects only effects the definition can give; the same goes for the cases of the
-built-ins in tests/builtins/cases, against the definitions the build writes beside them. Each
-exemption names an initiative and
-members it has, and ends within a year, and follows schema/exemption.schema.json (checked here, as
-`ldo yaml check` refuses a folder with no files, which exemptions/ often is). YAML is read as JSON
-through `ldo yaml show --json`, so this needs nothing beyond the standard library.
+Each definition in library/definitions/<area>/ is named after its file, says what it does in no
+more characters than Azure takes, starts at a reporting effect (Audit, AuditIfNotExists,
+AuditAction), and has its tests at the same path under tests/definitions. Each test file gives only
+parameters the definition has, all those it requires, and expects only effects the definition can
+give; the same goes for the cases of the built-ins in tests/builtins/cases, against the definitions
+the build writes beside them. Each exemption names an initiative and members it has, ends within a
+year, and follows schema/exemption.schema.json (checked here, as `ldo yaml check` refuses a folder
+with no files, which exemptions/ often is). YAML files end in .yaml, and are read as JSON through
+`ldo yaml show --json`, so this needs nothing beyond the standard library.
 """
 
 import argparse
@@ -32,8 +32,10 @@ EXEMPTIONS = ROOT / "exemptions"
 
 # Effects that act on a resource, which no definition may start at.
 ACTING = {"deny", "denyaction", "deployifnotexists", "modify", "append"}
-OUTCOMES = {"compliant", "not_applicable"}
+OUTCOMES = {"compliant", "not_applicable", "failed"}
 LONGEST_EXEMPTION = timedelta(days=366)
+# The most characters Azure takes. One more, and the apply stops there.
+LONGEST_TEXT = {"displayName": 128, "description": 512}
 
 
 def read_yaml(ldo: list[str], path: Path) -> dict:
@@ -68,6 +70,16 @@ def effect_default(properties: dict) -> str:
     return str((properties.get("parameters") or {}).get(parameter, {}).get("defaultValue", ""))
 
 
+def check_lengths(where: Path, properties: dict) -> list[str]:
+    """The texts of a definition that Azure would refuse as too long."""
+    lengths = {key: len(properties.get(key) or "") for key in LONGEST_TEXT}
+    return [
+        f"{where}: {key} is {length} characters: Azure takes {LONGEST_TEXT[key]}"
+        for key, length in lengths.items()
+        if length > LONGEST_TEXT[key]
+    ]
+
+
 def check_definition(path: Path, document: dict) -> list[str]:
     """What is wrong with one definition."""
     where = path.relative_to(ROOT)
@@ -80,6 +92,7 @@ def check_definition(path: Path, document: dict) -> list[str]:
     for key in ("displayName", "description", "mode", "policyRule"):
         if not properties.get(key):
             problems.append(f"{where}: has no {key}")
+    problems.extend(check_lengths(where, properties))
     metadata = properties.get("metadata") or {}
     if not metadata.get("category") or not metadata.get("version"):
         problems.append(f"{where}: metadata needs a category and a version")
@@ -175,7 +188,35 @@ def check_builtin_tests(ldo: list[str]) -> list[str]:
     return problems
 
 
-def check_exemption(path: Path, exemption: dict, today: date) -> list[str]:
+def check_endings() -> list[str]:
+    """The .yml files, which Terraform, the build and these checks pass over without a word."""
+    return [
+        f"{path.relative_to(ROOT)}: should end in .yaml: nothing here reads a .yml file"
+        for folder in ("exemptions", "initiatives", "tests")
+        for path in sorted((ROOT / folder).rglob("*.yml"))
+    ]
+
+
+def check_expiry(where: str, given: str, today: date, due_within: int) -> list[str]:
+    """What is wrong with the last day of an exemption."""
+    try:
+        expires = date.fromisoformat(given)
+    except ValueError:
+        return [f"{where}: expires is {given}, which is no day"]
+    left = expires - today
+    if left < timedelta(0):
+        return [f"{where}: expired on {expires}: renew it with a new reason, or delete it"]
+    if left < timedelta(days=due_within):
+        return [
+            f"{where}: ends on {expires}, {left.days} days from now:"
+            " renew it with a new reason, or delete it"
+        ]
+    if left > LONGEST_EXEMPTION:
+        return [f"{where}: runs past a year from today: ask again nearer the time"]
+    return []
+
+
+def check_exemption(path: Path, exemption: dict, today: date, due_within: int) -> list[str]:
     """What is wrong with one exemption, beyond what its schema checks."""
     where = path.relative_to(ROOT)
     initiative = INITIATIVES / f"{exemption.get('assignment')}.json"
@@ -189,12 +230,7 @@ def check_exemption(path: Path, exemption: dict, today: date) -> list[str]:
         for reference in exemption.get("references") or []
         if reference not in known
     ]
-    expires = date.fromisoformat(str(exemption["expires"]))
-    if expires < today:
-        problems.append(f"{where}: expired on {expires}: renew it with a new reason, or delete it")
-    elif expires - today > LONGEST_EXEMPTION:
-        problems.append(f"{where}: runs past a year from today: ask again nearer the time")
-    return problems
+    return [*problems, *check_expiry(str(where), str(exemption["expires"]), today, due_within)]
 
 
 def check_exemption_schema(ldo: list[str], paths: list[Path]) -> list[str]:
@@ -220,6 +256,17 @@ def check_exemption_schema(ldo: list[str], paths: list[Path]) -> list[str]:
     return [checked.stdout.strip() or checked.stderr.strip()]
 
 
+def check_exemptions(ldo: list[str], today: date, due_within: int) -> list[str]:
+    """Every exemption: its schema, and then the rest."""
+    exemptions = sorted(EXEMPTIONS.glob("*.yaml"))
+    problems = check_exemption_schema(ldo, exemptions)
+    if problems:
+        return problems
+    for path in exemptions:
+        problems.extend(check_exemption(path, read_yaml(ldo, path), today, due_within))
+    return problems
+
+
 def main() -> int:
     """Check the library and the exemptions."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -227,14 +274,19 @@ def main() -> int:
     parser.add_argument(
         "--as-of", type=date.fromisoformat, default=date.today(), help="judge expiry on this day"
     )
+    parser.add_argument(
+        "--exemptions-due",
+        type=int,
+        metavar="DAYS",
+        help="check only the exemptions, and report one that ends within this many days",
+    )
     given = parser.parse_args()
     ldo = shlex.split(given.ldo)
-    problems = check_library(ldo)
-    problems.extend(check_builtin_tests(ldo))
-    exemptions = sorted(EXEMPTIONS.glob("*.y*ml"))
-    problems.extend(check_exemption_schema(ldo, exemptions))
-    for path in exemptions:
-        problems.extend(check_exemption(path, read_yaml(ldo, path), given.as_of))
+    if given.exemptions_due is None:
+        problems = [*check_endings(), *check_library(ldo), *check_builtin_tests(ldo)]
+    else:
+        problems = []
+    problems.extend(check_exemptions(ldo, given.as_of, given.exemptions_due or 0))
     for problem in problems:
         print(problem, file=sys.stderr)
     return 1 if problems else 0
