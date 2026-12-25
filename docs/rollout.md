@@ -49,14 +49,14 @@ own:
 
 1. **Audit.** As deployed, it reports the machines without a working agent (AuditIfNotExists).
    Read them as for any guardrail, and exempt what should never have one.
-2. **Deploy.** Add it to the root's `deploy` variable (`deploy = ["guardrails-endpoint"]`, in the
-   workflow's variables or a tfvars file). Its assignment is given a managed identity with the
-   roles its members deploy with (Contributor), and Azure installs the agent on every machine
-   created or changed from then on.
-3. **Remediate.** Once a compliance scan has run under DeployIfNotExists, add it to `remediate`
-   as well. That makes a remediation task per member, which installs the agent on the machines
-   that already existed. A task runs once, when it is made: to run one again, take the guardrail
-   out of `remediate` for an apply and put it back.
+2. **Deploy.** Set the repository variable `DEPLOY_GUARDRAILS` to `["guardrails-endpoint"]` and run
+   the Deploy workflow on main (from your own machine, `-var 'deploy=["guardrails-endpoint"]'`). Its
+   assignment is given a managed identity with the roles its members deploy with (Contributor), and
+   Azure installs the agent on every machine created or changed from then on.
+3. **Remediate.** Once a compliance scan has run under DeployIfNotExists, set `REMEDIATE_GUARDRAILS`
+   (the root's `remediate`) to the same, and run the workflow again. That makes a remediation task
+   per member, which installs the agent on the machines that already existed. A task runs once, when
+   it is made: to run one again, take the guardrail out of `remediate` for an apply and put it back.
 4. **Watch.** Each machine shows in the Defender portal, under Devices, within hours (up to 12 for
    the first in a tenant). A machine whose extension fails stays non-compliant; the extension's own
    status on the machine says why.
