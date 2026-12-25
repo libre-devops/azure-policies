@@ -1,7 +1,7 @@
 # Exemptions
 
 An exemption takes a scope out of a guardrail, or out of some of its members, until a day. It is a
-file in [exemptions](../exemptions), reviewed like any change:
+`.yaml` file in [exemptions](../exemptions), reviewed like any change:
 
 ```yaml
 assignment: guardrails-storage
@@ -15,6 +15,7 @@ references:
   - storage-accounts-prevent-shared-key-access
 ```
 
+- `reason` is what the portal shows beside the exemption: 512 characters at most.
 - `category` is `Waiver` while the resource is put right, or `Mitigated` when something else does
   the job (a firewall in front of it, say).
 - `references` are the members' reference ids, which [guardrails.md](guardrails.md) lists. Leave
@@ -23,8 +24,11 @@ references:
   and at most a year ahead.
 
 `just lint` checks each against [its schema](../schema/exemption.schema.json), that the guardrail
-and members exist, and the date. The first plan after the date fails until the file is renewed,
-with a new reason, or deleted: an exemption never lapses unnoticed, and never lasts for ever.
+and members exist, and the date. CI runs every Monday too, and fails once an exemption ends within
+two weeks (`just exemptions-due`), so it is renewed, with a new reason, or deleted while it still
+applies. After the date Azure judges the resource again, and every plan fails until the file is
+renewed or deleted. GitHub stops scheduled runs in a public repository that nothing has changed in
+for 60 days.
 
 ## When to ask for one
 

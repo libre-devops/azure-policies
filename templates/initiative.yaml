@@ -1,7 +1,8 @@
 # An initiative: copy this to initiatives/<name>.yaml, then just build writes
 # library/initiatives/<name>.json and the catalogue. Name a built-in by its display name as the
 # portal shows it (or its GUID when two share a name), or one of this library's own definitions by
-# name. A built-in that is deprecated or in preview is refused. Then assign it in terraform/main.tf.
+# name. A deprecated built-in is refused, one in preview needs `preview`, the reason it is used
+# anyway, and one that always denies is refused. Then assign it in terraform/main.tf.
 name: guardrails-example
 displayName: "Guardrails: Example"
 description: >-
