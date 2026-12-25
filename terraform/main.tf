@@ -1,6 +1,4 @@
 locals {
-  docs = "https://github.com/libre-devops/azure-policies/blob/main/docs/guardrails.md"
-
   # Each guardrail initiative and its parameters. Every one starts at Audit: once its compliance
   # results are read and each exception is an exemption, move it to Deny in a pull request of its
   # own (docs/rollout.md). An initiative is only given the parameters it has, which
@@ -62,7 +60,7 @@ module "policy" {
   version = "~> 5.3"
 
   scope_id                       = var.management_group_id
-  definition_management_group_id = var.management_group_id
+  definition_management_group_id = coalesce(var.definition_management_group_id, var.management_group_id)
 
   # Every definition and initiative in library/ is created, under its own name.
   policy_library_path        = "${path.module}/../library"
@@ -71,9 +69,11 @@ module "policy" {
   policy_assignments = {
     for name, parameters in local.parameters : name => {
       set_definition_key = name
+      display_name       = local.initiatives[name].displayName
+      description        = local.initiatives[name].description
       parameters         = parameters
       non_compliance_messages = [{
-        content = "This breaks the ${trimprefix(name, "guardrails-")} guardrails. What each one asks, and how to ask for an exemption: ${local.docs}"
+        content = "This breaks the ${trimprefix(name, "guardrails-")} guardrails. What each one asks, and how to ask for an exemption: ${var.docs_url}#${name}"
       }]
       # Only a guardrail that deploys has an identity, and so the roles its members ask for.
       location                     = contains(keys(local.deploying), name) ? var.location : null
