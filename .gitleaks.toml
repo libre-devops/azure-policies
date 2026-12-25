@@ -4,3 +4,11 @@ title = "azure-policies"
 
 [extend]
 useDefault = true
+
+# terraform/tests/guardrails.tftest.hcl checks the role a guardrail's identity is granted by the end
+# of an output's key: endswith(key, "b24988ac-..."). The default rule reads the word key beside a
+# GUID as an API key. The GUID is Azure's built-in Contributor role, the same in every tenant.
+[[allowlists]]
+description = "Azure's built-in Contributor role beside the word key"
+regexTarget = "match"
+regexes = ['''key, "b24988ac-6180-42a0-ab88-20f7382dd24c"''']

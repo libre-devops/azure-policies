@@ -22,7 +22,7 @@ The most effective way to propose a change is a pull request following the
    your change. After `just refresh-builtins`, commit `initiatives/builtins.lock.json` too, and say
    in the pull request what Microsoft changed.
 5. Run `just check`, which runs everything CI does: the JSON, YAML, schema and house rule checks
-   ([ldo](https://github.com/libre-devops/ldo-cli)), the same through
+   and the definitions' test cases ([ldo](https://github.com/libre-devops/ldo-cli)), the same through
    [LibreDevOpsHelpers](https://www.powershellgallery.com/packages/LibreDevOpsHelpers), the
    Terraform and its tests, and the PowerShell.
 
