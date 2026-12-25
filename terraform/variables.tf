@@ -12,10 +12,32 @@ DESC
   }
 }
 
+variable "definition_management_group_id" {
+  description = <<DESC
+The management group the definitions and initiatives are created in, when it is not the one they are
+assigned to: one above it, such as the group production keeps its own in. Null is
+management_group_id.
+DESC
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.definition_management_group_id == null || can(regex("^/providers/[Mm]icrosoft\\.[Mm]anagement/managementGroups/[^/]+$", var.definition_management_group_id))
+    error_message = "definition_management_group_id must be a management group id: /providers/Microsoft.Management/managementGroups/NAME."
+  }
+}
+
+variable "docs_url" {
+  description = "The page that lists every guardrail and member, which a denied deployment and a non-compliant resource link to. The deploy workflow gives its own repository's."
+  type        = string
+  default     = "https://github.com/libre-devops/azure-policies/blob/main/docs/guardrails.md"
+  nullable    = false
+}
+
 variable "name_suffix" {
   description = <<DESC
-Added to every definition and initiative name, to keep two deployments under one management group
-apart, for example "-test" for a test stack beside production. Empty adds nothing.
+Added to every definition and initiative name, to tell two stacks' apart in one management group, for
+example "-test" for a test stack that keeps its definitions beside production's. Empty adds nothing.
 DESC
   type        = string
   default     = ""

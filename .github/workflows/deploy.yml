@@ -32,6 +32,7 @@ jobs:
       id-token: write
     env:
       TF_VAR_management_group_id: ${{ vars.MANAGEMENT_GROUP_ID }}
+      TF_VAR_docs_url: ${{ github.server_url }}/${{ github.repository }}/blob/main/docs/guardrails.md
       TF_VAR_deploy: ${{ vars.DEPLOY_GUARDRAILS || '[]' }}
       TF_VAR_remediate: ${{ vars.REMEDIATE_GUARDRAILS || '[]' }}
     steps:
@@ -75,6 +76,7 @@ jobs:
       id-token: write
     env:
       TF_VAR_management_group_id: ${{ vars.MANAGEMENT_GROUP_ID }}
+      TF_VAR_docs_url: ${{ github.server_url }}/${{ github.repository }}/blob/main/docs/guardrails.md
       TF_VAR_deploy: ${{ vars.DEPLOY_GUARDRAILS || '[]' }}
       TF_VAR_remediate: ${{ vars.REMEDIATE_GUARDRAILS || '[]' }}
     steps:

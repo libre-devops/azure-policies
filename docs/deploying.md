@@ -67,6 +67,7 @@ the workflow's assignments.
 
 ## Two stacks
 
-Assignments are named after the guardrail, so two stacks cannot share a management group: give the
-second one of its own, and a state of its own. `name_suffix` (`-test`, say) tells its definitions and
-initiatives from the first's.
+Assignments are named after the guardrail, so each stack needs a management group of its own to assign
+them to, and a state of its own. The second can keep its definitions in the first's management group,
+when that is above its own: set `definition_management_group_id` to it, and `name_suffix` (`-test`,
+say) to tell its definitions and initiatives from the first's.
