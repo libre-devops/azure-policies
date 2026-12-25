@@ -26,7 +26,7 @@ initiative maps them.
 | [Messaging](#guardrails-messaging) | Event Hub and Service Bus namespaces: local (SAS key) authentication off, no authorisation rules beyond RootManageSharedAccessKey, public network access off, and resource logs on. | 8 |
 | [Network](#guardrails-network) | Network security group rules cannot open SSH, RDP or another listed port to the internet, every subnet has a network security group, subnets have no default outbound access, Application Gateway and Front Door run a web application firewall, Azure Firewall policies use threat intelligence, VPN gateways are not the basic SKU and their point-to-site users sign in with Microsoft Entra ID, and Network Watcher is on. | 9 |
 | [Storage](#guardrails-storage) | Storage accounts require secure transfer and TLS 1.2, refuse anonymous blob access and shared key authorisation, deny network access by default while letting trusted Microsoft services in, and cannot replicate objects to another tenant. | 9 |
-| [Tagging](#guardrails-tagging) | Resource groups and resources carry the tag (Environment by default), and where a resource has it, its value comes from the allowed list. | 3 |
+| [Tagging](#guardrails-tagging) | Resource groups and resources carry the tag (Environment by default) with a value in it, and the value comes from the allowed list. | 4 |
 
 ## guardrails-ai
 
@@ -143,7 +143,7 @@ initiative maps them.
 
 ## guardrails-cost
 
-**Guardrails: Cost**, version 1.0.0. Reports unattached managed disks, public IP addresses associated with nothing, App Service plans hosting no apps, and subscriptions without a budget.
+**Guardrails: Cost**, version 1.1.0. Reports unattached managed disks, public IP addresses associated with nothing, App Service plans hosting no apps, and subscriptions without a budget.
 
 | Parameter | Default | Allowed |
 | --- | --- | --- |
@@ -293,7 +293,7 @@ With `deployIfNotExistsEffect` at DeployIfNotExists, `mde-windows-vms`, `mde-lin
 
 ## guardrails-network
 
-**Guardrails: Network**, version 1.0.0. Network security group rules cannot open SSH, RDP or another listed port to the internet, every subnet has a network security group, subnets have no default outbound access, Application Gateway and Front Door run a web application firewall, Azure Firewall policies use threat intelligence, VPN gateways are not the basic SKU and their point-to-site users sign in with Microsoft Entra ID, and Network Watcher is on.
+**Guardrails: Network**, version 1.1.0. Network security group rules cannot open SSH, RDP or another listed port to the internet, every subnet has a network security group, subnets have no default outbound access, Application Gateway and Front Door run a web application firewall, Azure Firewall policies use threat intelligence, VPN gateways are not the basic SKU and their point-to-site users sign in with Microsoft Entra ID, and Network Watcher is on.
 
 | Parameter | Default | Allowed |
 | --- | --- | --- |
@@ -335,7 +335,7 @@ With `deployIfNotExistsEffect` at DeployIfNotExists, `mde-windows-vms`, `mde-lin
 
 ## guardrails-tagging
 
-**Guardrails: Tagging**, version 1.0.0. Resource groups and resources carry the tag (Environment by default), and where a resource has it, its value comes from the allowed list.
+**Guardrails: Tagging**, version 1.1.0. Resource groups and resources carry the tag (Environment by default) with a value in it, and the value comes from the allowed list.
 
 | Parameter | Default | Allowed |
 | --- | --- | --- |
@@ -347,6 +347,7 @@ With `deployIfNotExistsEffect` at DeployIfNotExists, `mde-windows-vms`, `mde-lin
 | --- | --- | --- | --- | --- |
 | `require-tag-on-resource-groups` | [require-tag-on-resource-groups](../library/definitions/tags/require-tag-on-resource-groups.json) (this library's) | effect |  |  |
 | `require-tag` | [require-tag](../library/definitions/tags/require-tag.json) (this library's) | effect |  |  |
+| `tag-value-allowed-on-resource-groups` | [tag-value-allowed-on-resource-groups](../library/definitions/tags/tag-value-allowed-on-resource-groups.json) (this library's) | effect |  |  |
 | `tag-value-allowed` | [tag-value-allowed](../library/definitions/tags/tag-value-allowed.json) (this library's) | effect |  |  |
 
 ## This library's own definitions
@@ -356,13 +357,14 @@ Written where no built-in does the job, each with its tests in
 
 | Definition | Display name | Effects | Test cases | In |
 | --- | --- | --- | --- | --- |
-| [audit-empty-app-service-plans](../library/definitions/cost/audit-empty-app-service-plans.json) | App Service plans should host at least one app | Audit, Disabled (default Audit) | 3 | [guardrails-cost](#guardrails-cost) |
-| [audit-unassociated-public-ips](../library/definitions/cost/audit-unassociated-public-ips.json) | Public IP addresses should be associated with a resource | Audit, Disabled (default Audit) | 3 | [guardrails-cost](#guardrails-cost) |
-| [audit-unattached-disks](../library/definitions/cost/audit-unattached-disks.json) | Managed disks should be attached to a virtual machine | Audit, Disabled (default Audit) | 4 | [guardrails-cost](#guardrails-cost) |
-| [audit-subscriptions-without-budget](../library/definitions/governance/audit-subscriptions-without-budget.json) | Subscriptions should have a budget | AuditIfNotExists, Disabled (default AuditIfNotExists) | 3 | [guardrails-cost](#guardrails-cost) |
-| [deny-management-ports-from-internet](../library/definitions/network/deny-management-ports-from-internet.json) | Network security group rules should not open management ports to the internet | Audit, Deny, Disabled (default Audit) | 17 | [guardrails-network](#guardrails-network) |
-| [deny-subnet-without-nsg](../library/definitions/network/deny-subnet-without-nsg.json) | Subnets should have a network security group | Audit, Deny, Disabled (default Audit) | 7 | [guardrails-network](#guardrails-network) |
-| [deny-vnet-peering-outside-hub](../library/definitions/network/deny-vnet-peering-outside-hub.json) | Virtual networks should only peer with the allowed networks | Audit, Deny, Disabled (default Audit) | 5 | assign it on its own |
-| [require-tag-on-resource-groups](../library/definitions/tags/require-tag-on-resource-groups.json) | Resource groups should have the required tag | Audit, Deny, Disabled (default Audit) | 3 | [guardrails-tagging](#guardrails-tagging) |
-| [require-tag](../library/definitions/tags/require-tag.json) | Resources should have the required tag | Audit, Deny, Disabled (default Audit) | 4 | [guardrails-tagging](#guardrails-tagging) |
-| [tag-value-allowed](../library/definitions/tags/tag-value-allowed.json) | Tag values should come from an allowed list | Audit, Deny, Disabled (default Audit) | 4 | [guardrails-tagging](#guardrails-tagging) |
+| [audit-empty-app-service-plans](../library/definitions/cost/audit-empty-app-service-plans.json) | App Service plans should host at least one app | Audit, Disabled (default Audit) | 9 | [guardrails-cost](#guardrails-cost) |
+| [audit-unassociated-public-ips](../library/definitions/cost/audit-unassociated-public-ips.json) | Public IP addresses should be associated with a resource | Audit, Disabled (default Audit) | 5 | [guardrails-cost](#guardrails-cost) |
+| [audit-unattached-disks](../library/definitions/cost/audit-unattached-disks.json) | Managed disks should be attached to a virtual machine | Audit, Disabled (default Audit) | 12 | [guardrails-cost](#guardrails-cost) |
+| [audit-subscriptions-without-budget](../library/definitions/governance/audit-subscriptions-without-budget.json) | Subscriptions should have a budget | AuditIfNotExists, Disabled (default AuditIfNotExists) | 4 | [guardrails-cost](#guardrails-cost) |
+| [deny-management-ports-from-internet](../library/definitions/network/deny-management-ports-from-internet.json) | Network security group rules should not open management ports to the internet | Audit, Deny, Disabled (default Audit) | 70 | [guardrails-network](#guardrails-network) |
+| [deny-subnet-without-nsg](../library/definitions/network/deny-subnet-without-nsg.json) | Subnets should have a network security group | Audit, Deny, Disabled (default Audit) | 13 | [guardrails-network](#guardrails-network) |
+| [deny-vnet-peering-outside-hub](../library/definitions/network/deny-vnet-peering-outside-hub.json) | Virtual networks should only peer with the allowed networks | Audit, Deny, Disabled (default Audit) | 7 | assign it on its own |
+| [require-tag-on-resource-groups](../library/definitions/tags/require-tag-on-resource-groups.json) | Resource groups should have the required tag | Audit, Deny, Disabled (default Audit) | 9 | [guardrails-tagging](#guardrails-tagging) |
+| [require-tag](../library/definitions/tags/require-tag.json) | Resources should have the required tag | Audit, Deny, Disabled (default Audit) | 11 | [guardrails-tagging](#guardrails-tagging) |
+| [tag-value-allowed-on-resource-groups](../library/definitions/tags/tag-value-allowed-on-resource-groups.json) | Resource group tag values should come from an allowed list | Audit, Deny, Disabled (default Audit) | 6 | [guardrails-tagging](#guardrails-tagging) |
+| [tag-value-allowed](../library/definitions/tags/tag-value-allowed.json) | Tag values should come from an allowed list | Audit, Deny, Disabled (default Audit) | 7 | [guardrails-tagging](#guardrails-tagging) |

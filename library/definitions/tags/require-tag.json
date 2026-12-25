@@ -2,11 +2,11 @@
   "name": "require-tag",
   "properties": {
     "displayName": "Resources should have the required tag",
-    "description": "Flags a resource that supports tags but does not have the tag. Azure's built-in, Require a tag on resources, always denies; this one starts with Audit.",
+    "description": "Flags a resource that supports tags but does not have the tag, or has it with no value. Resource types that Azure services create without tags are left out, so that Deny does not stop Azure Backup or the extensions other policies deploy. Azure's built-in, Require a tag on resources, always denies; this one starts with Audit.",
     "mode": "Indexed",
     "metadata": {
       "category": "Tags",
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     "parameters": {
       "tagName": {
@@ -28,12 +28,33 @@
           "displayName": "Effect",
           "description": "Audit to report, Deny to block, Disabled to switch off. Start with Audit."
         }
+      },
+      "excludedTypes": {
+        "type": "Array",
+        "defaultValue": [
+          "Microsoft.Compute/virtualMachines/extensions",
+          "Microsoft.HybridCompute/machines/extensions",
+          "Microsoft.Compute/restorePointCollections",
+          "Microsoft.Network/networkWatchers"
+        ],
+        "metadata": {
+          "displayName": "Resource types left out",
+          "description": "Types that need no tag. The defaults are ones Azure services create for you: virtual machine and Azure Arc extensions, Azure Backup's restore points and Network Watcher."
+        }
       }
     },
     "policyRule": {
       "if": {
-        "field": "[concat('tags[', parameters('tagName'), ']')]",
-        "exists": "false"
+        "allOf": [
+          {
+            "field": "type",
+            "notIn": "[parameters('excludedTypes')]"
+          },
+          {
+            "value": "[if(empty(field(concat('tags[', parameters('tagName'), ']'))), '', trim(field(concat('tags[', parameters('tagName'), ']'))))]",
+            "equals": ""
+          }
+        ]
       },
       "then": {
         "effect": "[parameters('effect')]"

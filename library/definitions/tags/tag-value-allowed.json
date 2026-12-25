@@ -2,11 +2,11 @@
   "name": "tag-value-allowed",
   "properties": {
     "displayName": "Tag values should come from an allowed list",
-    "description": "Flags resources whose tag holds a value outside the allowed list. A resource without the tag is left to Resources should have the required tag, so the pair say exactly what is wrong. No built-in does this: the only one, for the environment tag, is deprecated.",
+    "description": "Flags resources whose tag holds a value outside the allowed list. A resource without the tag is left to Resources should have the required tag, and a resource group to Resource group tag values should come from an allowed list, so each says exactly what is wrong. No built-in does this: the only one, for the environment tag, is deprecated.",
     "mode": "Indexed",
     "metadata": {
       "category": "Tags",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     "parameters": {
       "tagName": {

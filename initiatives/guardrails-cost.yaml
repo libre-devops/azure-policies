@@ -7,7 +7,7 @@ description: >-
   Reports unattached managed disks, public IP addresses associated with nothing, App Service plans
   hosting no apps, and subscriptions without a budget.
 category: Cost Optimization
-version: 1.0.0
+version: 1.1.0
 members:
   - library: audit-unattached-disks
   - library: audit-unassociated-public-ips

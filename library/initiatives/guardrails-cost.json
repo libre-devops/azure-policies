@@ -6,7 +6,7 @@
     "policyType": "Custom",
     "metadata": {
       "category": "Cost Optimization",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "https://github.com/libre-devops/azure-policies",
       "builtInsCheckedOn": "2026-12-13"
     },

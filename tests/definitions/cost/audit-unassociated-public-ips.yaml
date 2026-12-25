@@ -30,3 +30,20 @@ cases:
         publicIPAllocationMethod: Static
         natGateway: {id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-net/providers/Microsoft.Network/natGateways/ng-egress}
     expect: compliant
+  - name: A public IP from a prefix, which is billed for all its addresses
+    resource:
+      type: Microsoft.Network/publicIPAddresses
+      name: pip-partner
+      location: uksouth
+      sku: {name: Standard}
+      properties:
+        publicIPAllocationMethod: Static
+        publicIPPrefix: {id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-net/providers/Microsoft.Network/publicIPPrefixes/ippre-partner}
+    expect: compliant
+  - name: Something that is not a public IP address
+    resource:
+      type: Microsoft.Network/virtualNetworks
+      name: vnet-spoke
+      location: uksouth
+      properties: {}
+    expect: not_applicable

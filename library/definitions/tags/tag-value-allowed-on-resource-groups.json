@@ -1,0 +1,62 @@
+{
+  "name": "tag-value-allowed-on-resource-groups",
+  "properties": {
+    "displayName": "Resource group tag values should come from an allowed list",
+    "description": "Flags resource groups whose tag holds a value outside the allowed list. A resource group without the tag is left to Resource groups should have the required tag. Azure judges resource groups only in mode All, and resources that support tags in mode Indexed, so each needs a definition of its own.",
+    "mode": "All",
+    "metadata": {
+      "category": "Tags",
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "tagName": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Tag name",
+          "description": "The tag whose value is checked, such as Environment."
+        }
+      },
+      "allowedValues": {
+        "type": "Array",
+        "metadata": {
+          "displayName": "Allowed values",
+          "description": "The values the tag may hold. Azure Policy compares them without regard to case."
+        }
+      },
+      "effect": {
+        "type": "String",
+        "allowedValues": [
+          "Audit",
+          "Deny",
+          "Disabled"
+        ],
+        "defaultValue": "Audit",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Audit to report, Deny to block, Disabled to switch off."
+        }
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Resources/subscriptions/resourceGroups"
+          },
+          {
+            "field": "[concat('tags[', parameters('tagName'), ']')]",
+            "exists": "true"
+          },
+          {
+            "field": "[concat('tags[', parameters('tagName'), ']')]",
+            "notIn": "[parameters('allowedValues')]"
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

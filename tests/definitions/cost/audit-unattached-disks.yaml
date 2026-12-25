@@ -30,3 +30,61 @@ cases:
       location: uksouth
       properties: {}
     expect: not_applicable
+  - name: A disk waiting for an upload nobody made
+    resource:
+      type: Microsoft.Compute/disks
+      name: disk-upload
+      location: uksouth
+      properties: {diskState: ReadyToUpload, diskSizeGB: 128}
+    expect: Audit
+  - name: An upload begun and never ended
+    resource:
+      type: Microsoft.Compute/disks
+      name: disk-half
+      location: uksouth
+      properties: {diskState: ActiveUpload, diskSizeGB: 128}
+    expect: Audit
+  - name: A disk being exported, or replicated by Site Recovery
+    resource:
+      type: Microsoft.Compute/disks
+      name: disk-export
+      location: uksouth
+      properties: {diskState: ActiveSAS, diskSizeGB: 128}
+    expect: compliant
+  - name: Site Recovery's copy of a disk
+    resource:
+      type: Microsoft.Compute/disks
+      name: vm-app-osdisk-ASRReplica
+      location: uksouth
+      properties: {diskState: Unattached, diskSizeGB: 128}
+    expect: compliant
+  - name: Site Recovery's working disk
+    resource:
+      type: Microsoft.Compute/disks
+      name: ms-asr-1a2b3c
+      location: uksouth
+      properties: {diskState: Unattached, diskSizeGB: 128}
+    expect: compliant
+  - name: Site Recovery's seed disk, for a machine from elsewhere
+    resource:
+      type: Microsoft.Compute/disks
+      name: asrseeddisk-1a2b3c
+      location: uksouth
+      properties: {diskState: Unattached, diskSizeGB: 128}
+    expect: compliant
+  - name: A disk the parameter leaves out
+    parameters:
+      excludedNames: ["disk-golden-*"]
+    resource:
+      type: Microsoft.Compute/disks
+      name: disk-golden-image
+      location: uksouth
+      properties: {diskState: Unattached, diskSizeGB: 128}
+    expect: compliant
+  - name: A disk as it is created, which has no state yet
+    resource:
+      type: Microsoft.Compute/disks
+      name: disk-new
+      location: uksouth
+      properties: {creationData: {createOption: Empty}, diskSizeGB: 128}
+    expect: compliant

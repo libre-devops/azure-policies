@@ -2,11 +2,11 @@
   "name": "audit-empty-app-service-plans",
   "properties": {
     "displayName": "App Service plans should host at least one app",
-    "description": "Reports App Service plans with no web or function apps, which are billed for their instances all the same. The number of apps is filled in by Azure, so a plan is judged at the compliance scan after it is created, not as it is created.",
+    "description": "Reports App Service plans with no web or function apps, which are billed for their instances all the same. Free, Shared, Consumption and Flex Consumption plans cost nothing while empty and are left alone. The number of apps is filled in by Azure, so a plan is judged at the compliance scan after it is created, not as it is created.",
     "mode": "Indexed",
     "metadata": {
       "category": "Cost Optimization",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     "parameters": {
       "effect": {
@@ -32,6 +32,15 @@
           {
             "field": "Microsoft.Web/serverFarms/numberOfSites",
             "equals": 0
+          },
+          {
+            "field": "Microsoft.Web/serverFarms/sku.tier",
+            "notIn": [
+              "Free",
+              "Shared",
+              "Dynamic",
+              "FlexConsumption"
+            ]
           }
         ]
       },

@@ -2,11 +2,11 @@
   "name": "guardrails-tagging",
   "properties": {
     "displayName": "Guardrails: Tagging",
-    "description": "Resource groups and resources carry the tag (Environment by default), and where a resource has it, its value comes from the allowed list.",
+    "description": "Resource groups and resources carry the tag (Environment by default) with a value in it, and the value comes from the allowed list.",
     "policyType": "Custom",
     "metadata": {
       "category": "Tags",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "https://github.com/libre-devops/azure-policies",
       "builtInsCheckedOn": "2026-12-13"
     },
@@ -65,6 +65,21 @@
         "parameters": {
           "effect": {
             "value": "[parameters('effect')]"
+          },
+          "tagName": {
+            "value": "[parameters('tagName')]"
+          }
+        }
+      },
+      {
+        "policyDefinitionReferenceId": "tag-value-allowed-on-resource-groups",
+        "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/placeholder/providers/Microsoft.Authorization/policyDefinitions/tag-value-allowed-on-resource-groups",
+        "parameters": {
+          "effect": {
+            "value": "[parameters('effect')]"
+          },
+          "allowedValues": {
+            "value": "[parameters('allowedValues')]"
           },
           "tagName": {
             "value": "[parameters('tagName')]"

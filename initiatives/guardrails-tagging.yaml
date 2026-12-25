@@ -3,10 +3,10 @@
 name: guardrails-tagging
 displayName: "Guardrails: Tagging"
 description: >-
-  Resource groups and resources carry the tag (Environment by default), and where a resource has it,
-  its value comes from the allowed list.
+  Resource groups and resources carry the tag (Environment by default) with a value in it, and the
+  value comes from the allowed list.
 category: Tags
-version: 1.0.0
+version: 1.1.0
 parameters:
   tagName:
     type: String
@@ -27,6 +27,10 @@ members:
   - library: require-tag
     parameters:
       tagName: "[parameters('tagName')]"
+  - library: tag-value-allowed-on-resource-groups
+    parameters:
+      tagName: "[parameters('tagName')]"
+      allowedValues: "[parameters('allowedValues')]"
   - library: tag-value-allowed
     parameters:
       tagName: "[parameters('tagName')]"

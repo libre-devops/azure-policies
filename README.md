@@ -55,7 +55,7 @@ the Libre DevOps tools: [ldo](https://github.com/libre-devops/ldo-cli), the comm
 | [Messaging](docs/guardrails.md#guardrails-messaging) | Event Hub and Service Bus namespaces: local (SAS key) authentication off, no authorisation rules beyond RootManageSharedAccessKey, public network access off, and resource logs on. | 8 |
 | [Network](docs/guardrails.md#guardrails-network) | Network security group rules cannot open SSH, RDP or another listed port to the internet, every subnet has a network security group, subnets have no default outbound access, Application Gateway and Front Door run a web application firewall, Azure Firewall policies use threat intelligence, VPN gateways are not the basic SKU and their point-to-site users sign in with Microsoft Entra ID, and Network Watcher is on. | 9 |
 | [Storage](docs/guardrails.md#guardrails-storage) | Storage accounts require secure transfer and TLS 1.2, refuse anonymous blob access and shared key authorisation, deny network access by default while letting trusted Microsoft services in, and cannot replicate objects to another tenant. | 9 |
-| [Tagging](docs/guardrails.md#guardrails-tagging) | Resource groups and resources carry the tag (Environment by default), and where a resource has it, its value comes from the allowed list. | 3 |
+| [Tagging](docs/guardrails.md#guardrails-tagging) | Resource groups and resources carry the tag (Environment by default) with a value in it, and the value comes from the allowed list. | 4 |
 <!-- END_GUARDRAILS -->
 
 Each is assigned at Audit to the management group you name. [docs/guardrails.md](docs/guardrails.md)

@@ -2,11 +2,11 @@
   "name": "deny-management-ports-from-internet",
   "properties": {
     "displayName": "Network security group rules should not open management ports to the internet",
-    "description": "Flags an inbound Allow rule that opens SSH, RDP or another listed port to the internet: from *, Internet, 0.0.0.0/0 or ::/0, on the port itself, on * or on a range holding it. It reads rules created on their own and rules written inside a network security group, so Terraform's azurerm_network_security_rule and inline security_rule blocks are both caught. Azure's built-in only reports open ports on running virtual machines, after the fact.",
+    "description": "Flags an inbound Allow rule that opens SSH, RDP or another listed port to the internet: from *, the Internet or AzureCloud service tag (which holds other Azure customers' addresses), or a prefix too wide to be private (IPv4 /7 or wider, IPv6 /6 or wider), on the port, on * or on a range that meets it. ICMP, ESP and AH have no ports, so their rules are left alone. It reads rules created on their own and rules written inside a network security group, so Terraform's two ways are both caught.",
     "mode": "All",
     "metadata": {
       "category": "Network",
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     "parameters": {
       "effect": {
@@ -30,7 +30,7 @@
         ],
         "metadata": {
           "displayName": "Ports",
-          "description": "The ports no rule may open to the internet, as strings: add 5985 and 5986 for WinRM, or a database's port."
+          "description": "What no rule may open to the internet, each a port or a range, as strings: add 5985-5986 for WinRM, or a database's port."
         }
       },
       "sources": {
@@ -38,12 +38,11 @@
         "defaultValue": [
           "*",
           "Internet",
-          "0.0.0.0/0",
-          "::/0"
+          "AzureCloud"
         ],
         "metadata": {
           "displayName": "Sources",
-          "description": "The source prefixes that mean the internet. Azure Policy compares them without regard to case."
+          "description": "The sources that mean the internet, beside the prefixes too wide to be private. A service tag covers its regions too (AzureCloud.uksouth). Azure Policy compares them without regard to case."
         }
       }
     },
@@ -65,21 +64,21 @@
                 "equals": "Inbound"
               },
               {
+                "field": "Microsoft.Network/networkSecurityGroups/securityRules/protocol",
+                "notIn": [
+                  "Icmp",
+                  "Esp",
+                  "Ah"
+                ]
+              },
+              {
                 "anyOf": [
-                  {
-                    "field": "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRange",
-                    "equals": "*"
-                  },
-                  {
-                    "field": "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRange",
-                    "in": "[parameters('ports')]"
-                  },
                   {
                     "count": {
                       "value": "[parameters('ports')]",
                       "name": "port",
                       "where": {
-                        "value": "[if(contains(string(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRange'), '')), '-'), and(lessOrEquals(int(first(split(string(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRange'), '')), '-'))), int(current('port'))), greaterOrEquals(int(last(split(string(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRange'), '')), '-'))), int(current('port')))), false)]",
+                        "value": "[if(empty(field('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRange')), false, and(lessOrEquals(int(first(split(replace(field('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRange'), '*', '0-65535'), '-'))), int(last(split(replace(string(current('port')), '*', '0-65535'), '-')))), greaterOrEquals(int(last(split(replace(field('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRange'), '*', '0-65535'), '-'))), int(first(split(replace(string(current('port')), '*', '0-65535'), '-'))))))]",
                         "equals": true
                       }
                     },
@@ -89,27 +88,15 @@
                     "count": {
                       "field": "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]",
                       "where": {
-                        "anyOf": [
-                          {
-                            "field": "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]",
-                            "equals": "*"
-                          },
-                          {
-                            "field": "Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]",
-                            "in": "[parameters('ports')]"
-                          },
-                          {
-                            "count": {
-                              "value": "[parameters('ports')]",
-                              "name": "port",
-                              "where": {
-                                "value": "[if(contains(current('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]'), '-'), and(lessOrEquals(int(first(split(current('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]'), '-'))), int(current('port'))), greaterOrEquals(int(last(split(current('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]'), '-'))), int(current('port')))), false)]",
-                                "equals": true
-                              }
-                            },
-                            "greater": 0
+                        "count": {
+                          "value": "[parameters('ports')]",
+                          "name": "port",
+                          "where": {
+                            "value": "[if(empty(current('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]')), false, and(lessOrEquals(int(first(split(replace(current('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]'), '*', '0-65535'), '-'))), int(last(split(replace(string(current('port')), '*', '0-65535'), '-')))), greaterOrEquals(int(last(split(replace(current('Microsoft.Network/networkSecurityGroups/securityRules/destinationPortRanges[*]'), '*', '0-65535'), '-'))), int(first(split(replace(string(current('port')), '*', '0-65535'), '-'))))))]",
+                            "equals": true
                           }
-                        ]
+                        },
+                        "greater": 0
                       }
                     },
                     "greater": 0
@@ -123,11 +110,31 @@
                     "in": "[parameters('sources')]"
                   },
                   {
+                    "value": "[first(split(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), '.'))]",
+                    "in": "[parameters('sources')]"
+                  },
+                  {
+                    "value": "[if(contains(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), '/'), less(int(last(split(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), '/'))), if(contains(coalesce(field('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefix'), ''), ':'), 7, 8)), false)]",
+                    "equals": true
+                  },
+                  {
                     "count": {
                       "field": "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]",
                       "where": {
-                        "field": "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]",
-                        "in": "[parameters('sources')]"
+                        "anyOf": [
+                          {
+                            "field": "Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]",
+                            "in": "[parameters('sources')]"
+                          },
+                          {
+                            "value": "[first(split(current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]'), '.'))]",
+                            "in": "[parameters('sources')]"
+                          },
+                          {
+                            "value": "[if(contains(current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]'), '/'), less(int(last(split(current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]'), '/'))), if(contains(current('Microsoft.Network/networkSecurityGroups/securityRules/sourceAddressPrefixes[*]'), ':'), 7, 8)), false)]",
+                            "equals": true
+                          }
+                        ]
                       }
                     },
                     "greater": 0
@@ -156,21 +163,21 @@
                         "equals": "Inbound"
                       },
                       {
+                        "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].protocol",
+                        "notIn": [
+                          "Icmp",
+                          "Esp",
+                          "Ah"
+                        ]
+                      },
+                      {
                         "anyOf": [
-                          {
-                            "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRange",
-                            "equals": "*"
-                          },
-                          {
-                            "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRange",
-                            "in": "[parameters('ports')]"
-                          },
                           {
                             "count": {
                               "value": "[parameters('ports')]",
                               "name": "port",
                               "where": {
-                                "value": "[if(contains(string(coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRange'), '')), '-'), and(lessOrEquals(int(first(split(string(coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRange'), '')), '-'))), int(current('port'))), greaterOrEquals(int(last(split(string(coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRange'), '')), '-'))), int(current('port')))), false)]",
+                                "value": "[if(empty(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRange')), false, and(lessOrEquals(int(first(split(replace(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRange'), '*', '0-65535'), '-'))), int(last(split(replace(string(current('port')), '*', '0-65535'), '-')))), greaterOrEquals(int(last(split(replace(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRange'), '*', '0-65535'), '-'))), int(first(split(replace(string(current('port')), '*', '0-65535'), '-'))))))]",
                                 "equals": true
                               }
                             },
@@ -180,27 +187,15 @@
                             "count": {
                               "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRanges[*]",
                               "where": {
-                                "anyOf": [
-                                  {
-                                    "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRanges[*]",
-                                    "equals": "*"
-                                  },
-                                  {
-                                    "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRanges[*]",
-                                    "in": "[parameters('ports')]"
-                                  },
-                                  {
-                                    "count": {
-                                      "value": "[parameters('ports')]",
-                                      "name": "port",
-                                      "where": {
-                                        "value": "[if(contains(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRanges[*]'), '-'), and(lessOrEquals(int(first(split(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRanges[*]'), '-'))), int(current('port'))), greaterOrEquals(int(last(split(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRanges[*]'), '-'))), int(current('port')))), false)]",
-                                        "equals": true
-                                      }
-                                    },
-                                    "greater": 0
+                                "count": {
+                                  "value": "[parameters('ports')]",
+                                  "name": "port",
+                                  "where": {
+                                    "value": "[if(empty(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRanges[*]')), false, and(lessOrEquals(int(first(split(replace(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRanges[*]'), '*', '0-65535'), '-'))), int(last(split(replace(string(current('port')), '*', '0-65535'), '-')))), greaterOrEquals(int(last(split(replace(current('Microsoft.Network/networkSecurityGroups/securityRules[*].destinationPortRanges[*]'), '*', '0-65535'), '-'))), int(first(split(replace(string(current('port')), '*', '0-65535'), '-'))))))]",
+                                    "equals": true
                                   }
-                                ]
+                                },
+                                "greater": 0
                               }
                             },
                             "greater": 0
@@ -214,11 +209,31 @@
                             "in": "[parameters('sources')]"
                           },
                           {
+                            "value": "[first(split(coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), ''), '.'))]",
+                            "in": "[parameters('sources')]"
+                          },
+                          {
+                            "value": "[if(contains(coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), ''), '/'), less(int(last(split(coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), ''), '/'))), if(contains(coalesce(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefix'), ''), ':'), 7, 8)), false)]",
+                            "equals": true
+                          },
+                          {
                             "count": {
                               "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]",
                               "where": {
-                                "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]",
-                                "in": "[parameters('sources')]"
+                                "anyOf": [
+                                  {
+                                    "field": "Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]",
+                                    "in": "[parameters('sources')]"
+                                  },
+                                  {
+                                    "value": "[first(split(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]'), '.'))]",
+                                    "in": "[parameters('sources')]"
+                                  },
+                                  {
+                                    "value": "[if(contains(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]'), '/'), less(int(last(split(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]'), '/'))), if(contains(current('Microsoft.Network/networkSecurityGroups/securityRules[*].sourceAddressPrefixes[*]'), ':'), 7, 8)), false)]",
+                                    "equals": true
+                                  }
+                                ]
                               }
                             },
                             "greater": 0

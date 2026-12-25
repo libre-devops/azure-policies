@@ -126,3 +126,434 @@ cases:
       location: uksouth
       properties: {}
     expect: not_applicable
+  # Every way to write the source.
+  - name: SSH from every IPv6 address
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-v6
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "::/0", destinationPortRange: "22"}
+    expect: Deny
+  - name: SSH from half of the internet
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-half
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: 0.0.0.0/1, destinationPortRange: "22"}
+    expect: Deny
+  - name: SSH from the narrowest IPv4 prefix that cannot be private
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-7
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: 10.0.0.0/7, destinationPortRange: "22"}
+    expect: Deny
+  - name: SSH from the narrowest IPv6 prefix that cannot be private
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-6
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "fc00::/6", destinationPortRange: "22"}
+    expect: Deny
+  - name: SSH from the private IPv6 addresses
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-ula
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "fc00::/7", destinationPortRange: "22"}
+    expect: compliant
+  - name: SSH from Azure, where anybody can rent a machine
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-azure
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: AzureCloud, destinationPortRange: "22"}
+    expect: Deny
+  - name: SSH from one Azure region
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-region
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: AzureCloud.uksouth, destinationPortRange: "22"}
+    expect: Deny
+  - name: SSH from one public address
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-office
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: 203.0.113.10, destinationPortRange: "22"}
+    expect: compliant
+  - name: SSH from a prefix the sources name
+    parameters: {sources: [203.0.113.0/24]}
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-named
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: 203.0.113.0/24, destinationPortRange: "22"}
+    expect: Deny
+  - name: SSH from an application security group
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-asg
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceApplicationSecurityGroups: [{id: asg-jump}], destinationPortRange: "22"}
+    expect: compliant
+  - name: SSH from the internet as its two halves
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-halves
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefixes: [0.0.0.0/1, 128.0.0.0/1], destinationPortRange: "22"}
+    expect: Deny
+  - name: SSH from the narrowest such IPv4 prefix, among several
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-list-7
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefixes: [192.168.0.0/16, 10.0.0.0/7], destinationPortRange: "22"}
+    expect: Deny
+  - name: SSH from the narrowest such IPv6 prefix, among several
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-list-6
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefixes: [192.168.0.0/16, "fc00::/6"], destinationPortRange: "22"}
+    expect: Deny
+  - name: SSH from an Azure region among several sources
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-list-region
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefixes: [10.0.0.0/8, AzureCloud.ukwest], destinationPortRange: "22"}
+    expect: Deny
+  - name: SSH from a prefix the sources name, among several
+    parameters: {sources: [203.0.113.0/24]}
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-list-named
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefixes: [10.0.0.0/8, 203.0.113.0/24], destinationPortRange: "22"}
+    expect: Deny
+  - name: SSH from several private sources
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-private
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefixes: [10.0.0.0/8, 192.168.0.0/16, "fc00::/7"], destinationPortRange: "22"}
+    expect: compliant
+  # Every way to write the port.
+  - name: A range that starts at SSH
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-first
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRange: "22-100"}
+    expect: Deny
+  - name: A range that ends at RDP
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-last
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRange: "3000-3389"}
+    expect: Deny
+  - name: A range that ends just before RDP
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-before
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRange: "3000-3388"}
+    expect: compliant
+  - name: A range that starts just after RDP
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-after
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRange: "3390-4000"}
+    expect: compliant
+  - name: A range that starts at SSH, among several, as the portal writes them
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-list-first
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRange: "", destinationPortRanges: ["443", "22-25"]}
+    expect: Deny
+  - name: A range that ends at RDP, among several
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-list-last
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRanges: ["443", "3000-3389"]}
+    expect: Deny
+  - name: Several ports and ranges, none of them listed
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-list-clear
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRanges: ["80", "443", "3000-3388", "3390-4000"]}
+    expect: compliant
+  - name: One port of a listed range
+    parameters: {ports: ["5985-5986"]}
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-winrm-https
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRange: "5986"}
+    expect: Deny
+  - name: A range that only meets a listed range
+    parameters: {ports: ["5985-5986"]}
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-winrm-meets
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRange: "5900-5985"}
+    expect: Deny
+  - name: A port beside a listed range
+    parameters: {ports: ["5985-5986"]}
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-beside-winrm
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRange: "5987"}
+    expect: compliant
+  - name: One port of a listed range, among several
+    parameters: {ports: ["5985-5986"]}
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-list-winrm
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRanges: ["443", "5986"]}
+    expect: Deny
+  - name: A range that only meets a listed range, among several
+    parameters: {ports: ["5985-5986"]}
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-list-meets
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRanges: ["443", "5900-5985"]}
+    expect: Deny
+  - name: SSH, the ports listed as numbers
+    parameters: {ports: [22, 3389]}
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ssh-number
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRange: "22"}
+    expect: Deny
+  - name: Any port, every port being listed
+    parameters: {ports: ["*"]}
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-any-port
+      properties: {access: Allow, direction: Inbound, protocol: Tcp, sourceAddressPrefix: "*", destinationPortRange: "8443"}
+    expect: Deny
+  # Protocols: one without ports opens nothing.
+  - name: Ping from anywhere
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ping
+      properties: {access: Allow, direction: Inbound, protocol: Icmp, sourceAddressPrefix: "*", destinationPortRange: "*"}
+    expect: compliant
+  - name: IPsec from anywhere
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-esp
+      properties: {access: Allow, direction: Inbound, protocol: Esp, sourceAddressPrefix: "*", destinationPortRange: "*"}
+    expect: compliant
+  - name: The IPsec authentication header from anywhere
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-ah
+      properties: {access: Allow, direction: Inbound, protocol: Ah, sourceAddressPrefix: "*", destinationPortRange: "*"}
+    expect: compliant
+  - name: RDP over UDP
+    resource:
+      type: Microsoft.Network/networkSecurityGroups/securityRules
+      name: allow-rdp-udp
+      properties: {access: Allow, direction: Inbound, protocol: Udp, sourceAddressPrefix: "*", destinationPortRange: "3389"}
+    expect: Deny
+  # The same, in rules written inside a network security group.
+  - name: A group whose rules all stay clear
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-clear
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Icmp, priority: 100, sourceAddressPrefix: "*", destinationPortRange: "*"}
+          - name: rule-2
+            properties: {access: Allow, direction: Inbound, protocol: Esp, priority: 110, sourceAddressPrefix: "*", destinationPortRange: "*"}
+          - name: rule-3
+            properties: {access: Allow, direction: Inbound, protocol: Ah, priority: 120, sourceAddressPrefix: "*", destinationPortRange: "*"}
+          - name: rule-4
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 130, sourceAddressPrefix: 10.0.0.0/8, destinationPortRange: "22"}
+          - name: rule-5
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 140, sourceAddressPrefix: "fc00::/7", destinationPortRange: "22"}
+          - name: rule-6
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 150, sourceAddressPrefixes: [10.0.0.0/8, "fc00::/7"], destinationPortRanges: ["22", "3389"]}
+          - name: rule-7
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 160, sourceAddressPrefix: "*", destinationPortRange: "3000-3388"}
+          - name: rule-8
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 170, sourceAddressPrefix: "*", destinationPortRange: "3390-4000"}
+          - name: rule-9
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 180, sourceAddressPrefix: "*", destinationPortRanges: ["80", "3000-3388", "3390-4000"]}
+    expect: compliant
+  - name: A group open on every port
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-star
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefix: "*", destinationPortRange: "*"}
+    expect: Deny
+  - name: A group open on a range that starts at SSH
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-first
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefix: "*", destinationPortRange: "22-100"}
+    expect: Deny
+  - name: A group open on a range that ends at RDP
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-last
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefix: "*", destinationPortRange: "3000-3389"}
+    expect: Deny
+  - name: A group open on a range that starts at SSH, among several
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-list-first
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefix: "*", destinationPortRanges: ["443", "22-25"]}
+    expect: Deny
+  - name: A group open on a range that ends at RDP, among several
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-list-last
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefix: "*", destinationPortRanges: ["443", "3000-3389"]}
+    expect: Deny
+  - name: A group open on one port of a listed range
+    parameters: {ports: ["5985-5986"]}
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-winrm
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefix: "*", destinationPortRange: "5986"}
+    expect: Deny
+  - name: A group open on a range that only meets a listed range
+    parameters: {ports: ["5985-5986"]}
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-meets
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefix: "*", destinationPortRange: "5900-5985"}
+    expect: Deny
+  - name: A group open on one port of a listed range, among several
+    parameters: {ports: ["5985-5986"]}
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-list-winrm
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefix: "*", destinationPortRanges: ["443", "5986"]}
+    expect: Deny
+  - name: A group open on a range that only meets a listed range, among several
+    parameters: {ports: ["5985-5986"]}
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-list-meets
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefix: "*", destinationPortRanges: ["443", "5900-5985"]}
+    expect: Deny
+  - name: A group open to the narrowest IPv4 prefix that cannot be private
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-7
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefix: 10.0.0.0/7, destinationPortRange: "22"}
+    expect: Deny
+  - name: A group open to the narrowest IPv6 prefix that cannot be private
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-6
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefix: "fc00::/6", destinationPortRange: "22"}
+    expect: Deny
+  - name: A group open to an Azure region
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-region
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefix: AzureCloud.uksouth, destinationPortRange: "22"}
+    expect: Deny
+  - name: A group open to a prefix the sources name
+    parameters: {sources: [203.0.113.0/24]}
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-named
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefix: 203.0.113.0/24, destinationPortRange: "22"}
+    expect: Deny
+  - name: A group open to the narrowest such IPv4 prefix, among several
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-list-7
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefixes: [192.168.0.0/16, 10.0.0.0/7], destinationPortRange: "22"}
+    expect: Deny
+  - name: A group open to the narrowest such IPv6 prefix, among several
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-list-6
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefixes: [192.168.0.0/16, "fc00::/6"], destinationPortRange: "22"}
+    expect: Deny
+  - name: A group open to an Azure region among several sources
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-list-region
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefixes: [10.0.0.0/8, AzureCloud.ukwest], destinationPortRange: "22"}
+    expect: Deny
+  - name: A group open to a prefix the sources name, among several
+    parameters: {sources: [203.0.113.0/24]}
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-list-named
+      location: uksouth
+      properties:
+        securityRules:
+          - name: rule-1
+            properties: {access: Allow, direction: Inbound, protocol: Tcp, priority: 100, sourceAddressPrefixes: [10.0.0.0/8, 203.0.113.0/24], destinationPortRange: "22"}
+    expect: Deny
+  - name: A group that lets SSH out and refuses it from the internet
+    resource:
+      type: Microsoft.Network/networkSecurityGroups
+      name: nsg-out
+      location: uksouth
+      properties:
+        securityRules:
+          - name: allow-ssh-out
+            properties: {access: Allow, direction: Outbound, protocol: Tcp, priority: 100, sourceAddressPrefix: "*", destinationPortRange: "22"}
+          - name: deny-ssh
+            properties: {access: Deny, direction: Inbound, protocol: Tcp, priority: 110, sourceAddressPrefix: "*", destinationPortRange: "22"}
+    expect: compliant

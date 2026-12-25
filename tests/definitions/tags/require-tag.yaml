@@ -32,3 +32,57 @@ cases:
       name: snet-app
       properties: {addressPrefix: 10.0.1.0/24}
     expect: not_applicable
+  - name: A tag with nothing in it
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stapp
+      location: uksouth
+      tags: {CostCentre: ""}
+      properties: {}
+    expect: Deny
+  - name: A tag with only a space in it
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stapp
+      location: uksouth
+      tags: {CostCentre: " "}
+      properties: {}
+    expect: Deny
+  - name: The tag, its name in another case
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stapp
+      location: uksouth
+      tags: {costcentre: "1234"}
+      properties: {}
+    expect: compliant
+  - name: An extension another policy installs
+    resource:
+      type: Microsoft.Compute/virtualMachines/extensions
+      name: MDE.Linux
+      location: uksouth
+      properties: {}
+    expect: not_applicable
+  - name: The same on an Azure Arc machine
+    resource:
+      type: Microsoft.HybridCompute/machines/extensions
+      name: MDE.Windows
+      location: uksouth
+      properties: {}
+    expect: not_applicable
+  - name: A type the parameter leaves out
+    parameters:
+      excludedTypes: [Microsoft.Storage/storageAccounts]
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stapp
+      location: uksouth
+      properties: {}
+    expect: not_applicable
+  - name: A resource group, which require-tag-on-resource-groups looks after
+    resource:
+      type: Microsoft.Resources/subscriptions/resourceGroups
+      name: rg-app
+      location: uksouth
+      properties: {}
+    expect: not_applicable

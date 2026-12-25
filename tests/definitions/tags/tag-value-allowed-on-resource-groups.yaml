@@ -1,0 +1,53 @@
+# What tag-value-allowed-on-resource-groups decides.
+parameters:
+  tagName: Environment
+  allowedValues: [prd, dev]
+  effect: Deny
+cases:
+  - name: An allowed value
+    resource:
+      type: Microsoft.Resources/subscriptions/resourceGroups
+      name: rg-app
+      location: uksouth
+      tags: {Environment: prd}
+      properties: {}
+    expect: compliant
+  - name: An allowed value in another case
+    resource:
+      type: Microsoft.Resources/subscriptions/resourceGroups
+      name: rg-app
+      location: uksouth
+      tags: {Environment: PRD}
+      properties: {}
+    expect: compliant
+  - name: A value outside the list
+    resource:
+      type: Microsoft.Resources/subscriptions/resourceGroups
+      name: rg-app
+      location: uksouth
+      tags: {Environment: uat}
+      properties: {}
+    expect: Deny
+  - name: A tag with nothing in it
+    resource:
+      type: Microsoft.Resources/subscriptions/resourceGroups
+      name: rg-app
+      location: uksouth
+      tags: {Environment: ""}
+      properties: {}
+    expect: Deny
+  - name: No tag, which require-tag-on-resource-groups looks after
+    resource:
+      type: Microsoft.Resources/subscriptions/resourceGroups
+      name: rg-app
+      location: uksouth
+      properties: {}
+    expect: compliant
+  - name: A resource, which tag-value-allowed looks after
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stapp
+      location: uksouth
+      tags: {Environment: uat}
+      properties: {}
+    expect: not_applicable
