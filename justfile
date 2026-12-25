@@ -37,6 +37,10 @@ lint:
 gate:
     pwsh -NoLogo -NoProfile -File scripts/Test-PolicyLibrary.ps1
 
+# Fail when an exemption ends within this many days, so it is renewed or deleted while it still applies. CI runs it every week.
+exemptions-due days="14":
+    uv run --script scripts/check_library.py --ldo "{{ ldo }}" --exemptions-due {{ days }}
+
 # Run every definition's test cases with ldo's offline policy evaluator, against the aliases in
 # tests/aliases.json: this library's own definitions, then the built-ins with cases in
 # tests/builtins, as the initiatives pin them.

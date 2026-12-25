@@ -93,11 +93,11 @@ scripts/                           the build, the house rules, and the PowerShel
 | ----- | --------------- | ----------- |
 | JSON and YAML | broken files, and values Azure or Terraform reads differently from what was meant (a repeated key, an unquoted date), with line and column | `just lint` (ldo) and `just gate` (LibreDevOpsHelpers) |
 | Schemas | a misspelt key or a missing field in a manifest, test file or exemption, with the key meant | `just lint` and `just gate` |
-| Built-ins | a member that is deprecated, in preview without a reason, or named by more than one built-in; a member whose effect would change resources, unless it is marked to deploy | `just build` and `just refresh-builtins` |
+| Built-ins | a member that is deprecated, in preview without a reason, or named by more than one built-in; a member that always denies, or whose effect would change resources unless it is marked to deploy | `just build` and `just refresh-builtins` |
 | In step | an initiative, the catalogue or the README summary that no longer matches its manifest | `just lint` |
-| House rules | a definition that starts at Deny, lacks a description or its tests; a test that gives a parameter the definition lacks or expects an effect it cannot give | `just lint` |
+| House rules | a definition that starts at Deny, lacks a description or its tests, or has a longer name or description than Azure takes; a test that gives a parameter the definition lacks or expects an effect it cannot give | `just lint` |
 | Test cases | a definition, or a built-in with cases, that does not give each resource the outcome its case expects | `just test` (ldo) and `just gate` (LibreDevOpsHelpers) |
-| Exemptions | one past its day or more than a year ahead, for no guardrail, or for a member the initiative does not have | `just lint` and every plan |
+| Exemptions | one past its day or more than a year ahead, for no guardrail, or for a member the initiative does not have. A plan fails too on one past its day or for no guardrail, and CI fails each Monday on one that ends within two weeks | `just lint` and `just exemptions-due` |
 | Terraform | every file created, every initiative assigned with only the parameters it has, exemptions that lapse failing the plan, an identity and remediation only for a guardrail that deploys, with Azure mocked | `just terraform` |
 | PowerShell | PSScriptAnalyzer and the Pester tests of the repository's own scripts | `just pwsh-check` |
 
