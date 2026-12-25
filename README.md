@@ -108,7 +108,7 @@ expects. `just test` joins `just check` and CI once the ldo pin moves to the rel
 
 ## Quickstart
 
-You need [uv](https://docs.astral.sh/uv/), [just](https://just.systems), Terraform 1.9 or later and
+You need [uv](https://docs.astral.sh/uv/), [just](https://just.systems), Terraform 1.17 or later and
 PowerShell 7.4 or later.
 
 ```shell
