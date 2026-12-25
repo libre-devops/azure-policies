@@ -9,17 +9,17 @@
 set windows-shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
 
 # The ldo that checks the files, a release from PyPI (Renovate moves it), run by uv without installing it.
-ldo := "uvx --from libre-devops-helpers==0.13.1 ldo"
+ldo := "uvx --from libre-devops-helpers==0.21.1 ldo"
 
 # The ruff that checks the Python scripts, run the same way.
-ruff := "uvx ruff==0.17.7"
+ruff := "uvx ruff==0.17.8"
 
 # List the recipes.
 default:
     @just --list --unsorted
 
-# Everything CI checks: the files, the house rules, the initiatives in step, the Terraform, and the PowerShell.
-check: lint gate terraform pwsh-check
+# Everything CI checks: the files, the house rules, the initiatives in step, the definitions' test cases, the Terraform, and the PowerShell.
+check: lint test gate terraform pwsh-check
 
 # Early validation with ldo, offline: JSON and YAML that Azure or Terraform reads differently, each manifest, test file and template against its schema, the house rules for definitions, tests and exemptions (each exemption against its schema too), the initiatives and catalogue in step with the manifests, and the Python scripts (ruff).
 lint:
@@ -33,14 +33,13 @@ lint:
     {{ ruff }} check scripts
     {{ ruff }} format --check scripts
 
-# The same early validation through LibreDevOpsHelpers, the PowerShell module.
+# The same early validation and test cases through LibreDevOpsHelpers, the PowerShell module.
 gate:
     pwsh -NoLogo -NoProfile -File scripts/Test-PolicyLibrary.ps1
 
 # Run every definition's test cases with ldo's offline policy evaluator, against the aliases in
 # tests/aliases.json: this library's own definitions, then the built-ins with cases in
-# tests/builtins, as the initiatives pin them. Needs an ldo with `azure policy` (the release after
-# 0.13.1); it joins `check` when the pin above moves to that release.
+# tests/builtins, as the initiatives pin them.
 test:
     {{ ldo }} azure policy test library/definitions --tests tests/definitions --aliases tests/aliases.json
     {{ ldo }} azure policy test tests/builtins/definitions --tests tests/builtins/cases --aliases tests/aliases.json

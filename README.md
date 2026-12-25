@@ -96,15 +96,15 @@ scripts/                           the build, the house rules, and the PowerShel
 | Built-ins | a member that is deprecated, in preview without a reason, or named by more than one built-in; a member whose effect would change resources, unless it is marked to deploy | `just build` and `just refresh-builtins` |
 | In step | an initiative, the catalogue or the README summary that no longer matches its manifest | `just lint` |
 | House rules | a definition that starts at Deny, lacks a description or its tests; a test that gives a parameter the definition lacks or expects an effect it cannot give | `just lint` |
+| Test cases | a definition, or a built-in with cases, that does not give each resource the outcome its case expects | `just test` (ldo) and `just gate` (LibreDevOpsHelpers) |
 | Exemptions | one past its day or more than a year ahead, for no guardrail, or for a member the initiative does not have | `just lint` and every plan |
 | Terraform | every file created, every initiative assigned with only the parameters it has, exemptions that lapse failing the plan, an identity and remediation only for a guardrail that deploys, with Azure mocked | `just terraform` |
 | PowerShell | PSScriptAnalyzer and the Pester tests of the repository's own scripts | `just pwsh-check` |
 
-The test cases in [tests/definitions](tests/definitions) are checked for their shape and their
-coverage by `just lint`, and `just test` runs each one through ldo's offline policy evaluator
-(`ldo azure policy test`), against the aliases in [tests/aliases.json](tests/aliases.json): the
-outcome Azure would give, an effect, `compliant` or `not_applicable`, must be the one the case
-expects. `just test` joins `just check` and CI once the ldo pin moves to the release that has it.
+Each case in [tests/definitions](tests/definitions) is a resource and the outcome Azure would
+give it: an effect, `compliant` or `not_applicable`. ldo and LibreDevOpsHelpers each have an offline
+policy evaluator, and both have to give every case that outcome, against the aliases in
+[tests/aliases.json](tests/aliases.json).
 
 ## Quickstart
 

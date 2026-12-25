@@ -65,7 +65,9 @@ jobs:
         run: uv tool install rust-just==1.59.0
       - name: Check the files, the house rules, and the initiatives in step with their manifests (ldo)
         run: just lint
-      - name: Check the files through LibreDevOpsHelpers
+      - name: Run the definitions' test cases (ldo's offline policy evaluator)
+        run: just test
+      - name: Check the files and run the test cases through LibreDevOpsHelpers
         run: just gate
       - name: Check the Terraform and its tests
         run: just terraform
