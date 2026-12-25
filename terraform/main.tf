@@ -59,7 +59,7 @@ locals {
 
 module "policy" {
   source  = "libre-devops/policy/azurerm"
-  version = "~> 5.1"
+  version = "~> 5.3"
 
   scope_id                       = var.management_group_id
   definition_management_group_id = var.management_group_id
