@@ -6,9 +6,10 @@ breaks a deployment nobody knew about, so each moves on its own, in this order:
 1. **Audit.** Assign it (terraform/main.tf does, for every guardrail). Wait for a compliance scan,
    or start one in a subscription with `az policy state trigger-scan --subscription NAME`.
 2. **Read the results.** In the portal (Policy, Compliance) or with
-   `az policy state summarize --management-group NAME --policy-assignment guardrails-storage`. Each non-compliant
-   resource is put right, or exempted with a reason and an end ([exemptions.md](exemptions.md)).
-   Tell the teams it affects what is coming and when.
+   `az policy state summarize --management-group NAME --filter "policyAssignmentName eq 'guardrails-storage'"`
+   (with `--policy-assignment` the command reads the current subscription instead, where nothing is
+   assigned). Each non-compliant resource is put right, or exempted with a reason and an end
+   ([exemptions.md](exemptions.md)). Tell the teams it affects what is coming and when.
 3. **Deny.** In a pull request of its own, set the guardrail's `effect` to `Deny` in
    terraform/main.tf. Its members that can only report go on reporting.
 4. **Watch.** A denied deployment says which assignment denied it and links to
@@ -34,11 +35,24 @@ policy_assignments = {
 An override sets the effect of the chosen members whatever the parameters say, so it is also the
 way to switch one member off (`Disabled`) while the rest deny.
 
+## What Deny stops that Audit does not show
+
+Deny judges every request, not only new resources, and whoever makes it:
+
+- **Network.** A virtual network is judged with all its subnets. While one of them has no network
+  security group, every change to the network itself (its address space or DNS servers, say) is
+  denied.
+- **Tagging.** Azure services and other policies create resources without your tags.
+  `require-tag` leaves out the types that Azure Backup, Network Watcher and the Defender for Endpoint
+  policies create, and `require-tag-on-resource-groups` the groups of the first two. To leave out more,
+  give the member its `excludedTypes` or `excludedResourceGroups` in
+  [guardrails-tagging.yaml](../initiatives/guardrails-tagging.yaml).
+
 ## Not every guardrail denies
 
-Cost, Defender for Cloud and parts of Identity and access only report: their members are
-AuditIfNotExists, which Azure checks after the fact. Read them like a report, and act on them with
-the teams that own the resources.
+Cost and Defender for Cloud only report, and so does every member whose effect in
+[guardrails.md](guardrails.md) comes from `auditEffect` or `auditIfNotExistsEffect`, about half of
+them. Read them like a report, and act on them with the teams that own the resources.
 
 ## Guardrails that deploy
 
