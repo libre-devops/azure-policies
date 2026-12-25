@@ -1,6 +1,6 @@
 # Plans the library and the guardrails on a pull request, and plans and applies them when they
 # reach main, through libre-devops/terraform-azure with OIDC: no secret is stored. It does nothing
-# until the repository variable DEPLOY_ENABLED is true; docs/deploying.md sets up the identity,
+# until the repository variable DEPLOY_ENABLED is true; docs/deploying.md sets up the identities,
 # the state, the management group and the production environment's reviewers first.
 name: Deploy
 
@@ -32,12 +32,14 @@ jobs:
       id-token: write
     env:
       TF_VAR_management_group_id: ${{ vars.MANAGEMENT_GROUP_ID }}
+      TF_VAR_deploy: ${{ vars.DEPLOY_GUARDRAILS || '[]' }}
+      TF_VAR_remediate: ${{ vars.REMEDIATE_GUARDRAILS || '[]' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Plan the guardrails
-        uses: libre-devops/terraform-azure@6abf8687f8c35f5cdf58b6bece85f89bae6119cb # v1.0.1
+        uses: libre-devops/terraform-azure@ff5486222197655c028c9398ac763d4ae592d8ca # v1.1.0
         with:
           terraform-code-location: .
           terraform-stack-to-run-json: '["terraform"]'
@@ -45,7 +47,11 @@ jobs:
           terraform-version: 1.17.3
           run-terraform-plan: true
           run-terraform-apply: false
-          arm-client-id: ${{ vars.AZURE_CLIENT_ID }}
+          # Naming rules for resources, read from another repository's main branch at every run.
+          run-conftest: false
+          # Not the identity that applies: a pull request runs the workflow in its own branch,
+          # before anyone has reviewed it.
+          arm-client-id: ${{ vars.AZURE_PLAN_CLIENT_ID }}
           arm-tenant-id: ${{ vars.AZURE_TENANT_ID }}
           arm-subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
           firewall-storage-account-name: ${{ vars.TFSTATE_STORAGE_ACCOUNT }}
@@ -69,12 +75,14 @@ jobs:
       id-token: write
     env:
       TF_VAR_management_group_id: ${{ vars.MANAGEMENT_GROUP_ID }}
+      TF_VAR_deploy: ${{ vars.DEPLOY_GUARDRAILS || '[]' }}
+      TF_VAR_remediate: ${{ vars.REMEDIATE_GUARDRAILS || '[]' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Plan and apply the guardrails
-        uses: libre-devops/terraform-azure@6abf8687f8c35f5cdf58b6bece85f89bae6119cb # v1.0.1
+        uses: libre-devops/terraform-azure@ff5486222197655c028c9398ac763d4ae592d8ca # v1.1.0
         with:
           terraform-code-location: .
           terraform-stack-to-run-json: '["terraform"]'
@@ -82,6 +90,7 @@ jobs:
           terraform-version: 1.17.3
           run-terraform-plan: true
           run-terraform-apply: true
+          run-conftest: false
           arm-client-id: ${{ vars.AZURE_CLIENT_ID }}
           arm-tenant-id: ${{ vars.AZURE_TENANT_ID }}
           arm-subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
