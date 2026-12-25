@@ -27,3 +27,13 @@ cases:
       location: uksouth
       properties: {}
     expect: not_applicable
+  - name: A subscription with something else in it
+    resource:
+      type: Microsoft.Resources/subscriptions
+      name: 00000000-0000-0000-0000-000000000000
+      properties: {displayName: sub-app-prd}
+    related:
+      - type: Microsoft.Storage/storageAccounts
+        name: stapp
+        properties: {}
+    expect: AuditIfNotExists

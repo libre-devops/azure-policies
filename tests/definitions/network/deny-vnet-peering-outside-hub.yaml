@@ -52,3 +52,17 @@ cases:
             properties:
               remoteVirtualNetwork: {id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-hub/providers/Microsoft.Network/virtualNetworks/vnet-hub}
     expect: compliant
+  - name: A virtual network with no peerings
+    resource:
+      type: Microsoft.Network/virtualNetworks
+      name: vnet-spoke-a
+      location: uksouth
+      properties:
+        addressSpace: {addressPrefixes: [10.2.0.0/16]}
+    expect: compliant
+  - name: A subnet of a virtual network
+    resource:
+      type: Microsoft.Network/virtualNetworks/subnets
+      name: snet-app
+      properties: {addressPrefix: 10.2.1.0/24}
+    expect: not_applicable

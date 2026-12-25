@@ -2,11 +2,11 @@
   "name": "deny-subnet-without-nsg",
   "properties": {
     "displayName": "Subnets should have a network security group",
-    "description": "Flags a subnet created or updated without a network security group, unless its name is one Azure keeps for a service that refuses one (GatewaySubnet and the firewall and route server subnets). It reads subnets created on their own and subnets written inside a virtual network. With Deny, Terraform must give the subnet its network security group as it creates it: azurerm_subnet with a separate azurerm_subnet_network_security_group_association creates the subnet bare first, which is denied, so write the subnets inside azurerm_virtual_network (its subnet blocks take security_group) or create them with azapi.",
+    "description": "Flags a subnet created or updated without a network security group, on its own or inside a virtual network, unless its name is one Azure keeps for a gateway, firewall or route server, which do not support one. With Deny, Terraform must give the group as it creates the subnet: network_security_group_id_wo on azurerm_subnet (azurerm 5), or security_group in the subnet blocks of azurerm_virtual_network. A separate azurerm_subnet_network_security_group_association comes too late, and the subnet is denied.",
     "mode": "All",
     "metadata": {
       "category": "Network",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     "parameters": {
       "effect": {

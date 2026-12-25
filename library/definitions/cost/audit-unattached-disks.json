@@ -2,11 +2,11 @@
   "name": "audit-unattached-disks",
   "properties": {
     "displayName": "Managed disks should be attached to a virtual machine",
-    "description": "Reports managed disks that no virtual machine uses, which are billed all the same. A disk kept on purpose (detached for a restore, say) is exempted with a reason and an expiry.",
+    "description": "Reports managed disks that no virtual machine uses, and disks left waiting for an upload, which are billed all the same. The disks Azure Site Recovery replicates to are left out by name. A disk kept on purpose (detached for a restore, say) is exempted with a reason and an expiry.",
     "mode": "Indexed",
     "metadata": {
       "category": "Cost Optimization",
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     "parameters": {
       "effect": {
@@ -20,6 +20,18 @@
           "displayName": "Effect",
           "description": "Audit to report, Disabled to switch off."
         }
+      },
+      "excludedNames": {
+        "type": "Array",
+        "defaultValue": [
+          "*-ASRReplica",
+          "ms-asr-*",
+          "asrseeddisk*"
+        ],
+        "metadata": {
+          "displayName": "Disks left out",
+          "description": "Names that are not reported, each with one * at most. The defaults are the disks Azure Site Recovery keeps."
+        }
       }
     },
     "policyRule": {
@@ -31,7 +43,22 @@
           },
           {
             "field": "Microsoft.Compute/disks/diskState",
-            "equals": "Unattached"
+            "in": [
+              "Unattached",
+              "ReadyToUpload",
+              "ActiveUpload"
+            ]
+          },
+          {
+            "count": {
+              "value": "[parameters('excludedNames')]",
+              "name": "pattern",
+              "where": {
+                "field": "name",
+                "like": "[current('pattern')]"
+              }
+            },
+            "equals": 0
           }
         ]
       },

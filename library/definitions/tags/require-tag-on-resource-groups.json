@@ -2,11 +2,11 @@
   "name": "require-tag-on-resource-groups",
   "properties": {
     "displayName": "Resource groups should have the required tag",
-    "description": "Flags a resource group without the tag. Azure's built-in, Require a tag on resource groups, always denies; this one starts with Audit.",
+    "description": "Flags a resource group without the tag, or with no value in it. Resource groups that Azure services create without tags are left out by name, so that Deny does not stop Azure Backup or Network Watcher. Azure's built-in, Require a tag on resource groups, always denies; this one starts with Audit.",
     "mode": "All",
     "metadata": {
       "category": "Tags",
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     "parameters": {
       "tagName": {
@@ -28,6 +28,17 @@
           "displayName": "Effect",
           "description": "Audit to report, Deny to block, Disabled to switch off. Start with Audit."
         }
+      },
+      "excludedResourceGroups": {
+        "type": "Array",
+        "defaultValue": [
+          "NetworkWatcherRG",
+          "AzureBackupRG_*"
+        ],
+        "metadata": {
+          "displayName": "Resource groups left out",
+          "description": "Names that need no tag, each with one * at most. The defaults are the groups Network Watcher and Azure Backup create."
+        }
       }
     },
     "policyRule": {
@@ -38,8 +49,19 @@
             "equals": "Microsoft.Resources/subscriptions/resourceGroups"
           },
           {
-            "field": "[concat('tags[', parameters('tagName'), ']')]",
-            "exists": "false"
+            "count": {
+              "value": "[parameters('excludedResourceGroups')]",
+              "name": "pattern",
+              "where": {
+                "field": "name",
+                "like": "[current('pattern')]"
+              }
+            },
+            "equals": 0
+          },
+          {
+            "value": "[if(empty(field(concat('tags[', parameters('tagName'), ']'))), '', trim(field(concat('tags[', parameters('tagName'), ']'))))]",
+            "equals": ""
           }
         ]
       },

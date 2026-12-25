@@ -10,7 +10,7 @@ description: >-
   VPN gateways are not the basic SKU and their point-to-site users sign in with Microsoft Entra ID,
   and Network Watcher is on.
 category: Network
-version: 1.0.0
+version: 1.1.0
 members:
   - library: deny-management-ports-from-internet
   - library: deny-subnet-without-nsg

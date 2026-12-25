@@ -35,3 +35,27 @@ cases:
       location: uksouth
       properties: {}
     expect: compliant
+  - name: A tag with nothing in it
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stapp
+      location: uksouth
+      tags: {Environment: ""}
+      properties: {}
+    expect: Deny
+  - name: A value outside the list, the name in another case
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stapp
+      location: uksouth
+      tags: {environment: uat}
+      properties: {}
+    expect: Deny
+  - name: A resource group, which tag-value-allowed-on-resource-groups looks after
+    resource:
+      type: Microsoft.Resources/subscriptions/resourceGroups
+      name: rg-app
+      location: uksouth
+      tags: {Environment: uat}
+      properties: {}
+    expect: not_applicable

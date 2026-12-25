@@ -26,3 +26,49 @@ cases:
       location: uksouth
       properties: {}
     expect: not_applicable
+  - name: A resource group without tags at all
+    resource:
+      type: Microsoft.Resources/subscriptions/resourceGroups
+      name: rg-app
+      location: uksouth
+      properties: {}
+    expect: Deny
+  - name: A tag with nothing in it
+    resource:
+      type: Microsoft.Resources/subscriptions/resourceGroups
+      name: rg-app
+      location: uksouth
+      tags: {CostCentre: ""}
+      properties: {}
+    expect: Deny
+  - name: A tag with only a space in it
+    resource:
+      type: Microsoft.Resources/subscriptions/resourceGroups
+      name: rg-app
+      location: uksouth
+      tags: {CostCentre: " "}
+      properties: {}
+    expect: Deny
+  - name: Network Watcher's group, which Azure creates
+    resource:
+      type: Microsoft.Resources/subscriptions/resourceGroups
+      name: NetworkWatcherRG
+      location: uksouth
+      properties: {}
+    expect: compliant
+  - name: Azure Backup's group, which Azure creates
+    resource:
+      type: Microsoft.Resources/subscriptions/resourceGroups
+      name: AzureBackupRG_uksouth_1
+      location: uksouth
+      properties: {}
+    expect: compliant
+  - name: A resource group the parameter leaves out
+    parameters:
+      excludedResourceGroups: ["databricks-rg-*"]
+    resource:
+      type: Microsoft.Resources/subscriptions/resourceGroups
+      name: databricks-rg-analytics
+      location: uksouth
+      properties: {}
+    expect: compliant

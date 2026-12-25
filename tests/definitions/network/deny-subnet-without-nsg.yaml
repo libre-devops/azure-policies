@@ -18,7 +18,7 @@ cases:
     expect: compliant
   # Microsoft's applicability rules: a rule with type, name and other conditions applies only to
   # what its type and name conditions match, so Azure does not evaluate the gateway subnet at all.
-  - name: The gateway subnet, which refuses one
+  - name: The gateway subnet, which does not support one
     resource:
       type: Microsoft.Network/virtualNetworks/subnets
       name: GatewaySubnet
@@ -71,3 +71,50 @@ cases:
       location: uksouth
       properties: {}
     expect: not_applicable
+  - name: The firewall subnet
+    resource:
+      type: Microsoft.Network/virtualNetworks/subnets
+      name: AzureFirewallSubnet
+      properties: {addressPrefix: 10.0.3.0/26}
+    expect: not_applicable
+  - name: The firewall management subnet
+    resource:
+      type: Microsoft.Network/virtualNetworks/subnets
+      name: AzureFirewallManagementSubnet
+      properties: {addressPrefix: 10.0.3.0/26}
+    expect: not_applicable
+  - name: The route server subnet, its name in another case
+    resource:
+      type: Microsoft.Network/virtualNetworks/subnets
+      name: routeserversubnet
+      properties: {addressPrefix: 10.0.3.0/26}
+    expect: not_applicable
+  - name: The Bastion subnet, which takes one with Bastion's own rules
+    resource:
+      type: Microsoft.Network/virtualNetworks/subnets
+      name: AzureBastionSubnet
+      properties: {addressPrefix: 10.0.3.0/26}
+    expect: Deny
+  - name: A subnet the parameter leaves out
+    parameters:
+      excludedSubnets: [GatewaySubnet, snet-netapp]
+    resource:
+      type: Microsoft.Network/virtualNetworks/subnets
+      name: snet-netapp
+      properties: {addressPrefix: 10.0.4.0/26}
+    expect: not_applicable
+  - name: A virtual network with nothing but subnets Azure keeps
+    resource:
+      type: Microsoft.Network/virtualNetworks
+      name: vnet-hub
+      location: uksouth
+      properties:
+        addressSpace: {addressPrefixes: [10.0.0.0/16]}
+        subnets:
+          - name: AzureFirewallSubnet
+            properties: {addressPrefix: 10.0.0.0/26}
+          - name: AzureFirewallManagementSubnet
+            properties: {addressPrefix: 10.0.0.64/26}
+          - name: RouteServerSubnet
+            properties: {addressPrefix: 10.0.0.128/27}
+    expect: compliant

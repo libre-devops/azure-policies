@@ -8,7 +8,7 @@ cases:
       type: Microsoft.Web/serverfarms
       name: asp-old
       location: uksouth
-      sku: {name: P1v3}
+      sku: {name: P1v3, tier: PremiumV3}
       properties: {numberOfSites: 0}
     expect: Audit
   - name: A plan hosting apps
@@ -16,7 +16,7 @@ cases:
       type: Microsoft.Web/serverfarms
       name: asp-app
       location: uksouth
-      sku: {name: P1v3}
+      sku: {name: P1v3, tier: PremiumV3}
       properties: {numberOfSites: 2}
     expect: compliant
   - name: A plan as it is created
@@ -24,6 +24,53 @@ cases:
       type: Microsoft.Web/serverfarms
       name: asp-new
       location: uksouth
-      sku: {name: P1v3}
+      sku: {name: P1v3, tier: PremiumV3}
       properties: {reserved: true}
     expect: compliant
+  - name: An empty Elastic Premium plan, which keeps an instance warm
+    resource:
+      type: Microsoft.Web/serverfarms
+      name: asp-func-old
+      location: uksouth
+      sku: {name: EP1, tier: ElasticPremium}
+      properties: {numberOfSites: 0}
+    expect: Audit
+  - name: An empty Free plan, which costs nothing
+    resource:
+      type: Microsoft.Web/serverfarms
+      name: asp-free
+      location: uksouth
+      sku: {name: F1, tier: Free}
+      properties: {numberOfSites: 0}
+    expect: compliant
+  - name: An empty Shared plan, billed by the app
+    resource:
+      type: Microsoft.Web/serverfarms
+      name: asp-shared
+      location: uksouth
+      sku: {name: D1, tier: Shared}
+      properties: {numberOfSites: 0}
+    expect: compliant
+  - name: An empty Consumption plan, billed by the execution
+    resource:
+      type: Microsoft.Web/serverfarms
+      name: asp-consumption
+      location: uksouth
+      sku: {name: Y1, tier: Dynamic}
+      properties: {numberOfSites: 0}
+    expect: compliant
+  - name: An empty Flex Consumption plan, billed the same way
+    resource:
+      type: Microsoft.Web/serverfarms
+      name: asp-flex
+      location: uksouth
+      sku: {name: FC1, tier: FlexConsumption}
+      properties: {numberOfSites: 0}
+    expect: compliant
+  - name: Something that is not a plan
+    resource:
+      type: Microsoft.Storage/storageAccounts
+      name: stapp
+      location: uksouth
+      properties: {}
+    expect: not_applicable
